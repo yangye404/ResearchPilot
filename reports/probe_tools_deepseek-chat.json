@@ -1,0 +1,19 @@
+{
+  "status": "supported",
+  "supported": true,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "synthetic": false,
+  "finish_reason": "tool_calls",
+  "evidence": "模型返回了 get_weather 的 tool_call，finish_reason='tool_calls'。",
+  "raw_tool_calls": [
+    {
+      "id": "call_00_wQAc2YQu4I8ndExaykso3310",
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Shanghai\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "request_id": "dd560270c0cc",
+  "status": "report_ready",
+  "report_markdown": "# ResearchPilot 研究报告\n\n> **数据来源声明**：本报告基于**本地模拟论文数据集**生成，所有 `source_url` 均指向不可解析的 `example.invalid` 域名。**这不是真实文献调研结果**，不得用于学术引用或事实判断。\n\n- **请求 ID**：`dd560270c0cc`\n- **生成时间**：2026-10-17T13:30:19+08:00\n- **工作流状态**：`report_ready`\n- **证据返工次数**：0\n\n## 1. 研究问题概述\n\n**研究问题**：How do temporal features improve wildfire smoke detection?\n\n**主题**：How do temporal features improve wildfire smoke detection?　**年份范围**：2024–2026\n\n**研究目标**\n\n- 梳理 How do temporal features improve wildfire smoke detection? 的主要方法与证据\n\n**约束**\n\n- 仅使用检索到的论文元数据与摘要\n- 证据核验范围限于标题与摘要，不涉及全文\n- 不引用未提供的外部来源\n\n## 2. 检索范围与数据来源\n\n- **数据来源**：当前检索结果为本地模拟数据集，来源域名 example.invalid 不可解析，不代表任何真实发表文献。\n- **候选论文数**：3\n- **检索状态**：`ok`（候选池 7 条，最终返回 3 条）\n- **检索查询**：How do temporal features improve wildfire smoke detection\n- **证据范围**：仅标题与摘要（`abstract_only`）\n- **全文获取**：0/3 篇已解析（0 页 / 0 段）；失败或不可用 3 篇\n\n## 3. 候选论文列表\n\n| # | 标题 | 年份 | 来源 | 论文 ID | 摘要页 | PDF |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | Deep Learning for Early Smoke Detection in Surveillance Video | 2024 | mock | `mock-smoke-2024-01` | [摘要页](https://example.invalid/mock-papers/mock-smoke-2024-01) | — |\n| 2 | Transformer-Based Smoke Detection with Limited Annotations | 2026 | mock | `mock-smoke-2026-07` | [摘要页](https://example.invalid/mock-papers/mock-smoke-2026-07) | — |\n| 3 | 轻量化深度学习烟雾检测方法研究 | 2025 | mock | `mock-smoke-2025-02` | [摘要页](https://example.invalid/mock-papers/mock-smoke-2025-02) | — |\n\n## 4. 论文方法与贡献对比\n\n### Deep Learning for Early Smoke Detection in Surveillance Video\n\n- **作者**：Li Wei、Chen Yu、Zhang Hao\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`mock-smoke-2024-01`\n- **摘要页**：https://example.invalid/mock-papers/mock-smoke-2024-01\n- **当前分析依据**：仅基于标题与摘要；**未获取或解析全文**\n\n> 以下字段由模型基于**摘要**归纳，措辞可能与原文不同；无法从摘要判断的内容标记为“未在摘要中明确说明”。\n\n- **研究问题**：Early smoke detection is critical for fire safety.\n- **方法**：We propose a lightweight spatiotemporal network that combines a MobileNetV3 backbone with a temporal attention module.\n- **主要贡献**：We propose a lightweight spatiotemporal network that combines a MobileNetV3 backbone with a temporal attention module.\n- **实验证据**：On the public SmokeBench dataset, the method reports 94.2% accuracy and 12 FPS on a single RTX 3060 GPU.\n- **局限性**：The main limitation is sensitivity to night-time illumination.\n- **证据引用**：mock-smoke-2024-01；https://example.invalid/mock-papers/mock-smoke-2024-01\n- **置信度（启发式）**：0.65（自评分数，非统计校准概率）\n\n### Transformer-Based Smoke Detection with Limited Annotations\n\n- **作者**：H. Tanaka、Y. Sato\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`mock-smoke-2026-07`\n- **摘要页**：https://example.invalid/mock-papers/mock-smoke-2026-07\n- **当前分析依据**：仅基于标题与摘要；**未获取或解析全文**\n\n> 以下字段由模型基于**摘要**归纳，措辞可能与原文不同；无法从摘要判断的内容标记为“未在摘要中明确说明”。\n\n- **研究问题**：We study smoke detection under limited annotation budgets using a vision transformer backbone.\n- **方法**：未在摘要中明确说明方法\n- **主要贡献**：未在摘要中明确说明\n- **实验证据**：The paper reports results on a dataset that is not released publicly and does not provide training cost details.\n- **局限性**：We study smoke detection under limited annotation budgets using a vision transformer backbone.\n- **证据引用**：mock-smoke-2026-07；https://example.invalid/mock-papers/mock-smoke-2026-07\n- **置信度（启发式）**：0.65（自评分数，非统计校准概率）\n\n### 轻量化深度学习烟雾检测方法研究\n\n- **作者**：王明、李静\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`mock-smoke-2025-02`\n- **摘要页**：https://example.invalid/mock-papers/mock-smoke-2025-02\n- **当前分析依据**：仅基于标题与摘要；**未获取或解析全文**\n\n> 以下字段由模型基于**摘要**归纳，措辞可能与原文不同；无法从摘要判断的内容标记为“未在摘要中明确说明”。\n\n- **研究问题**：针对现有烟雾检测模型参数量大的问题，本文提出一种轻量化卷积网络。\n- **方法**：针对现有烟雾检测模型参数量大的问题，本文提出一种轻量化卷积网络。 我们在自建烟雾数据集上进行实验，模型参数量减少约 40%。\n- **主要贡献**：针对现有烟雾检测模型参数量大的问题，本文提出一种轻量化卷积网络。\n- **实验证据**：我们在自建烟雾数据集上进行实验，模型参数量减少约 40%。；摘要未给出具体精度数值，也未说明训练所使用的硬件配置。\n- **局限性**：摘要未给出具体精度数值，也未说明训练所使用的硬件配置。\n- **证据引用**：mock-smoke-2025-02；https://example.invalid/mock-papers/mock-smoke-2025-02\n- **置信度（启发式）**：0.45（自评分数，非统计校准概率）\n\n## 5. 复现难度与风险对比\n\n| 论文 | 代码 | 数据集 | 算力需求 | 难度 | 主要风险 |\n| --- | --- | --- | --- | --- | --- |\n| Deep Learning for Early Smoke Detection in Surveillance Video | available | mentioned_in_abstract | On the public SmokeBench dataset, the method reports 94.2% accuracy and 12 FPS on a single RTX 3060 GPU.；Training takes about 6 hours. | medium | 摘要信息有限，实际复现成本仍需全文确认 |\n| Transformer-Based Smoke Detection with Limited Annotations | not_provided | mentioned_in_abstract | The paper reports results on a dataset that is not released publicly and does not provide training cost details. | hard | 论文未提供代码链接，需要自行实现 |\n| 轻量化深度学习烟雾检测方法研究 | not_provided | mentioned_in_abstract | 摘要未给出具体精度数值，也未说明训练所使用的硬件配置。 | hard | 论文未提供代码链接，需要自行实现 |\n\n## 6. 证据核验结果\n\n- **核验结论**：通过\n- **核验范围**：仅标题与摘要（`abstract_only`）；未读取全文、图表或网页\n- **是否建议返工**：否\n- **核验摘要**：未在标题与摘要范围内发现无来源的结论。核验范围仅限摘要。\n\n**问题清单**\n\n_未发现问题。_\n\n**无来源断言**\n\n- 无\n\n**缺失证据**\n\n- 无\n\n## 7. 研究建议\n\n- **优先复现**：Deep Learning for Early Smoke Detection in Surveillance Video（代码或数据信息相对完整）\n- **谨慎复现**：Transformer-Based Smoke Detection with Limited Annotations、轻量化深度学习烟雾检测方法研究（存在代码/数据/算力信息缺口）\n- **下一步**：接入真实学术 API 与全文后，重新执行本工作流以替换模拟结论。\n\n## 8. 局限性与待补充证据\n\n- 论文数据为**模拟数据**，不代表真实发表文献。\n- 只有标题与摘要，没有全文、实验表格或附录，核验结论仅限摘要范围。\n- 未接入真实学术 API，检索结果不代表领域研究现状。\n- 复现难度是基于元数据的启发式判断，未经实际复现验证。\n",
+  "trace": [
+    {
+      "node": "plan_research",
+      "status": "ok",
+      "duration_ms": 0.5,
+      "summary": "topic='How do temporal features improve wildfire smoke detection?' years=2024-2026",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "retrieve_papers",
+      "status": "ok",
+      "duration_ms": 0.5,
+      "summary": "hit=3 source=mock status=ok",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "fetch_fulltext",
+      "status": "ok",
+      "duration_ms": 0.5,
+      "summary": "parsed=0/3 pages=0 vector=0 bm25=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "analyze_papers",
+      "status": "ok",
+      "duration_ms": 0.5,
+      "summary": "analyzed=3/3 errors=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "assess_reproduction",
+      "status": "ok",
+      "duration_ms": 0.5,
+      "summary": "assessed=3/3 errors=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "aggregate_results",
+      "status": "ok",
+      "duration_ms": 0.0,
+      "summary": "papers=3 analyses=3 assessments=3",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "verify_evidence",
+      "status": "ok",
+      "duration_ms": 0.2,
+      "summary": "passed=True issues=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "generate_report",
+      "status": "ok",
+      "duration_ms": 0.1,
+      "summary": "chars=5091 status=report_ready",
+      "error_category": null,
+      "retry": false
+    }
+  ],
+  "errors": [],
+  "model_stats": {
+    "calls": 8,
+    "failed_calls": 0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "calls_with_usage": 0,
+    "total_latency_ms": 0.6,
+    "per_role": {
+      "planner": 1,
+      "analyzer": 3,
+      "reproduction": 3,
+      "verifier": 1
+    }
+  },
+  "state": {
+    "request_id": "dd560270c0cc",
+    "user_query": "How do temporal features improve wildfire smoke detection?",
+    "started_at": 1792215019.2757375,
+    "research_plan": {
+      "research_question": "How do temporal features improve wildfire smoke detection?",
+      "topic": "How do temporal features improve wildfire smoke detection?",
+      "year_from": 2024,
+      "year_to": 2026,
+      "research_goals": [
+        "梳理 How do temporal features improve wildfire smoke detection? 的主要方法与证据"
+      ],
+      "search_queries": [
+        "How do temporal features improve wildfire smoke detection"
+      ],
+      "constraints": [
+        "仅使用检索到的论文元数据与摘要",
+        "证据核验范围限于标题与摘要，不涉及全文",
+        "不引用未提供的外部来源"
+      ]
+    },
+    "papers": [
+      {
+        "paper_id": "mock-smoke-2024-01",
+        "title": "Deep Learning for Early Smoke Detection in Surveillance Video",
+        "authors": [
+          "Li Wei",
+          "Chen Yu",
+          "Zhang Hao"
+        ],
+        "year": 2024,
+        "abstract": "Early smoke detection is critical for fire safety. We propose a lightweight spatiotemporal network that combines a MobileNetV3 backbone with a temporal attention module. On the public SmokeBench dataset, the method reports 94.2% accuracy and 12 FPS on a single RTX 3060 GPU. Training takes about 6 hours. The main limitation is sensitivity to night-time illumination.",
+        "keywords": [
+          "smoke detection",
+          "deep learning",
+          "video",
+          "fire safety"
+        ],
+        "source_url": "https://example.invalid/mock-papers/mock-smoke-2024-01",
+        "doi": "10.0000/mock.2024.01",
+        "code_url": "https://example.invalid/mock-code/mock-smoke-2024-01",
+        "is_simulated": true,
+        "source": "mock",
+        "published_date": null,
+        "pdf_url": null,
+        "categories": []
+      },
+      {
+        "paper_id": "mock-smoke-2026-07",
+        "title": "Transformer-Based Smoke Detection with Limited Annotations",
+        "authors": [
+          "H. Tanaka",
+          "Y. Sato"
+        ],
+        "year": 2026,
+        "abstract": "We study smoke detection under limited annotation budgets using a vision transformer backbone. The paper reports results on a dataset that is not released publicly and does not provide training cost details. No code repository is mentioned.",
+        "keywords": [
+          "smoke detection",
+          "transformer",
+          "weak supervision"
+        ],
+        "source_url": "https://example.invalid/mock-papers/mock-smoke-2026-07",
+        "doi": null,
+        "code_url": null,
+        "is_simulated": true,
+        "source": "mock",
+        "published_date": null,
+        "pdf_url": null,
+        "categories": []
+      },
+      {
+        "paper_id": "mock-smoke-2025-02",
+        "title": "轻量化深度学习烟雾检测方法研究",
+        "authors": [
+          "王明",
+          "李静"
+        ],
+        "year": 2025,
+        "abstract": "针对现有烟雾检测模型参数量大的问题，本文提出一种轻量化卷积网络。我们在自建烟雾数据集上进行实验，模型参数量减少约 40%。摘要未给出具体精度数值，也未说明训练所使用的硬件配置。",
+        "keywords": [
+          "烟雾检测",
+          "轻量化",
+          "深度学习"
+        ],
+        "source_url": "https://example.invalid/mock-papers/mock-smoke-2025-02",
+        "doi": null,
+        "code_url": null,
+        "is_simulated": true,
+        "source": "mock",
+        "published_date": null,
+        "pdf_url": null,
+        "categories": []
+      }
+    ],
+    "search_outcome": {
+      "status": "ok",
+      "source": "mock",
+      "queries": [
+        "How do temporal features improve wildfire smoke detection"
+      ],
+      "errors": [],
+      "considered": 7,
+      "returned": 3
+    },
+    "fulltext_status": {
+      "mock-smoke-2024-01": {
+        "status": "not_available",
+        "page_count": 0,
+        "paragraph_count": 0,
+        "from_cache": false,
+        "parser": "pymupdf",
+        "parser_version": null,
+        "message": "该论文没有可用的 PDF 链接",
+        "local_path": null
+      },
+      "mock-smoke-2026-07": {
+        "status": "not_available",
+        "page_count": 0,
+        "paragraph_count": 0,
+        "from_cache": false,
+        "parser": "pymupdf",
+        "parser_version": null,
+        "message": "该论文没有可用的 PDF 链接",
+        "local_path": null
+      },
+      "mock-smoke-2025-02": {
+        "status": "not_available",
+        "page_count": 0,
+        "paragraph_count": 0,
+        "from_cache": false,
+        "parser": "pymupdf",
+        "parser_version": null,
+        "message": "该论文没有可用的 PDF 链接",
+        "local_path": null
+      }
+    },
+    "paper_analyses": [
+      {
+        "paper_id": "mock-smoke-2024-01",
+        "research_problem": "Early smoke detection is critical for fire safety.",
+        "method": "We propose a lightweight spatiotemporal network that combines a MobileNetV3 backbone with a temporal attention module.",
+        "claimed_contributions": [
+          "We propose a lightweight spatiotemporal network that combines a MobileNetV3 backbone with a temporal attention module."
+        ],
+        "experimental_evidence": [
+          "On the public SmokeBench dataset, the method reports 94.2% accuracy and 12 FPS on a single RTX 3060 GPU."
+        ],
+        "limitations": [
+          "The main limitation is sensitivity to night-time illumination."
+        ],
+        "evidence_refs": [
+          "mock-smoke-2024-01",
+          "https://example.invalid/mock-papers/mock-smoke-2024-01"
+        ],
+        "confidence": 0.65,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "abstract",
+        "evidence_details": []
+      },
+      {
+        "paper_id": "mock-smoke-2026-07",
+        "research_problem": "We study smoke detection under limited annotation budgets using a vision transformer backbone.",
+        "method": "未在摘要中明确说明方法",
+        "claimed_contributions": [
+          "未在摘要中明确说明"
+        ],
+        "experimental_evidence": [
+          "The paper reports results on a dataset that is not released publicly and does not provide training cost details."
+        ],
+        "limitations": [
+          "We study smoke detection under limited annotation budgets using a vision transformer backbone."
+        ],
+        "evidence_refs": [
+          "mock-smoke-2026-07",
+          "https://example.invalid/mock-papers/mock-smoke-2026-07"
+        ],
+        "confidence": 0.65,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "abstract",
+        "evidence_details": []
+      },
+      {
+        "paper_id": "mock-smoke-2025-02",
+        "research_problem": "针对现有烟雾检测模型参数量大的问题，本文提出一种轻量化卷积网络。",
+        "method": "针对现有烟雾检测模型参数量大的问题，本文提出一种轻量化卷积网络。 我们在自建烟雾数据集上进行实验，模型参数量减少约 40%。",
+        "claimed_contributions": [
+          "针对现有烟雾检测模型参数量大的问题，本文提出一种轻量化卷积网络。"
+        ],
+        "experimental_evidence": [
+          "我们在自建烟雾数据集上进行实验，模型参数量减少约 40%。",
+          "摘要未给出具体精度数值，也未说明训练所使用的硬件配置。"
+        ],
+        "limitations": [
+          "摘要未给出具体精度数值，也未说明训练所使用的硬件配置。"
+        ],
+        "evidence_refs": [
+          "mock-smoke-2025-02",
+          "https://example.invalid/mock-papers/mock-smoke-2025-02"
+        ],
+        "confidence": 0.45,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "abstract",
+        "evidence_details": []
+      }
+    ],
+    "reproduction_assessments": [
+      {
+        "paper_id": "mock-smoke-2024-01",
+        "code_availability": "available",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "On the public SmokeBench dataset, the method reports 94.2% accuracy and 12 FPS on a single RTX 3060 GPU.；Training takes about 6 hours.",
+        "estimated_difficulty": "medium",
+        "reproduction_risks": [
+          "摘要信息有限，实际复现成本仍需全文确认"
+        ],
+        "recommendation": "可优先尝试复现：代码与数据集信息相对齐全。",
+        "evidence_refs": [
+          "mock-smoke-2024-01",
+          "https://example.invalid/mock-papers/mock-smoke-2024-01",
+          "https://example.invalid/mock-code/mock-smoke-2024-01"
+        ]
+      },
+      {
+        "paper_id": "mock-smoke-2026-07",
+        "code_availability": "not_provided",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "The paper reports results on a dataset that is not released publicly and does not provide training cost details.",
+        "estimated_difficulty": "hard",
+        "reproduction_risks": [
+          "论文未提供代码链接，需要自行实现"
+        ],
+        "recommendation": "建议先补充代码或数据获取信息，再决定是否投入复现。",
+        "evidence_refs": [
+          "mock-smoke-2026-07",
+          "https://example.invalid/mock-papers/mock-smoke-2026-07"
+        ]
+      },
+      {
+        "paper_id": "mock-smoke-2025-02",
+        "code_availability": "not_provided",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "摘要未给出具体精度数值，也未说明训练所使用的硬件配置。",
+        "estimated_difficulty": "hard",
+        "reproduction_risks": [
+          "论文未提供代码链接，需要自行实现"
+        ],
+        "recommendation": "建议先补充代码或数据获取信息，再决定是否投入复现。",
+        "evidence_refs": [
+          "mock-smoke-2025-02",
+          "https://example.invalid/mock-papers/mock-smoke-2025-02"
+        ]
+      }
+    ],
+    "aggregate_summary": {
+      "paper_count": 3,
+      "analysis_count": 3,
+      "assessment_count": 3,
+      "missing_analysis": [],
+      "missing_assessment": [],
+      "rows": [
+        {
+          "paper_id": "mock-smoke-2024-01",
+          "title": "Deep Learning for Early Smoke Detection in Surveillance Video",
+          "year": 2024,
+          "source_url": "https://example.invalid/mock-papers/mock-smoke-2024-01",
+          "is_simulated": true,
+          "has_analysis": true,
+          "has_assessment": true,
+          "difficulty": "medium"
+        },
+        {
+          "paper_id": "mock-smoke-2026-07",
+          "title": "Transformer-Based Smoke Detection with Limited Annotations",
+          "year": 2026,
+          "source_url": "https://example.invalid/mock-papers/mock-smoke-2026-07",
+          "is_simulated": true,
+          "has_analysis": true,
+          "has_assessment": true,
+          "difficulty": "hard"
+        },
+        {
+          "paper_id": "mock-smoke-2025-02",
+          "title": "轻量化深度学习烟雾检测方法研究",
+          "year": 2025,
+          "source_url": "https://example.invalid/mock-papers/mock-smoke-2025-02",
+          "is_simulated": true,
+          "has_analysis": true,
+          "has_assessment": true,
+          "difficulty": "hard"
+        }
+      ]
+    },
+    "verification_result": {
+      "passed": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "missing_evidence": [],
+      "retry_recommended": false,
+      "verification_summary": "未在标题与摘要范围内发现无来源的结论。核验范围仅限摘要。",
+      "scope": "abstract_only",
+      "reviewed_paper_ids": [
+        "mock-smoke-2024-01",
+        "mock-smoke-2026-07",
+        "mock-smoke-2025-02"
+      ]
+    },
+    "final_report": "# ResearchPilot 研究报告\n\n> **数据来源声明**：本报告基于**本地模拟论文数据集**生成，所有 `source_url` 均指向不可解析的 `example.invalid` 域名。**这不是真实文献调研结果**，不得用于学术引用或事实判断。\n\n- **请求 ID**：`dd560270c0cc`\n- **生成时间**：2026-10-17T13:30:19+08:00\n- **工作流状态**：`report_ready`\n- **证据返工次数**：0\n\n## 1. 研究问题概述\n\n**研究问题**：How do temporal features improve wildfire smoke detection?\n\n**主题**：How do temporal features improve wildfire smoke detection?　**年份范围**：2024–2026\n\n**研究目标**\n\n- 梳理 How do temporal features improve wildfire smoke detection? 的主要方法与证据\n\n**约束**\n\n- 仅使用检索到的论文元数据与摘要\n- 证据核验范围限于标题与摘要，不涉及全文\n- 不引用未提供的外部来源\n\n## 2. 检索范围与数据来源\n\n- **数据来源**：当前检索结果为本地模拟数据集，来源域名 example.invalid 不可解析，不代表任何真实发表文献。\n- **候选论文数**：3\n- **检索状态**：`ok`（候选池 7 条，最终返回 3 条）\n- **检索查询**：How do temporal features improve wildfire smoke detection\n- **证据范围**：仅标题与摘要（`abstract_only`）\n- **全文获取**：0/3 篇已解析（0 页 / 0 段）；失败或不可用 3 篇\n\n## 3. 候选论文列表\n\n| # | 标题 | 年份 | 来源 | 论文 ID | 摘要页 | PDF |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | Deep Learning for Early Smoke Detection in Surveillance Video | 2024 | mock | `mock-smoke-2024-01` | [摘要页](https://example.invalid/mock-papers/mock-smoke-2024-01) | — |\n| 2 | Transformer-Based Smoke Detection with Limited Annotations | 2026 | mock | `mock-smoke-2026-07` | [摘要页](https://example.invalid/mock-papers/mock-smoke-2026-07) | — |\n| 3 | 轻量化深度学习烟雾检测方法研究 | 2025 | mock | `mock-smoke-2025-02` | [摘要页](https://example.invalid/mock-papers/mock-smoke-2025-02) | — |\n\n## 4. 论文方法与贡献对比\n\n### Deep Learning for Early Smoke Detection in Surveillance Video\n\n- **作者**：Li Wei、Chen Yu、Zhang Hao\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`mock-smoke-2024-01`\n- **摘要页**：https://example.invalid/mock-papers/mock-smoke-2024-01\n- **当前分析依据**：仅基于标题与摘要；**未获取或解析全文**\n\n> 以下字段由模型基于**摘要**归纳，措辞可能与原文不同；无法从摘要判断的内容标记为“未在摘要中明确说明”。\n\n- **研究问题**：Early smoke detection is critical for fire safety.\n- **方法**：We propose a lightweight spatiotemporal network that combines a MobileNetV3 backbone with a temporal attention module.\n- **主要贡献**：We propose a lightweight spatiotemporal network that combines a MobileNetV3 backbone with a temporal attention module.\n- **实验证据**：On the public SmokeBench dataset, the method reports 94.2% accuracy and 12 FPS on a single RTX 3060 GPU.\n- **局限性**：The main limitation is sensitivity to night-time illumination.\n- **证据引用**：mock-smoke-2024-01；https://example.invalid/mock-papers/mock-smoke-2024-01\n- **置信度（启发式）**：0.65（自评分数，非统计校准概率）\n\n### Transformer-Based Smoke Detection with Limited Annotations\n\n- **作者**：H. Tanaka、Y. Sato\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`mock-smoke-2026-07`\n- **摘要页**：https://example.invalid/mock-papers/mock-smoke-2026-07\n- **当前分析依据**：仅基于标题与摘要；**未获取或解析全文**\n\n> 以下字段由模型基于**摘要**归纳，措辞可能与原文不同；无法从摘要判断的内容标记为“未在摘要中明确说明”。\n\n- **研究问题**：We study smoke detection under limited annotation budgets using a vision transformer backbone.\n- **方法**：未在摘要中明确说明方法\n- **主要贡献**：未在摘要中明确说明\n- **实验证据**：The paper reports results on a dataset that is not released publicly and does not provide training cost details.\n- **局限性**：We study smoke detection under limited annotation budgets using a vision transformer backbone.\n- **证据引用**：mock-smoke-2026-07；https://example.invalid/mock-papers/mock-smoke-2026-07\n- **置信度（启发式）**：0.65（自评分数，非统计校准概率）\n\n### 轻量化深度学习烟雾检测方法研究\n\n- **作者**：王明、李静\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`mock-smoke-2025-02`\n- **摘要页**：https://example.invalid/mock-papers/mock-smoke-2025-02\n- **当前分析依据**：仅基于标题与摘要；**未获取或解析全文**\n\n> 以下字段由模型基于**摘要**归纳，措辞可能与原文不同；无法从摘要判断的内容标记为“未在摘要中明确说明”。\n\n- **研究问题**：针对现有烟雾检测模型参数量大的问题，本文提出一种轻量化卷积网络。\n- **方法**：针对现有烟雾检测模型参数量大的问题，本文提出一种轻量化卷积网络。 我们在自建烟雾数据集上进行实验，模型参数量减少约 40%。\n- **主要贡献**：针对现有烟雾检测模型参数量大的问题，本文提出一种轻量化卷积网络。\n- **实验证据**：我们在自建烟雾数据集上进行实验，模型参数量减少约 40%。；摘要未给出具体精度数值，也未说明训练所使用的硬件配置。\n- **局限性**：摘要未给出具体精度数值，也未说明训练所使用的硬件配置。\n- **证据引用**：mock-smoke-2025-02；https://example.invalid/mock-papers/mock-smoke-2025-02\n- **置信度（启发式）**：0.45（自评分数，非统计校准概率）\n\n## 5. 复现难度与风险对比\n\n| 论文 | 代码 | 数据集 | 算力需求 | 难度 | 主要风险 |\n| --- | --- | --- | --- | --- | --- |\n| Deep Learning for Early Smoke Detection in Surveillance Video | available | mentioned_in_abstract | On the public SmokeBench dataset, the method reports 94.2% accuracy and 12 FPS on a single RTX 3060 GPU.；Training takes about 6 hours. | medium | 摘要信息有限，实际复现成本仍需全文确认 |\n| Transformer-Based Smoke Detection with Limited Annotations | not_provided | mentioned_in_abstract | The paper reports results on a dataset that is not released publicly and does not provide training cost details. | hard | 论文未提供代码链接，需要自行实现 |\n| 轻量化深度学习烟雾检测方法研究 | not_provided | mentioned_in_abstract | 摘要未给出具体精度数值，也未说明训练所使用的硬件配置。 | hard | 论文未提供代码链接，需要自行实现 |\n\n## 6. 证据核验结果\n\n- **核验结论**：通过\n- **核验范围**：仅标题与摘要（`abstract_only`）；未读取全文、图表或网页\n- **是否建议返工**：否\n- **核验摘要**：未在标题与摘要范围内发现无来源的结论。核验范围仅限摘要。\n\n**问题清单**\n\n_未发现问题。_\n\n**无来源断言**\n\n- 无\n\n**缺失证据**\n\n- 无\n\n## 7. 研究建议\n\n- **优先复现**：Deep Learning for Early Smoke Detection in Surveillance Video（代码或数据信息相对完整）\n- **谨慎复现**：Transformer-Based Smoke Detection with Limited Annotations、轻量化深度学习烟雾检测方法研究（存在代码/数据/算力信息缺口）\n- **下一步**：接入真实学术 API 与全文后，重新执行本工作流以替换模拟结论。\n\n## 8. 局限性与待补充证据\n\n- 论文数据为**模拟数据**，不代表真实发表文献。\n- 只有标题与摘要，没有全文、实验表格或附录，核验结论仅限摘要范围。\n- 未接入真实学术 API，检索结果不代表领域研究现状。\n- 复现难度是基于元数据的启发式判断，未经实际复现验证。\n",
+    "errors": [],
+    "execution_trace": [
+      {
+        "node": "plan_research",
+        "status": "ok",
+        "duration_ms": 0.5,
+        "summary": "topic='How do temporal features improve wildfire smoke detection?' years=2024-2026",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "retrieve_papers",
+        "status": "ok",
+        "duration_ms": 0.5,
+        "summary": "hit=3 source=mock status=ok",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "fetch_fulltext",
+        "status": "ok",
+        "duration_ms": 0.5,
+        "summary": "parsed=0/3 pages=0 vector=0 bm25=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "analyze_papers",
+        "status": "ok",
+        "duration_ms": 0.5,
+        "summary": "analyzed=3/3 errors=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "assess_reproduction",
+        "status": "ok",
+        "duration_ms": 0.5,
+        "summary": "assessed=3/3 errors=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "aggregate_results",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "summary": "papers=3 analyses=3 assessments=3",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "verify_evidence",
+        "status": "ok",
+        "duration_ms": 0.2,
+        "summary": "passed=True issues=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "generate_report",
+        "status": "ok",
+        "duration_ms": 0.1,
+        "summary": "chars=5091 status=report_ready",
+        "error_category": null,
+        "retry": false
+      }
+    ],
+    "retry_count": 0,
+    "rework_paper_ids": [],
+    "rework_branches": [],
+    "status": "report_ready",
+    "data_source_note": "当前检索结果为本地模拟数据集，来源域名 example.invalid 不可解析，不代表任何真实发表文献。",
+    "model_stats": {
+      "calls": 8,
+      "failed_calls": 0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "calls_with_usage": 0,
+      "total_latency_ms": 0.6,
+      "per_role": {
+        "planner": 1,
+        "analyzer": 3,
+        "reproduction": 3,
+        "verifier": 1
+      }
+    }
+  }
+}

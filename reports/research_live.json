@@ -1,0 +1,583 @@
+{
+  "request_id": "39c51c3e667d",
+  "status": "report_ready",
+  "report_markdown": "# ResearchPilot 研究报告\n\n> **数据来源声明**：本报告基于**本地模拟论文数据集**生成，所有 `source_url` 均指向不可解析的 `example.invalid` 域名。**这不是真实文献调研结果**，不得用于学术引用或事实判断。\n\n- **请求 ID**：`39c51c3e667d`\n- **生成时间**：2026-10-17T11:36:27+08:00\n- **工作流状态**：`report_ready`\n- **证据返工次数**：1\n\n## 1. 研究问题概述\n\n**研究问题**：分析 2024—2026 年深度学习烟雾检测研究，比较不同方法的特点，并评估这些论文的复现难度。\n\n**主题**：深度学习烟雾检测　**年份范围**：2024–2026\n\n**研究目标**\n\n- 梳理 2024—2026 年深度学习烟雾检测的代表性研究与方法\n- 比较不同方法的技术特点、网络架构与创新点\n- 评估各论文的复现难度，包括数据可得性、代码开源情况与实验配置\n- 总结该领域的研究趋势与可复现性现状\n\n**约束**\n\n- 时间范围限定为 2024—2026 年\n- 聚焦深度学习方法\n- 需比较方法特点\n- 需评估论文复现难度\n\n## 2. 检索范围与数据来源\n\n- **数据来源**：当前检索结果为本地模拟数据集，来源域名 example.invalid 不可解析，不代表任何真实发表文献。\n- **候选论文数**：3\n- **检索状态**：`ok`（远程候选 7 条，最终返回 3 条）\n- **检索查询**：deep learning smoke detection 2024 2025 2026；smoke detection transformer deep learning 2025；wildfire smoke detection deep learning 2024 2025；video smoke detection deep learning 2025\n- **证据范围**：仅标题与摘要（`abstract_only`）\n\n## 3. 候选论文列表\n\n| # | 标题 | 年份 | 来源 | 论文 ID | 摘要页 | PDF |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | Deep Learning for Early Smoke Detection in Surveillance Video | 2024 | mock | `mock-smoke-2024-01` | [摘要页](https://example.invalid/mock-papers/mock-smoke-2024-01) | — |\n| 2 | 轻量化深度学习烟雾检测方法研究 | 2025 | mock | `mock-smoke-2025-02` | [摘要页](https://example.invalid/mock-papers/mock-smoke-2025-02) | — |\n| 3 | Transformer-Based Smoke Detection with Limited Annotations | 2026 | mock | `mock-smoke-2026-07` | [摘要页](https://example.invalid/mock-papers/mock-smoke-2026-07) | — |\n\n## 4. 论文方法与贡献对比\n\n### Deep Learning for Early Smoke Detection in Surveillance Video\n\n- **作者**：Li Wei、Chen Yu、Zhang Hao\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`mock-smoke-2024-01`\n- **摘要页**：https://example.invalid/mock-papers/mock-smoke-2024-01\n- **当前分析依据**：仅基于标题与摘要；**未获取或解析全文**\n\n> 以下字段由模型基于**摘要**归纳，措辞可能与原文不同；无法从摘要判断的内容标记为“未在摘要中明确说明”。\n\n- **研究问题**：监控视频中的早期烟雾检测对消防安全至关重要；论文针对该任务提出方法，并指出夜间光照敏感性是主要局限。\n- **方法**：提出一种轻量级时空网络，将 MobileNetV3 主干网络与时间注意力模块相结合。\n- **主要贡献**：提出一种结合 MobileNetV3 主干与时间注意力模块的轻量级时空网络，用于监控视频早期烟雾检测；在公开 SmokeBench 数据集上报告 94.2% 准确率，单张 RTX 3060 GPU 上达到 12 FPS；训练耗时约 6 小时\n- **实验证据**：在公开 SmokeBench 数据集上报告 94.2% 准确率；单张 RTX 3060 GPU 上达到 12 FPS；训练耗时约 6 小时\n- **局限性**：对夜间光照敏感\n- **证据引用**：mock-smoke-2024-01；https://example.invalid/mock-papers/mock-smoke-2024-01；10.0000/mock.2024.01\n- **置信度（启发式）**：0.9（自评分数，非统计校准概率）\n\n### 轻量化深度学习烟雾检测方法研究\n\n- **作者**：王明、李静\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`mock-smoke-2025-02`\n- **摘要页**：https://example.invalid/mock-papers/mock-smoke-2025-02\n- **当前分析依据**：仅基于标题与摘要；**未获取或解析全文**\n\n> 以下字段由模型基于**摘要**归纳，措辞可能与原文不同；无法从摘要判断的内容标记为“未在摘要中明确说明”。\n\n- **研究问题**：现有烟雾检测模型参数量大。\n- **方法**：提出一种轻量化卷积网络，并在自建烟雾数据集上进行实验。\n- **主要贡献**：提出一种轻量化卷积网络以应对现有烟雾检测模型参数量大的问题；在自建烟雾数据集上进行实验，模型参数量减少约 40%\n- **实验证据**：在自建烟雾数据集上进行实验，模型参数量减少约 40%；摘要未给出具体精度数值，也未说明训练所使用的硬件配置\n- **局限性**：未在摘要中明确说明\n- **证据引用**：mock-smoke-2025-02；https://example.invalid/mock-papers/mock-smoke-2025-02\n- **置信度（启发式）**：0.4（自评分数，非统计校准概率）\n\n### Transformer-Based Smoke Detection with Limited Annotations\n\n- **作者**：H. Tanaka、Y. Sato\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`mock-smoke-2026-07`\n- **摘要页**：https://example.invalid/mock-papers/mock-smoke-2026-07\n- **当前分析依据**：仅基于标题与摘要；**未获取或解析全文**\n\n> 以下字段由模型基于**摘要**归纳，措辞可能与原文不同；无法从摘要判断的内容标记为“未在摘要中明确说明”。\n\n- **研究问题**：在标注预算有限（limited annotation budgets）的条件下进行烟雾检测。\n- **方法**：使用视觉 Transformer（vision transformer）骨干网络进行烟雾检测。\n- **主要贡献**：研究标注预算有限条件下的烟雾检测问题；采用视觉 Transformer 骨干网络\n- **实验证据**：未提供（摘要中未说明实验设置或结果）\n- **局限性**：所用数据集未公开（not released publicly）；未提供训练成本细节（does not provide training cost details）；未提及代码仓库（No code repository is mentioned）\n- **证据引用**：mock-smoke-2026-07；https://example.invalid/mock-papers/mock-smoke-2026-07\n- **置信度（启发式）**：0.6（自评分数，非统计校准概率）\n\n## 5. 复现难度与风险对比\n\n| 论文 | 代码 | 数据集 | 算力需求 | 难度 | 主要风险 |\n| --- | --- | --- | --- | --- | --- |\n| Deep Learning for Early Smoke Detection in Surveillance Video | available | mentioned_in_abstract | Single RTX 3060 GPU; training takes about 6 hours | medium | Dataset SmokeBench is only mentioned in the abstract; no dataset link is provided；Reported performance is sensitive to night-time illumination, which may be hard to replicate without the original lighting conditions；Temporal attention module details are not described in the abstract；Results are from a simulated mock paper and may not correspond to a real publication |\n| 轻量化深度学习烟雾检测方法研究 | not_provided | mentioned_in_abstract | unknown | unknown | 自建烟雾数据集未公开，数据获取与构建方式不明；未提供代码链接，模型实现细节无法直接复用；摘要未给出具体精度数值，难以验证复现效果；未说明训练硬件配置，实验环境无法对齐 |\n| Transformer-Based Smoke Detection with Limited Annotations | not_provided | not_provided | unknown | hard | No code repository is mentioned, so the implementation must be recreated from the abstract alone；The dataset is not released publicly, so the reported results cannot be verified on the same data；Training cost details are not provided, so compute requirements are unknown；The abstract gives no architectural details beyond a vision transformer backbone；The abstract gives no hyperparameters or training procedure details |\n\n## 6. 证据核验结果\n\n- **核验结论**：通过\n- **核验范围**：仅标题与摘要（`abstract_only`），未读取全文、PDF 或网页\n- **是否建议返工**：否\n- **核验摘要**：All three papers' analyses and reproduction assessments are broadly consistent with the supplied titles and abstracts. Method descriptions, reported metrics (94.2% accuracy, 12 FPS, ~6 hours training, ~40% parameter reduction), and stated limitations (night-time sensitivity, non-public dataset, no code mention, missing training cost) all appear in the abstracts. Minor overreach exists where code availability for mock-smoke-2024-01 is treated as abstract-supported (it derives from a mock code_url metadata field) and where mock-smoke-2026-07 is said to require reimplementation from the abstract alone. No full text, PDF, or web sources were consulted; verification is limited to abstract_only scope.\n\n**问题清单**\n\n| 类型 | 论文 | 严重度 | 需要返工 | 说明 |\n| --- | --- | --- | --- | --- |\n| overreach_from_abstract | mock-smoke-2024-01 | low | 否 | The assessment states 'Code is available via the supplied code_url' and treats code_availability as 'available'. The abstract itself does not mention any code repository; the code_url is a metadata field (example.invalid mock URL), not abstract evidence. The recommendation should be framed as metadata-based, not abstract-supported. |\n| unsupported_inference | mock-smoke-2024-01 | low | 否 | The reproduction risk 'Temporal attention module details are not described in the abstract' is a valid observation, but the assessment's claim that reproduction is 'feasible' relies on code availability that is not evidenced in the abstract; feasibility should be conditioned on the mock code_url only. |\n| unsupported_inference | mock-smoke-2026-07 | low | 否 | The assessment lists 'The abstract gives no hyperparameters or training procedure details' as a reproduction risk. The abstract indeed omits these, but the assessment also asserts 'the implementation must be recreated from the abstract alone' — this is an inference beyond the abstract, which only says no code repository is mentioned (code could exist elsewhere). |\n| scope_mismatch | — | low | 否 | The research plan asks for cross-paper comparison of method characteristics and an overall reproducibility trend summary, but the supplied analyses/assessments are per-paper only; no comparative synthesis is present. This is a gap relative to the stated research goals, though within abstract-only scope it may be acceptable. |\n\n**无来源断言**\n\n- mock-smoke-2024-01: 'Code is available via the supplied code_url' — code availability is not stated in the abstract; only a mock metadata URL is supplied.\n- mock-smoke-2026-07: 'the implementation must be recreated from the abstract alone' — the abstract only states no code repository is mentioned, not that no implementation exists.\n- The reproduction risk 'Temporal attention module details are not described in the abstract' is a valid observation, but the assessment's claim that reproduction is 'feasible' relies on code availability that is not evidenced in the abstract; feasibility should be conditioned on the mock code_url only.\n- The assessment lists 'The abstract gives no hyperparameters or training procedure details' as a reproduction risk. The abstract indeed omits these, but the assessment also asserts 'the implementation must be recreated from the abstract alone' — this is an inference beyond the abstract, which only says no code repository is mentioned (code could exist elsewhere).\n\n**缺失证据**\n\n- No abstract-level evidence of code release for mock-smoke-2024-01 (code_url is a mock metadata field, not abstract content).\n- No comparative synthesis across the three papers addressing the research goal of comparing method characteristics.\n- No abstract-level dataset link or access conditions for SmokeBench in mock-smoke-2024-01.\n\n## 7. 研究建议\n\n- **优先复现**：Deep Learning for Early Smoke Detection in Surveillance Video（代码或数据信息相对完整）\n- **谨慎复现**：轻量化深度学习烟雾检测方法研究、Transformer-Based Smoke Detection with Limited Annotations（存在代码/数据/算力信息缺口）\n- **下一步**：接入真实学术 API 与全文后，重新执行本工作流以替换模拟结论。\n\n## 8. 局限性与待补充证据\n\n- 论文数据为**模拟数据**，不代表真实发表文献。\n- 只有标题与摘要，没有全文、实验表格或附录，核验结论仅限摘要范围。\n- 未接入真实学术 API，检索结果不代表领域研究现状。\n- 复现难度是基于元数据的启发式判断，未经实际复现验证。\n- 待补充证据：No abstract-level evidence of code release for mock-smoke-2024-01 (code_url is a mock metadata field, not abstract content).；No comparative synthesis across the three papers addressing the research goal of comparing method characteristics.；No abstract-level dataset link or access conditions for SmokeBench in mock-smoke-2024-01.\n",
+  "trace": [
+    {
+      "node": "plan_research",
+      "status": "ok",
+      "duration_ms": 1755.1,
+      "summary": "topic='深度学习烟雾检测' years=2024-2026",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "retrieve_papers",
+      "status": "ok",
+      "duration_ms": 1.2,
+      "summary": "hit=3 source=mock status=ok",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "analyze_papers",
+      "status": "ok",
+      "duration_ms": 1490.6,
+      "summary": "analyzed=3/3 errors=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "assess_reproduction",
+      "status": "ok",
+      "duration_ms": 1962.7,
+      "summary": "assessed=3/3 errors=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "aggregate_results",
+      "status": "ok",
+      "duration_ms": 0.0,
+      "summary": "papers=3 analyses=3 assessments=3",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "verify_evidence",
+      "status": "ok",
+      "duration_ms": 3735.0,
+      "summary": "passed=False issues=3",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "prepare_rework",
+      "status": "ok",
+      "duration_ms": 0.0,
+      "summary": "retry=1 branches=['analyze_papers', 'assess_reproduction'] papers=1",
+      "error_category": null,
+      "retry": true
+    },
+    {
+      "node": "analyze_papers",
+      "status": "ok",
+      "duration_ms": 1301.0,
+      "summary": "analyzed=1/1 errors=0",
+      "error_category": null,
+      "retry": true
+    },
+    {
+      "node": "assess_reproduction",
+      "status": "ok",
+      "duration_ms": 1577.7,
+      "summary": "assessed=1/1 errors=0",
+      "error_category": null,
+      "retry": true
+    },
+    {
+      "node": "aggregate_results",
+      "status": "ok",
+      "duration_ms": 0.1,
+      "summary": "papers=3 analyses=3 assessments=3",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "verify_evidence",
+      "status": "ok",
+      "duration_ms": 4139.9,
+      "summary": "passed=True issues=4",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "generate_report",
+      "status": "ok",
+      "duration_ms": 0.5,
+      "summary": "chars=9458 status=report_ready",
+      "error_category": null,
+      "retry": false
+    }
+  ],
+  "errors": [],
+  "model_stats": {
+    "calls": 11,
+    "failed_calls": 0,
+    "prompt_tokens": 10624,
+    "completion_tokens": 3607,
+    "calls_with_usage": 11,
+    "total_latency_ms": 21915.3,
+    "per_role": {
+      "planner": 1,
+      "analyzer": 4,
+      "reproduction": 4,
+      "verifier": 2
+    }
+  },
+  "state": {
+    "request_id": "39c51c3e667d",
+    "user_query": "请分析 2024—2026 年深度学习烟雾检测研究，比较方法特点，并评估论文的复现难度。",
+    "started_at": 1792208173.969775,
+    "research_plan": {
+      "research_question": "分析 2024—2026 年深度学习烟雾检测研究，比较不同方法的特点，并评估这些论文的复现难度。",
+      "topic": "深度学习烟雾检测",
+      "year_from": 2024,
+      "year_to": 2026,
+      "research_goals": [
+        "梳理 2024—2026 年深度学习烟雾检测的代表性研究与方法",
+        "比较不同方法的技术特点、网络架构与创新点",
+        "评估各论文的复现难度，包括数据可得性、代码开源情况与实验配置",
+        "总结该领域的研究趋势与可复现性现状"
+      ],
+      "search_queries": [
+        "deep learning smoke detection 2024 2025 2026",
+        "smoke detection transformer deep learning 2025",
+        "wildfire smoke detection deep learning 2024 2025",
+        "video smoke detection deep learning 2025"
+      ],
+      "constraints": [
+        "时间范围限定为 2024—2026 年",
+        "聚焦深度学习方法",
+        "需比较方法特点",
+        "需评估论文复现难度"
+      ]
+    },
+    "papers": [
+      {
+        "paper_id": "mock-smoke-2024-01",
+        "title": "Deep Learning for Early Smoke Detection in Surveillance Video",
+        "authors": [
+          "Li Wei",
+          "Chen Yu",
+          "Zhang Hao"
+        ],
+        "year": 2024,
+        "abstract": "Early smoke detection is critical for fire safety. We propose a lightweight spatiotemporal network that combines a MobileNetV3 backbone with a temporal attention module. On the public SmokeBench dataset, the method reports 94.2% accuracy and 12 FPS on a single RTX 3060 GPU. Training takes about 6 hours. The main limitation is sensitivity to night-time illumination.",
+        "keywords": [
+          "smoke detection",
+          "deep learning",
+          "video",
+          "fire safety"
+        ],
+        "source_url": "https://example.invalid/mock-papers/mock-smoke-2024-01",
+        "doi": "10.0000/mock.2024.01",
+        "code_url": "https://example.invalid/mock-code/mock-smoke-2024-01",
+        "is_simulated": true,
+        "source": "mock",
+        "published_date": null,
+        "pdf_url": null,
+        "categories": []
+      },
+      {
+        "paper_id": "mock-smoke-2025-02",
+        "title": "轻量化深度学习烟雾检测方法研究",
+        "authors": [
+          "王明",
+          "李静"
+        ],
+        "year": 2025,
+        "abstract": "针对现有烟雾检测模型参数量大的问题，本文提出一种轻量化卷积网络。我们在自建烟雾数据集上进行实验，模型参数量减少约 40%。摘要未给出具体精度数值，也未说明训练所使用的硬件配置。",
+        "keywords": [
+          "烟雾检测",
+          "轻量化",
+          "深度学习"
+        ],
+        "source_url": "https://example.invalid/mock-papers/mock-smoke-2025-02",
+        "doi": null,
+        "code_url": null,
+        "is_simulated": true,
+        "source": "mock",
+        "published_date": null,
+        "pdf_url": null,
+        "categories": []
+      },
+      {
+        "paper_id": "mock-smoke-2026-07",
+        "title": "Transformer-Based Smoke Detection with Limited Annotations",
+        "authors": [
+          "H. Tanaka",
+          "Y. Sato"
+        ],
+        "year": 2026,
+        "abstract": "We study smoke detection under limited annotation budgets using a vision transformer backbone. The paper reports results on a dataset that is not released publicly and does not provide training cost details. No code repository is mentioned.",
+        "keywords": [
+          "smoke detection",
+          "transformer",
+          "weak supervision"
+        ],
+        "source_url": "https://example.invalid/mock-papers/mock-smoke-2026-07",
+        "doi": null,
+        "code_url": null,
+        "is_simulated": true,
+        "source": "mock",
+        "published_date": null,
+        "pdf_url": null,
+        "categories": []
+      }
+    ],
+    "search_outcome": {
+      "status": "ok",
+      "source": "mock",
+      "queries": [
+        "deep learning smoke detection 2024 2025 2026",
+        "smoke detection transformer deep learning 2025",
+        "wildfire smoke detection deep learning 2024 2025",
+        "video smoke detection deep learning 2025"
+      ],
+      "errors": [],
+      "considered": 7,
+      "returned": 3
+    },
+    "paper_analyses": [
+      {
+        "paper_id": "mock-smoke-2024-01",
+        "research_problem": "监控视频中的早期烟雾检测对消防安全至关重要；论文针对该任务提出方法，并指出夜间光照敏感性是主要局限。",
+        "method": "提出一种轻量级时空网络，将 MobileNetV3 主干网络与时间注意力模块相结合。",
+        "claimed_contributions": [
+          "提出一种结合 MobileNetV3 主干与时间注意力模块的轻量级时空网络，用于监控视频早期烟雾检测",
+          "在公开 SmokeBench 数据集上报告 94.2% 准确率，单张 RTX 3060 GPU 上达到 12 FPS",
+          "训练耗时约 6 小时"
+        ],
+        "experimental_evidence": [
+          "在公开 SmokeBench 数据集上报告 94.2% 准确率",
+          "单张 RTX 3060 GPU 上达到 12 FPS",
+          "训练耗时约 6 小时"
+        ],
+        "limitations": [
+          "对夜间光照敏感"
+        ],
+        "evidence_refs": [
+          "mock-smoke-2024-01",
+          "https://example.invalid/mock-papers/mock-smoke-2024-01",
+          "10.0000/mock.2024.01"
+        ],
+        "confidence": 0.9,
+        "confidence_note": "启发式自评，非统计校准概率"
+      },
+      {
+        "paper_id": "mock-smoke-2025-02",
+        "research_problem": "现有烟雾检测模型参数量大。",
+        "method": "提出一种轻量化卷积网络，并在自建烟雾数据集上进行实验。",
+        "claimed_contributions": [
+          "提出一种轻量化卷积网络以应对现有烟雾检测模型参数量大的问题",
+          "在自建烟雾数据集上进行实验，模型参数量减少约 40%"
+        ],
+        "experimental_evidence": [
+          "在自建烟雾数据集上进行实验，模型参数量减少约 40%",
+          "摘要未给出具体精度数值，也未说明训练所使用的硬件配置"
+        ],
+        "limitations": [
+          "未在摘要中明确说明"
+        ],
+        "evidence_refs": [
+          "mock-smoke-2025-02",
+          "https://example.invalid/mock-papers/mock-smoke-2025-02"
+        ],
+        "confidence": 0.4,
+        "confidence_note": "启发式自评，非统计校准概率"
+      },
+      {
+        "paper_id": "mock-smoke-2026-07",
+        "research_problem": "在标注预算有限（limited annotation budgets）的条件下进行烟雾检测。",
+        "method": "使用视觉 Transformer（vision transformer）骨干网络进行烟雾检测。",
+        "claimed_contributions": [
+          "研究标注预算有限条件下的烟雾检测问题",
+          "采用视觉 Transformer 骨干网络"
+        ],
+        "experimental_evidence": [
+          "未提供（摘要中未说明实验设置或结果）"
+        ],
+        "limitations": [
+          "所用数据集未公开（not released publicly）",
+          "未提供训练成本细节（does not provide training cost details）",
+          "未提及代码仓库（No code repository is mentioned）"
+        ],
+        "evidence_refs": [
+          "mock-smoke-2026-07",
+          "https://example.invalid/mock-papers/mock-smoke-2026-07"
+        ],
+        "confidence": 0.6,
+        "confidence_note": "启发式自评，非统计校准概率"
+      }
+    ],
+    "reproduction_assessments": [
+      {
+        "paper_id": "mock-smoke-2024-01",
+        "code_availability": "available",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "Single RTX 3060 GPU; training takes about 6 hours",
+        "estimated_difficulty": "medium",
+        "reproduction_risks": [
+          "Dataset SmokeBench is only mentioned in the abstract; no dataset link is provided",
+          "Reported performance is sensitive to night-time illumination, which may be hard to replicate without the original lighting conditions",
+          "Temporal attention module details are not described in the abstract",
+          "Results are from a simulated mock paper and may not correspond to a real publication"
+        ],
+        "recommendation": "Code is available via the supplied code_url, so reproduction is feasible; however, the SmokeBench dataset is only named in the abstract without a link, and night-time sensitivity may cause performance variance. Obtain the dataset and lighting conditions before attempting to match the reported 94.2% accuracy and 12 FPS.",
+        "evidence_refs": [
+          "mock-smoke-2024-01",
+          "https://example.invalid/mock-papers/mock-smoke-2024-01",
+          "10.0000/mock.2024.01",
+          "https://example.invalid/mock-code/mock-smoke-2024-01"
+        ]
+      },
+      {
+        "paper_id": "mock-smoke-2025-02",
+        "code_availability": "not_provided",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "unknown",
+        "estimated_difficulty": "unknown",
+        "reproduction_risks": [
+          "自建烟雾数据集未公开，数据获取与构建方式不明",
+          "未提供代码链接，模型实现细节无法直接复用",
+          "摘要未给出具体精度数值，难以验证复现效果",
+          "未说明训练硬件配置，实验环境无法对齐"
+        ],
+        "recommendation": "该论文为模拟数据且缺少代码与公开数据集，摘要信息不足以评估复现可行性；建议先获取全文确认数据集构建细节与网络结构，再决定是否尝试复现。",
+        "evidence_refs": [
+          "mock-smoke-2025-02",
+          "https://example.invalid/mock-papers/mock-smoke-2025-02"
+        ]
+      },
+      {
+        "paper_id": "mock-smoke-2026-07",
+        "code_availability": "not_provided",
+        "dataset_availability": "not_provided",
+        "compute_requirements": "unknown",
+        "estimated_difficulty": "hard",
+        "reproduction_risks": [
+          "No code repository is mentioned, so the implementation must be recreated from the abstract alone",
+          "The dataset is not released publicly, so the reported results cannot be verified on the same data",
+          "Training cost details are not provided, so compute requirements are unknown",
+          "The abstract gives no architectural details beyond a vision transformer backbone",
+          "The abstract gives no hyperparameters or training procedure details"
+        ],
+        "recommendation": "Treat this paper as hard to reproduce: the code and dataset are unavailable, and compute requirements are unknown. Before attempting reproduction, contact the authors to request the dataset and implementation details, or plan to substitute a public smoke detection dataset and document that substitution as a deviation.",
+        "evidence_refs": [
+          "mock-smoke-2026-07",
+          "https://example.invalid/mock-papers/mock-smoke-2026-07"
+        ]
+      }
+    ],
+    "aggregate_summary": {
+      "paper_count": 3,
+      "analysis_count": 3,
+      "assessment_count": 3,
+      "missing_analysis": [],
+      "missing_assessment": [],
+      "rows": [
+        {
+          "paper_id": "mock-smoke-2024-01",
+          "title": "Deep Learning for Early Smoke Detection in Surveillance Video",
+          "year": 2024,
+          "source_url": "https://example.invalid/mock-papers/mock-smoke-2024-01",
+          "is_simulated": true,
+          "has_analysis": true,
+          "has_assessment": true,
+          "difficulty": "medium"
+        },
+        {
+          "paper_id": "mock-smoke-2025-02",
+          "title": "轻量化深度学习烟雾检测方法研究",
+          "year": 2025,
+          "source_url": "https://example.invalid/mock-papers/mock-smoke-2025-02",
+          "is_simulated": true,
+          "has_analysis": true,
+          "has_assessment": true,
+          "difficulty": "unknown"
+        },
+        {
+          "paper_id": "mock-smoke-2026-07",
+          "title": "Transformer-Based Smoke Detection with Limited Annotations",
+          "year": 2026,
+          "source_url": "https://example.invalid/mock-papers/mock-smoke-2026-07",
+          "is_simulated": true,
+          "has_analysis": true,
+          "has_assessment": true,
+          "difficulty": "hard"
+        }
+      ]
+    },
+    "verification_result": {
+      "passed": true,
+      "issues": [
+        {
+          "issue_type": "overreach_from_abstract",
+          "paper_id": "mock-smoke-2024-01",
+          "description": "The assessment states 'Code is available via the supplied code_url' and treats code_availability as 'available'. The abstract itself does not mention any code repository; the code_url is a metadata field (example.invalid mock URL), not abstract evidence. The recommendation should be framed as metadata-based, not abstract-supported.",
+          "severity": "low",
+          "requires_rework": false,
+          "source": "model"
+        },
+        {
+          "issue_type": "unsupported_inference",
+          "paper_id": "mock-smoke-2024-01",
+          "description": "The reproduction risk 'Temporal attention module details are not described in the abstract' is a valid observation, but the assessment's claim that reproduction is 'feasible' relies on code availability that is not evidenced in the abstract; feasibility should be conditioned on the mock code_url only.",
+          "severity": "low",
+          "requires_rework": false,
+          "source": "model"
+        },
+        {
+          "issue_type": "unsupported_inference",
+          "paper_id": "mock-smoke-2026-07",
+          "description": "The assessment lists 'The abstract gives no hyperparameters or training procedure details' as a reproduction risk. The abstract indeed omits these, but the assessment also asserts 'the implementation must be recreated from the abstract alone' — this is an inference beyond the abstract, which only says no code repository is mentioned (code could exist elsewhere).",
+          "severity": "low",
+          "requires_rework": false,
+          "source": "model"
+        },
+        {
+          "issue_type": "scope_mismatch",
+          "paper_id": null,
+          "description": "The research plan asks for cross-paper comparison of method characteristics and an overall reproducibility trend summary, but the supplied analyses/assessments are per-paper only; no comparative synthesis is present. This is a gap relative to the stated research goals, though within abstract-only scope it may be acceptable.",
+          "severity": "low",
+          "requires_rework": false,
+          "source": "model"
+        }
+      ],
+      "unsupported_claims": [
+        "mock-smoke-2024-01: 'Code is available via the supplied code_url' — code availability is not stated in the abstract; only a mock metadata URL is supplied.",
+        "mock-smoke-2026-07: 'the implementation must be recreated from the abstract alone' — the abstract only states no code repository is mentioned, not that no implementation exists.",
+        "The reproduction risk 'Temporal attention module details are not described in the abstract' is a valid observation, but the assessment's claim that reproduction is 'feasible' relies on code availability that is not evidenced in the abstract; feasibility should be conditioned on the mock code_url only.",
+        "The assessment lists 'The abstract gives no hyperparameters or training procedure details' as a reproduction risk. The abstract indeed omits these, but the assessment also asserts 'the implementation must be recreated from the abstract alone' — this is an inference beyond the abstract, which only says no code repository is mentioned (code could exist elsewhere)."
+      ],
+      "missing_evidence": [
+        "No abstract-level evidence of code release for mock-smoke-2024-01 (code_url is a mock metadata field, not abstract content).",
+        "No comparative synthesis across the three papers addressing the research goal of comparing method characteristics.",
+        "No abstract-level dataset link or access conditions for SmokeBench in mock-smoke-2024-01."
+      ],
+      "retry_recommended": false,
+      "verification_summary": "All three papers' analyses and reproduction assessments are broadly consistent with the supplied titles and abstracts. Method descriptions, reported metrics (94.2% accuracy, 12 FPS, ~6 hours training, ~40% parameter reduction), and stated limitations (night-time sensitivity, non-public dataset, no code mention, missing training cost) all appear in the abstracts. Minor overreach exists where code availability for mock-smoke-2024-01 is treated as abstract-supported (it derives from a mock code_url metadata field) and where mock-smoke-2026-07 is said to require reimplementation from the abstract alone. No full text, PDF, or web sources were consulted; verification is limited to abstract_only scope.",
+      "scope": "abstract_only",
+      "reviewed_paper_ids": [
+        "mock-smoke-2024-01",
+        "mock-smoke-2025-02",
+        "mock-smoke-2026-07"
+      ]
+    },
+    "final_report": "# ResearchPilot 研究报告\n\n> **数据来源声明**：本报告基于**本地模拟论文数据集**生成，所有 `source_url` 均指向不可解析的 `example.invalid` 域名。**这不是真实文献调研结果**，不得用于学术引用或事实判断。\n\n- **请求 ID**：`39c51c3e667d`\n- **生成时间**：2026-10-17T11:36:27+08:00\n- **工作流状态**：`report_ready`\n- **证据返工次数**：1\n\n## 1. 研究问题概述\n\n**研究问题**：分析 2024—2026 年深度学习烟雾检测研究，比较不同方法的特点，并评估这些论文的复现难度。\n\n**主题**：深度学习烟雾检测　**年份范围**：2024–2026\n\n**研究目标**\n\n- 梳理 2024—2026 年深度学习烟雾检测的代表性研究与方法\n- 比较不同方法的技术特点、网络架构与创新点\n- 评估各论文的复现难度，包括数据可得性、代码开源情况与实验配置\n- 总结该领域的研究趋势与可复现性现状\n\n**约束**\n\n- 时间范围限定为 2024—2026 年\n- 聚焦深度学习方法\n- 需比较方法特点\n- 需评估论文复现难度\n\n## 2. 检索范围与数据来源\n\n- **数据来源**：当前检索结果为本地模拟数据集，来源域名 example.invalid 不可解析，不代表任何真实发表文献。\n- **候选论文数**：3\n- **检索状态**：`ok`（远程候选 7 条，最终返回 3 条）\n- **检索查询**：deep learning smoke detection 2024 2025 2026；smoke detection transformer deep learning 2025；wildfire smoke detection deep learning 2024 2025；video smoke detection deep learning 2025\n- **证据范围**：仅标题与摘要（`abstract_only`）\n\n## 3. 候选论文列表\n\n| # | 标题 | 年份 | 来源 | 论文 ID | 摘要页 | PDF |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | Deep Learning for Early Smoke Detection in Surveillance Video | 2024 | mock | `mock-smoke-2024-01` | [摘要页](https://example.invalid/mock-papers/mock-smoke-2024-01) | — |\n| 2 | 轻量化深度学习烟雾检测方法研究 | 2025 | mock | `mock-smoke-2025-02` | [摘要页](https://example.invalid/mock-papers/mock-smoke-2025-02) | — |\n| 3 | Transformer-Based Smoke Detection with Limited Annotations | 2026 | mock | `mock-smoke-2026-07` | [摘要页](https://example.invalid/mock-papers/mock-smoke-2026-07) | — |\n\n## 4. 论文方法与贡献对比\n\n### Deep Learning for Early Smoke Detection in Surveillance Video\n\n- **作者**：Li Wei、Chen Yu、Zhang Hao\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`mock-smoke-2024-01`\n- **摘要页**：https://example.invalid/mock-papers/mock-smoke-2024-01\n- **当前分析依据**：仅基于标题与摘要；**未获取或解析全文**\n\n> 以下字段由模型基于**摘要**归纳，措辞可能与原文不同；无法从摘要判断的内容标记为“未在摘要中明确说明”。\n\n- **研究问题**：监控视频中的早期烟雾检测对消防安全至关重要；论文针对该任务提出方法，并指出夜间光照敏感性是主要局限。\n- **方法**：提出一种轻量级时空网络，将 MobileNetV3 主干网络与时间注意力模块相结合。\n- **主要贡献**：提出一种结合 MobileNetV3 主干与时间注意力模块的轻量级时空网络，用于监控视频早期烟雾检测；在公开 SmokeBench 数据集上报告 94.2% 准确率，单张 RTX 3060 GPU 上达到 12 FPS；训练耗时约 6 小时\n- **实验证据**：在公开 SmokeBench 数据集上报告 94.2% 准确率；单张 RTX 3060 GPU 上达到 12 FPS；训练耗时约 6 小时\n- **局限性**：对夜间光照敏感\n- **证据引用**：mock-smoke-2024-01；https://example.invalid/mock-papers/mock-smoke-2024-01；10.0000/mock.2024.01\n- **置信度（启发式）**：0.9（自评分数，非统计校准概率）\n\n### 轻量化深度学习烟雾检测方法研究\n\n- **作者**：王明、李静\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`mock-smoke-2025-02`\n- **摘要页**：https://example.invalid/mock-papers/mock-smoke-2025-02\n- **当前分析依据**：仅基于标题与摘要；**未获取或解析全文**\n\n> 以下字段由模型基于**摘要**归纳，措辞可能与原文不同；无法从摘要判断的内容标记为“未在摘要中明确说明”。\n\n- **研究问题**：现有烟雾检测模型参数量大。\n- **方法**：提出一种轻量化卷积网络，并在自建烟雾数据集上进行实验。\n- **主要贡献**：提出一种轻量化卷积网络以应对现有烟雾检测模型参数量大的问题；在自建烟雾数据集上进行实验，模型参数量减少约 40%\n- **实验证据**：在自建烟雾数据集上进行实验，模型参数量减少约 40%；摘要未给出具体精度数值，也未说明训练所使用的硬件配置\n- **局限性**：未在摘要中明确说明\n- **证据引用**：mock-smoke-2025-02；https://example.invalid/mock-papers/mock-smoke-2025-02\n- **置信度（启发式）**：0.4（自评分数，非统计校准概率）\n\n### Transformer-Based Smoke Detection with Limited Annotations\n\n- **作者**：H. Tanaka、Y. Sato\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`mock-smoke-2026-07`\n- **摘要页**：https://example.invalid/mock-papers/mock-smoke-2026-07\n- **当前分析依据**：仅基于标题与摘要；**未获取或解析全文**\n\n> 以下字段由模型基于**摘要**归纳，措辞可能与原文不同；无法从摘要判断的内容标记为“未在摘要中明确说明”。\n\n- **研究问题**：在标注预算有限（limited annotation budgets）的条件下进行烟雾检测。\n- **方法**：使用视觉 Transformer（vision transformer）骨干网络进行烟雾检测。\n- **主要贡献**：研究标注预算有限条件下的烟雾检测问题；采用视觉 Transformer 骨干网络\n- **实验证据**：未提供（摘要中未说明实验设置或结果）\n- **局限性**：所用数据集未公开（not released publicly）；未提供训练成本细节（does not provide training cost details）；未提及代码仓库（No code repository is mentioned）\n- **证据引用**：mock-smoke-2026-07；https://example.invalid/mock-papers/mock-smoke-2026-07\n- **置信度（启发式）**：0.6（自评分数，非统计校准概率）\n\n## 5. 复现难度与风险对比\n\n| 论文 | 代码 | 数据集 | 算力需求 | 难度 | 主要风险 |\n| --- | --- | --- | --- | --- | --- |\n| Deep Learning for Early Smoke Detection in Surveillance Video | available | mentioned_in_abstract | Single RTX 3060 GPU; training takes about 6 hours | medium | Dataset SmokeBench is only mentioned in the abstract; no dataset link is provided；Reported performance is sensitive to night-time illumination, which may be hard to replicate without the original lighting conditions；Temporal attention module details are not described in the abstract；Results are from a simulated mock paper and may not correspond to a real publication |\n| 轻量化深度学习烟雾检测方法研究 | not_provided | mentioned_in_abstract | unknown | unknown | 自建烟雾数据集未公开，数据获取与构建方式不明；未提供代码链接，模型实现细节无法直接复用；摘要未给出具体精度数值，难以验证复现效果；未说明训练硬件配置，实验环境无法对齐 |\n| Transformer-Based Smoke Detection with Limited Annotations | not_provided | not_provided | unknown | hard | No code repository is mentioned, so the implementation must be recreated from the abstract alone；The dataset is not released publicly, so the reported results cannot be verified on the same data；Training cost details are not provided, so compute requirements are unknown；The abstract gives no architectural details beyond a vision transformer backbone；The abstract gives no hyperparameters or training procedure details |\n\n## 6. 证据核验结果\n\n- **核验结论**：通过\n- **核验范围**：仅标题与摘要（`abstract_only`），未读取全文、PDF 或网页\n- **是否建议返工**：否\n- **核验摘要**：All three papers' analyses and reproduction assessments are broadly consistent with the supplied titles and abstracts. Method descriptions, reported metrics (94.2% accuracy, 12 FPS, ~6 hours training, ~40% parameter reduction), and stated limitations (night-time sensitivity, non-public dataset, no code mention, missing training cost) all appear in the abstracts. Minor overreach exists where code availability for mock-smoke-2024-01 is treated as abstract-supported (it derives from a mock code_url metadata field) and where mock-smoke-2026-07 is said to require reimplementation from the abstract alone. No full text, PDF, or web sources were consulted; verification is limited to abstract_only scope.\n\n**问题清单**\n\n| 类型 | 论文 | 严重度 | 需要返工 | 说明 |\n| --- | --- | --- | --- | --- |\n| overreach_from_abstract | mock-smoke-2024-01 | low | 否 | The assessment states 'Code is available via the supplied code_url' and treats code_availability as 'available'. The abstract itself does not mention any code repository; the code_url is a metadata field (example.invalid mock URL), not abstract evidence. The recommendation should be framed as metadata-based, not abstract-supported. |\n| unsupported_inference | mock-smoke-2024-01 | low | 否 | The reproduction risk 'Temporal attention module details are not described in the abstract' is a valid observation, but the assessment's claim that reproduction is 'feasible' relies on code availability that is not evidenced in the abstract; feasibility should be conditioned on the mock code_url only. |\n| unsupported_inference | mock-smoke-2026-07 | low | 否 | The assessment lists 'The abstract gives no hyperparameters or training procedure details' as a reproduction risk. The abstract indeed omits these, but the assessment also asserts 'the implementation must be recreated from the abstract alone' — this is an inference beyond the abstract, which only says no code repository is mentioned (code could exist elsewhere). |\n| scope_mismatch | — | low | 否 | The research plan asks for cross-paper comparison of method characteristics and an overall reproducibility trend summary, but the supplied analyses/assessments are per-paper only; no comparative synthesis is present. This is a gap relative to the stated research goals, though within abstract-only scope it may be acceptable. |\n\n**无来源断言**\n\n- mock-smoke-2024-01: 'Code is available via the supplied code_url' — code availability is not stated in the abstract; only a mock metadata URL is supplied.\n- mock-smoke-2026-07: 'the implementation must be recreated from the abstract alone' — the abstract only states no code repository is mentioned, not that no implementation exists.\n- The reproduction risk 'Temporal attention module details are not described in the abstract' is a valid observation, but the assessment's claim that reproduction is 'feasible' relies on code availability that is not evidenced in the abstract; feasibility should be conditioned on the mock code_url only.\n- The assessment lists 'The abstract gives no hyperparameters or training procedure details' as a reproduction risk. The abstract indeed omits these, but the assessment also asserts 'the implementation must be recreated from the abstract alone' — this is an inference beyond the abstract, which only says no code repository is mentioned (code could exist elsewhere).\n\n**缺失证据**\n\n- No abstract-level evidence of code release for mock-smoke-2024-01 (code_url is a mock metadata field, not abstract content).\n- No comparative synthesis across the three papers addressing the research goal of comparing method characteristics.\n- No abstract-level dataset link or access conditions for SmokeBench in mock-smoke-2024-01.\n\n## 7. 研究建议\n\n- **优先复现**：Deep Learning for Early Smoke Detection in Surveillance Video（代码或数据信息相对完整）\n- **谨慎复现**：轻量化深度学习烟雾检测方法研究、Transformer-Based Smoke Detection with Limited Annotations（存在代码/数据/算力信息缺口）\n- **下一步**：接入真实学术 API 与全文后，重新执行本工作流以替换模拟结论。\n\n## 8. 局限性与待补充证据\n\n- 论文数据为**模拟数据**，不代表真实发表文献。\n- 只有标题与摘要，没有全文、实验表格或附录，核验结论仅限摘要范围。\n- 未接入真实学术 API，检索结果不代表领域研究现状。\n- 复现难度是基于元数据的启发式判断，未经实际复现验证。\n- 待补充证据：No abstract-level evidence of code release for mock-smoke-2024-01 (code_url is a mock metadata field, not abstract content).；No comparative synthesis across the three papers addressing the research goal of comparing method characteristics.；No abstract-level dataset link or access conditions for SmokeBench in mock-smoke-2024-01.\n",
+    "errors": [],
+    "execution_trace": [
+      {
+        "node": "plan_research",
+        "status": "ok",
+        "duration_ms": 1755.1,
+        "summary": "topic='深度学习烟雾检测' years=2024-2026",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "retrieve_papers",
+        "status": "ok",
+        "duration_ms": 1.2,
+        "summary": "hit=3 source=mock status=ok",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "analyze_papers",
+        "status": "ok",
+        "duration_ms": 1490.6,
+        "summary": "analyzed=3/3 errors=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "assess_reproduction",
+        "status": "ok",
+        "duration_ms": 1962.7,
+        "summary": "assessed=3/3 errors=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "aggregate_results",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "summary": "papers=3 analyses=3 assessments=3",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "verify_evidence",
+        "status": "ok",
+        "duration_ms": 3735.0,
+        "summary": "passed=False issues=3",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "prepare_rework",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "summary": "retry=1 branches=['analyze_papers', 'assess_reproduction'] papers=1",
+        "error_category": null,
+        "retry": true
+      },
+      {
+        "node": "analyze_papers",
+        "status": "ok",
+        "duration_ms": 1301.0,
+        "summary": "analyzed=1/1 errors=0",
+        "error_category": null,
+        "retry": true
+      },
+      {
+        "node": "assess_reproduction",
+        "status": "ok",
+        "duration_ms": 1577.7,
+        "summary": "assessed=1/1 errors=0",
+        "error_category": null,
+        "retry": true
+      },
+      {
+        "node": "aggregate_results",
+        "status": "ok",
+        "duration_ms": 0.1,
+        "summary": "papers=3 analyses=3 assessments=3",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "verify_evidence",
+        "status": "ok",
+        "duration_ms": 4139.9,
+        "summary": "passed=True issues=4",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "generate_report",
+        "status": "ok",
+        "duration_ms": 0.5,
+        "summary": "chars=9458 status=report_ready",
+        "error_category": null,
+        "retry": false
+      }
+    ],
+    "retry_count": 1,
+    "rework_paper_ids": [
+      "mock-smoke-2026-07"
+    ],
+    "rework_branches": [
+      "analyze_papers",
+      "assess_reproduction"
+    ],
+    "status": "report_ready",
+    "data_source_note": "当前检索结果为本地模拟数据集，来源域名 example.invalid 不可解析，不代表任何真实发表文献。",
+    "model_stats": {
+      "calls": 11,
+      "failed_calls": 0,
+      "prompt_tokens": 10624,
+      "completion_tokens": 3607,
+      "calls_with_usage": 11,
+      "total_latency_ms": 21915.3,
+      "per_role": {
+        "planner": 1,
+        "analyzer": 4,
+        "reproduction": 4,
+        "verifier": 2
+      }
+    }
+  }
+}

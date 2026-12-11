@@ -1,0 +1,2712 @@
+{
+  "schema_version": 1,
+  "record_type": "human_review",
+  "review_status": "pending",
+  "reviewer": null,
+  "reviewed_at": null,
+  "important_note": "This template is NOT completed human review. Automated checks are stored separately in machine_verification.json.",
+  "dataset": {
+    "name": "pilot_smoke_detection",
+    "fingerprint": "40b81c39bbc181b18b9d83acece5d21c72246fef03cf006b607da954f679dea5",
+    "paper_id": "2011.04863",
+    "paper_title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+    "pdf_sha256": "da86781a5dea105c1176b7d5b8b1c0134f912f58fcc6b02907d750bccb9a512b"
+  },
+  "generated_at": "2026-10-17T20:15:21+08:00",
+  "records": [
+    {
+      "query_id": "q01-core-method",
+      "question": "What is the core method proposed by the paper?",
+      "actual_retrieved_paper_id": "2011.04863",
+      "actual_retrieved_paragraphs": [
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0001",
+          "section": "abstract",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke. To overcome these problems, a novel Spatio- Temporal Cross Network (STCNet) is proposed to recognize industrial smoke emissions. The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information. We assume that spatial and temporal pathway could guide each other. For example, the spatial path can easily recognize the obvious interference such as trees and buildings, and the temporal path can highlight the obscure traces of smoke movement. If the two pathways could guide each other, it will be helpful for the smoke detection performance. In addition, we design an efficient and concise spatio-temporal dual pyramid architecture to ensure better fusion of multi-scale spatiotemporal information.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0007",
+          "section": "introduction",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "This work was supported by the National Natural Science Foundation of China (No.61871123), Key Research and Development Program in Jiangsu Province (No.BE2016739) and a Project Funded by the Priority Academic Program Development of Jiangsu Higher Education Institutions. We thank the Big Data Center of Southeast University for providing the facility support on the numerical calculations in this paper. More realistic industrial smoke emission dataset makes practical smoke detection method possible.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0011",
+          "section": "introduction",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "[2] proposed to detect and separate smoke from a single image frame by convex optimization. Yuan et al. [37] proposed to combine local binary pattern (LBP) like features, kernel principal component analysis (KPCA), and Gaussian process regression (GPR) for smoke detection. There are also some researches that apply convolutional neural networks (CNNs) to smoke detection and recognition. Yin et al. [38] proposed a deep normalization and convolutional neural network (DNCNN) with 14 layers for smoke recognition, in which batch normalization is used to speed up the training process and boost accuracy of smoke recognition.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0012",
+          "section": "introduction",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "However, the dynamic characteristics of smoke often play an important role in the recognition process. When the human eyes distinguish smoke from the video, dynamic features are often used as key reference information. If the recognition model could learn context information from sequence data, its recognition accuracy will be improved theoretically. From motion point of view, namely higher order linear dynamical system (h-LDS) descriptor was proposed as a dynamic texture descriptor for video smoke identification [5]. There are some researchers trying to use deep learning method for smoke detection. Lin et al. [6] proposed a joint detection framework for video smoke detection, in which faster RCNN is employed to generate suspected smoke boxes and 3D CNN is used to extract spatio-temporal features of the clip.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0019",
+          "section": "introduction",
+          "page_start": 2,
+          "page_end": 2,
+          "text": "Given the aforementioned concerns, we propose a novel industrial smoke detection framework, denoted as Spatio- Temporal Cross Network (STCNet). Inspired by the two-stream methods [39][21], this framework attempts to cross fuse multi- scale spatial and temporal features in forward of the smoke detection process. The main contributions of this paper are as follows:  A novel video smoke detection architecture utilizing residual frames is proposed, which can effectively focus on subtle smoke objects.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0022",
+          "section": "introduction",
+          "page_start": 2,
+          "page_end": 2,
+          "text": "The rest of this paper is organized as follows. Section Ⅱ summarizes related works. The proposed architecture for smoke representation described in Section Ⅲ. Detailed performance studies and analysis are conducted in Section Ⅳ. Finally, conclusions and discussions are drawn in Section Ⅴ. Our model code will be released if the paper is accepted.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0039",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure details are reported, which are very important to decomposition of spatial and temporal components for smoke videos. Finally, we describe the spatio-temporal feature cross operation.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0042",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "Inspired by two-stream methods, the proposed STCNet uses residual frames to focus on subtle temporal features of moving smoke areas. The intuition behind the STCNet is that spatial and temporal branches may guide each other and recognize smoke objects cooperatively. We assume that residual frames and RGB frames could focus on motion information and texture semantic information respectively. The cross fusion of these information may be helpful for detection model to make the final prediction.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0044",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features. Let 𝐹𝑟𝑎𝑚𝑒𝑖∈ ℝ𝐶×𝑇×𝐻×𝑊, 𝑅𝑒𝑠𝐹𝑟𝑎𝑚𝑒𝑖∈ℝ𝐶×𝑇×𝐻×𝑊 be the 𝑖𝑡ℎ RGB frames and 𝑖𝑡ℎ residual frames in the spatial and temporal network respectively, with 𝐶, 𝑇, 𝐻, 𝑊 being the number of channels, temporal length, height and width of the image. The channel number 𝐶 is 3 for both RGB frames and residual frames. The RGB frames and residual frames are processed by spatial and temporal network respectively.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0073",
+          "section": "experiments",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset. Experiments were conducted on a personal computer with CPU of Intel Core i7- 9700 and GPU of NVIDIA RTX2080TI using the Pytorch framework.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0080",
+          "section": "experiments",
+          "page_start": 6,
+          "page_end": 6,
+          "text": "Results in Table Ⅱ show that plain CNN model based on SE- ResNeXt-50 achieves a better performance than the original baseline methods, which show that a stronger backbone is helpful for smoke recognition. When adopting 8 frames as input, our STCNet gains 6.2% higher F-score than the RGB-I3D-TC method, which confirms the remarkable ability of STCNet for smoke temporal modeling. Data augmentation technology can further improve the performance of STCNet. In training stage, The data augmentation methods (horizontal ﬂipping, random resizing and cropping, perspective transformation, area erasing, and color jittering) same as in [29] is used by default.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0097",
+          "section": "experiments",
+          "page_start": 7,
+          "page_end": 7,
+          "text": "The 7×7 output of the last residual blocks of two branches is visually analyzed, as shown in Figure 7. For most of the input frames, the proposed method can focus on the smoke region in two path, while ignoring the interference of steam (non smoke).",
+          "source_type": "fulltext"
+        }
+      ],
+      "agent_answer": {
+        "paper_id": "2011.04863",
+        "research_background": "Industrial smoke emissions threaten natural ecosystems and human health, and computer vision has been shown to be a low-cost, convenient way to identify smoke. However, industrial smoke detection is challenging because emission particles often decay rapidly outside stacks or facilities and steam closely resembles smoke.",
+        "research_problem": "How to recognize industrial smoke emissions robustly when smoke decays rapidly and is easily confused with steam, by exploiting both spatial texture and temporal motion cues.",
+        "prior_work_limitations": [
+          "Single-image and hand-crafted feature approaches (convex optimization, LBP/KPCA/GPR) do not exploit the dynamic characteristics of smoke, which matter for human recognition.",
+          "CNN-based smoke recognition such as DNCNN focuses on recognition without explicitly modeling motion context from sequence data.",
+          "Prior deep video approaches such as the joint Faster R-CNN plus 3D CNN framework do not cross-fuse multi-scale spatial and temporal features in the forward detection process."
+        ],
+        "architecture": "STCNet is a two-path architecture: a spatial path using a CNN to extract smoke texture features from RGB frames and a temporal path using the same CNN (non-weight sharing) to compute smoke motion features from residual frames. The two pathways are intended to guide each other, and an efficient, concise spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information. A spatio-temporal feature cross operation combines the spatial and temporal components.",
+        "key_components": [
+          "Spatial pathway (RGB frames, texture features)",
+          "Temporal pathway (residual frames, motion features)",
+          "Non-weight-sharing two-stream CNN backbone",
+          "Spatio-temporal dual pyramid architecture for multi-scale fusion",
+          "Spatio-temporal feature cross operation",
+          "Multi-level spatio-temporal representation structure"
+        ],
+        "method": "Inspired by two-stream methods, STCNet uses residual frames to focus on subtle temporal features of moving smoke areas and RGB frames for texture semantic information. RGB frames and residual frames (both with C=3 channels) are processed by the spatial and temporal networks respectively, and the multi-scale spatial and temporal features are cross-fused in the forward detection process so the branches guide each other toward the final prediction.",
+        "claimed_contributions": [
+          "A novel video smoke detection architecture utilizing residual frames that can effectively focus on subtle smoke objects.",
+          "A Spatio-Temporal Cross Network in which spatial and temporal pathways guide each other.",
+          "An efficient and concise spatio-temporal dual pyramid architecture for better fusion of multi-scale spatiotemporal information.",
+          "Extensive experiments on the public RISE industrial smoke detection dataset showing clear improvements over the best competitors by 6.2%."
+        ],
+        "datasets": [
+          "RISE industrial smoke emission dataset — public dataset used for training and evaluation of the proposed method"
+        ],
+        "experimental_setup": [
+          "Experiments conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU using the PyTorch framework.",
+          "Evaluation on the RISE industrial smoke emission dataset.",
+          "Comparison against baseline methods including RGB-I3D-TC and a plain CNN model based on SE-ResNeXt-50.",
+          "Input of 8 frames used in the reported comparison.",
+          "Data augmentation (horizontal flipping, random resizing and cropping, perspective transformation, area erasing, and color jittering) same as in [29] used by default in the training stage."
+        ],
+        "evaluation_metrics": [
+          "F-score"
+        ],
+        "experimental_evidence": [
+          "With 8 frames as input, STCNet gains 6.2% higher F-score than the RGB-I3D-TC method.",
+          "A plain CNN model based on SE-ResNeXt-50 achieves better performance than the original baseline methods, showing a stronger backbone helps smoke recognition.",
+          "Data augmentation further improves STCNet performance.",
+          "Visual analysis of the 7×7 output of the last residual blocks of the two branches shows the method focuses on the smoke region in both paths while ignoring steam interference for most input frames."
+        ],
+        "main_results": [
+          "STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2%.",
+          "When adopting 8 frames as input, STCNet gains 6.2% higher F-score than the RGB-I3D-TC method."
+        ],
+        "ablation_studies": [
+          "Comparison of a plain CNN model based on SE-ResNeXt-50 against original baseline methods, showing a stronger backbone is helpful for smoke recognition.",
+          "Effect of data augmentation technology, which further improves STCNet performance.",
+          "Visual analysis of the 7×7 output of the last residual blocks of the two branches, showing focus on smoke regions and ignoring of steam interference."
+        ],
+        "limitations": [
+          "未在摘要中明确说明"
+        ],
+        "unanswered_questions": [
+          "What are the exact F-score values of STCNet and each baseline on RISE?",
+          "What train/test split or evaluation protocol was used on the RISE dataset?",
+          "What is the exact backbone network used for the spatial and temporal pathways?",
+          "How is the spatio-temporal dual pyramid and cross operation implemented in detail?",
+          "How does STCNet perform on datasets other than RISE?"
+        ],
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1",
+          "2011.04863#p0001",
+          "2011.04863#p0011",
+          "2011.04863#p0012",
+          "2011.04863#p0019",
+          "2011.04863#p0039",
+          "2011.04863#p0042",
+          "2011.04863#p0044",
+          "2011.04863#p0073",
+          "2011.04863#p0080",
+          "2011.04863#p0097"
+        ],
+        "confidence": 0.82,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "fulltext",
+        "evidence_details": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "To overcome these problems, a novel Spatio- Temporal Cross Network (STCNet) is proposed to recognize industrial smoke emissions.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0011",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "[2] proposed to detect and separate smoke from a single image frame by convex optimization.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0012",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "However, the dynamic characteristics of smoke often play an important role in the recognition process.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0019",
+            "section": "introduction",
+            "page_start": 2,
+            "page_end": 2,
+            "quote": "Inspired by the two-stream methods [39][21], this framework attempts to cross fuse multi- scale spatial and temporal features in forward of the smoke detection process.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0039",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "In this section, we give a detailed description of the proposed video smoke detection method.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0042",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "Inspired by two-stream methods, the proposed STCNet uses residual frames to focus on subtle temporal features of moving smoke areas.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0044",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0073",
+            "section": "experiments",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0080",
+            "section": "experiments",
+            "page_start": 6,
+            "page_end": 6,
+            "quote": "When adopting 8 frames as input, our STCNet gains 6.2% higher F-score than the RGB-I3D-TC method, which confirms the remarkable ability of STCNet for smoke temporal modeling.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0097",
+            "section": "experiments",
+            "page_start": 7,
+            "page_end": 7,
+            "quote": "For most of the input frames, the proposed method can focus on the smoke region in two path, while ignoring the interference of steam (non smoke).",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "c001",
+            "category": "other",
+            "statement": "The paper's central proposed method is STCNet, a Spatio-Temporal Cross Network for industrial smoke detection.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0001",
+              "2011.04863#p0019"
+            ],
+            "rationale": "The abstract and introduction explicitly name STCNet as the proposed framework."
+          },
+          {
+            "claim_id": "c002",
+            "category": "architecture",
+            "statement": "STCNet is a two-path architecture with a spatial CNN path on RGB frames and a non-weight-sharing temporal CNN path on residual frames.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0044",
+              "2011.04863#p0042"
+            ],
+            "rationale": "The method section directly describes the two-path design and the frame types used."
+          },
+          {
+            "claim_id": "c003",
+            "category": "other",
+            "statement": "A spatio-temporal dual pyramid architecture is designed to fuse multi-scale spatiotemporal information, with a spatio-temporal feature cross operation.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0001",
+              "2011.04863#p0039"
+            ],
+            "rationale": "The abstract and method overview state the dual pyramid and cross operation."
+          },
+          {
+            "claim_id": "c004",
+            "category": "other",
+            "statement": "On the RISE dataset with 8-frame input, STCNet achieves 6.2% higher F-score than RGB-I3D-TC.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0080"
+            ],
+            "rationale": "The experiments section reports this exact comparison and number."
+          },
+          {
+            "claim_id": "c005",
+            "category": "ablation",
+            "statement": "Data augmentation further improves STCNet performance.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0080"
+            ],
+            "rationale": "The experiments text states augmentation further improves performance."
+          },
+          {
+            "claim_id": "c006",
+            "category": "other",
+            "statement": "Visual analysis shows the two branches focus on smoke regions while ignoring steam interference for most input frames.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0097"
+            ],
+            "rationale": "The experiments section describes the visual analysis of the last residual block outputs."
+          },
+          {
+            "claim_id": "c007",
+            "category": "other",
+            "statement": "The paper does not state explicit limitations in the supplied material.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "No limitations are stated in the abstract or supplied paragraphs."
+          },
+          {
+            "claim_id": "c008",
+            "category": "other",
+            "statement": "The exact train/test split and full baseline result table on RISE are not provided in the supplied paragraphs.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "The experiments paragraph names the dataset and hardware but not the split or full numeric table."
+          }
+        ],
+        "analyzed_paragraph_ids": [
+          "p0001",
+          "p0007",
+          "p0011",
+          "p0012",
+          "p0019",
+          "p0022",
+          "p0039",
+          "p0042",
+          "p0044",
+          "p0073",
+          "p0080",
+          "p0097"
+        ]
+      },
+      "reproduction_assessment": {
+        "paper_id": "2011.04863",
+        "code_availability": "not_provided",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "unknown",
+        "estimated_difficulty": "hard",
+        "reproduction_risks": [
+          "No code repository is linked in the supplied metadata (code_url is null); the abstract mentions a future GitHub URL but it is not provided as a field, so code availability cannot be confirmed",
+          "The paper states code will be released only if accepted, so code may never have been made public",
+          "RISE industrial smoke dataset access, license, and download procedure are not specified in the supplied text",
+          "Exact backbone details, layer counts, and fusion hyperparameters are only partially described in the supplied paragraphs",
+          "Training schedule, optimizer settings, learning rate, and number of epochs are not present in the supplied text",
+          "Compute requirements (GPU memory, training time, cost) are not stated in the abstract"
+        ],
+        "recommendation": "Reproduction is likely hard: the method is described at a high level (two-path spatial/temporal CNN with residual frames and a dual-pyramid cross-fusion), but no code link is present in the metadata and the dataset access/license is unclear. A reimplementation would require inferring architecture details and training hyperparameters not covered by the supplied paragraphs, and obtaining the RISE dataset independently. Treat compute needs as unknown and budget conservatively.",
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1"
+        ],
+        "code_access_status": "not_checked",
+        "dataset_access_status": "unclear",
+        "license_status": "unknown",
+        "dimensions": [
+          {
+            "dimension": "hardware",
+            "summary": "Experiments were run on an Intel Core i7-9700 CPU with an NVIDIA RTX2080TI GPU.",
+            "provenance": "paper",
+            "evidence_refs": [
+              "2011.04863"
+            ],
+            "notes": [
+              "Paragraph p0073 states the hardware",
+              "No multi-GPU or memory details given"
+            ]
+          }
+        ],
+        "source_evidence": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission partic",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0007",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "This work was supported by the National Natural Science Foundation of China (No.61871123), Key Research and Development Program in Jiangsu Province (No.BE2016739) and a Project Funded by the Priority Academic Program Development of Jiangsu Higher Education Institutions. We thank the Big Data Center ",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0011",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "[2] proposed to detect and separate smoke from a single image frame by convex optimization. Yuan et al. [37] proposed to combine local binary pattern (LBP) like features, kernel principal component analysis (KPCA), and Gaussian process regression (GPR) for smoke detection. There are also some resear",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0012",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "However, the dynamic characteristics of smoke often play an important role in the recognition process. When the human eyes distinguish smoke from the video, dynamic features are often used as key reference information. If the recognition model could learn context information from sequence data, its ",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0019",
+            "section": "introduction",
+            "page_start": 2,
+            "page_end": 2,
+            "quote": "Given the aforementioned concerns, we propose a novel industrial smoke detection framework, denoted as Spatio- Temporal Cross Network (STCNet). Inspired by the two-stream methods [39][21], this framework attempts to cross fuse multi- scale spatial and temporal features in forward of the smoke detect",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0022",
+            "section": "introduction",
+            "page_start": 2,
+            "page_end": 2,
+            "quote": "The rest of this paper is organized as follows. Section Ⅱ summarizes related works. The proposed architecture for smoke representation described in Section Ⅲ. Detailed performance studies and analysis are conducted in Section Ⅳ. Finally, conclusions and discussions are drawn in Section Ⅴ. Our model ",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          }
+        ],
+        "unknowns": [
+          "Whether the promised code repository was ever released",
+          "RISE dataset download link, access conditions, and license",
+          "Exact backbone layer configuration and fusion operation details",
+          "Training hyperparameters (optimizer, learning rate, epochs, batch size)",
+          "Training time, VRAM usage, and monetary cost",
+          "Train/validation/test split protocol"
+        ],
+        "next_steps": [
+          "Search for an official STCNet repository independently and verify reachability before relying on it",
+          "Request or locate the RISE industrial smoke dataset and confirm its license",
+          "Extract full architecture and training details from the paper PDF (Sections III and IV)",
+          "Estimate compute budget from the stated single RTX2080TI setup once training schedule is known"
+        ]
+      },
+      "run_status": "report_ready_with_issues",
+      "citations_exist": null,
+      "citations_support_claims": null,
+      "missing_key_evidence": null,
+      "unsupported_experimental_numbers": null,
+      "human_judgment": null,
+      "notes": null,
+      "review_status": "pending"
+    },
+    {
+      "query_id": "q02-model-inputs",
+      "question": "What input information does the model use?",
+      "actual_retrieved_paper_id": "2011.04863",
+      "actual_retrieved_paragraphs": [
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0001",
+          "section": "abstract",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke. To overcome these problems, a novel Spatio- Temporal Cross Network (STCNet) is proposed to recognize industrial smoke emissions. The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information. We assume that spatial and temporal pathway could guide each other. For example, the spatial path can easily recognize the obvious interference such as trees and buildings, and the temporal path can highlight the obscure traces of smoke movement. If the two pathways could guide each other, it will be helpful for the smoke detection performance. In addition, we design an efficient and concise spatio-temporal dual pyramid architecture to ensure better fusion of multi-scale spatiotemporal information.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0012",
+          "section": "introduction",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "However, the dynamic characteristics of smoke often play an important role in the recognition process. When the human eyes distinguish smoke from the video, dynamic features are often used as key reference information. If the recognition model could learn context information from sequence data, its recognition accuracy will be improved theoretically. From motion point of view, namely higher order linear dynamical system (h-LDS) descriptor was proposed as a dynamic texture descriptor for video smoke identification [5]. There are some researchers trying to use deep learning method for smoke detection. Lin et al. [6] proposed a joint detection framework for video smoke detection, in which faster RCNN is employed to generate suspected smoke boxes and 3D CNN is used to extract spatio-temporal features of the clip.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0037",
+          "section": "related_work",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "Another research direction of video understanding is 3D CNN methods and its (2+1)D CNN variants. Tran et al. [15] proposed to use 3D CNN to model appearance and motion information simultaneously for videos. Carreira et al. [16] introduced a Two-Stream Inflated 3D ConvNet (I3D) that is based on 2D ConvNet inflation for video, and proved that, after pre-training on a large video dataset, performance of I3D models can be considerably improved. In this work, I3D models and its variants are considered as baseline methods on video smoke detection dataset.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0039",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure details are reported, which are very important to decomposition of spatial and temporal components for smoke videos. Finally, we describe the spatio-temporal feature cross operation.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0042",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "Inspired by two-stream methods, the proposed STCNet uses residual frames to focus on subtle temporal features of moving smoke areas. The intuition behind the STCNet is that spatial and temporal branches may guide each other and recognize smoke objects cooperatively. We assume that residual frames and RGB frames could focus on motion information and texture semantic information respectively. The cross fusion of these information may be helpful for detection model to make the final prediction.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0043",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "B. Overview of Methodology With the assumption that the magnitudes of residual frames usually correlate with the smoke motion regions, we devise the Spatio-Temporal Cross Network (STCNet) as shown in Figure 3. For smoke video detection task, an input video is split into N subsections of same size, one RGB frame is sampled in each subsection (N=8 in this work). By jointly processing a small number of frames sampled from a whole video, the most relevant information of smoke objects can be captured. At the same time, processing fewer frames can reduce the inference time of model.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0049",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "2) Residual frames For the industrial smoke detection task, one of the most challenging problems is that smoke features are not as intuitive as general object recognition. Therefore, we hope to obtain residual frames by subtracting adjacent frames to highlight the changing regions between frames. In order to reserve color and long-term dependence information, stacked residual frames of RGB channel are set as temporal path input.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0057",
+          "section": "method",
+          "page_start": 4,
+          "page_end": 4,
+          "text": "3) Temporal path In parallel to the spatial path, temporal path is another CNN model designed to capture smoke motion features. After obtaining the residual frames, convolutional neural network can extract motion features from the frame differences. In order to reduce the complexity of the network structure design, the architecture of temporal network is the same as that of spatial network. In order to capture different spatial and temporal information, the weights of spatial and temporal branches are different. The spatial path focuses on the smoke appearance and background information, while the temporal branch focuses on the moving region.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0059",
+          "section": "method",
+          "page_start": 4,
+          "page_end": 4,
+          "text": "C. Multi-level Structure A deep CNN model generates feature maps layer by layer, and with pooling layers the feature maps have different sizes and depths. The high-resolution in-network feature maps have low-level features which contain detailed spatial information.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0073",
+          "section": "experiments",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset. Experiments were conducted on a personal computer with CPU of Intel Core i7- 9700 and GPU of NVIDIA RTX2080TI using the Pytorch framework.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0080",
+          "section": "experiments",
+          "page_start": 6,
+          "page_end": 6,
+          "text": "Results in Table Ⅱ show that plain CNN model based on SE- ResNeXt-50 achieves a better performance than the original baseline methods, which show that a stronger backbone is helpful for smoke recognition. When adopting 8 frames as input, our STCNet gains 6.2% higher F-score than the RGB-I3D-TC method, which confirms the remarkable ability of STCNet for smoke temporal modeling. Data augmentation technology can further improve the performance of STCNet. In training stage, The data augmentation methods (horizontal ﬂipping, random resizing and cropping, perspective transformation, area erasing, and color jittering) same as in [29] is used by default.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0096",
+          "section": "experiments",
+          "page_start": 7,
+          "page_end": 7,
+          "text": "Model S0 S1 S2 S3 S4 S5 Average STCNet-A .87 .88 .89 .89 .84 .86 .872 STCNet-B .88 .89 .90 .90 .85 .87 .882 STCNet-C .88 .89 .90 .88 .85 .86 .877 STCNet .88 .89 .90 .90 .86 .88 .885 E. Visualization of two path In order to diagnose the attention of two pathway in STCNet, we apply the Gradient-weighted Class Activation Mapping (Grad-CAM [46]) to visualize the active regions in input frames.",
+          "source_type": "fulltext"
+        }
+      ],
+      "agent_answer": {
+        "paper_id": "2011.04863",
+        "research_background": "Industrial smoke emissions threaten natural ecosystems and human health, and computer vision has been proposed as a low-cost, convenient way to identify smoke. Industrial smoke detection is difficult because emission particles decay rapidly outside stacks or facilities and steam closely resembles smoke.",
+        "research_problem": "How to recognize industrial smoke emissions from video when smoke particles decay rapidly and steam is easily confused with smoke, by jointly exploiting spatial texture information and temporal motion information.",
+        "prior_work_limitations": [
+          "Industrial emission particles often decay rapidly outside the stacks or facilities, and steam is very similar to smoke, making industrial smoke detection challenging.",
+          "Smoke features are not as intuitive as general object recognition, so residual frames are used to highlight changing regions between frames."
+        ],
+        "architecture": "STCNet is a Spatio-Temporal Cross Network with a spatial pathway that extracts texture features and a temporal pathway that captures smoke motion information. The temporal pathway has the same architecture as the spatial network but uses different weights. A spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information, and a spatio-temporal feature cross operation lets the two pathways guide each other. An input video is split into N subsections of equal size, and one RGB frame is sampled from each subsection (N=8).",
+        "key_components": [
+          "Spatial pathway (texture/appearance features)",
+          "Temporal pathway (motion features from stacked residual frames)",
+          "Residual frames obtained by subtracting adjacent frames",
+          "Spatio-temporal dual pyramid architecture for multi-scale fusion",
+          "Spatio-temporal feature cross operation",
+          "Multi-level spatio-temporal representation structure"
+        ],
+        "method": "An input video is split into N=8 equal subsections, and one RGB frame is sampled from each subsection. RGB frames feed the spatial pathway, while stacked RGB-channel residual frames (adjacent-frame differences) feed the temporal pathway. The two pathways use the same architecture but different weights. A spatio-temporal dual pyramid structure fuses multi-scale spatiotemporal information, and a cross operation lets the spatial and temporal branches guide each other before the final prediction.",
+        "claimed_contributions": [
+          "A novel Spatio-Temporal Cross Network (STCNet) for recognizing industrial smoke emissions.",
+          "A spatial pathway for texture features and a temporal pathway for smoke motion information that guide each other.",
+          "An efficient and concise spatio-temporal dual pyramid architecture for better fusion of multi-scale spatiotemporal information.",
+          "Extensive experiments on a public dataset showing clear improvements over the best competitors on the RISE industrial smoke detection dataset by 6.2%."
+        ],
+        "datasets": [
+          "RISE industrial smoke emission dataset — public dataset used for evaluation (splits S0–S5 reported in results table)"
+        ],
+        "experimental_setup": [
+          "Evaluation on the RISE industrial smoke emission dataset.",
+          "Experiments conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU using the PyTorch framework.",
+          "I3D models and variants are considered baseline methods on the video smoke detection dataset.",
+          "8 frames used as input in the reported comparison.",
+          "Data augmentation (horizontal flipping, random resizing and cropping, perspective transformation, area erasing, and color jittering) same as in [29] used by default in the training stage."
+        ],
+        "evaluation_metrics": [
+          "F-score"
+        ],
+        "experimental_evidence": [
+          "When adopting 8 frames as input, STCNet gains 6.2% higher F-score than the RGB-I3D-TC method.",
+          "A plain CNN model based on SE-ResNeXt-50 achieves better performance than the original baseline methods.",
+          "STCNet average scores across S0–S5: STCNet-A .872, STCNet-B .882, STCNet-C .877, STCNet .885."
+        ],
+        "main_results": [
+          "STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2%.",
+          "With 8 frames as input, STCNet gains 6.2% higher F-score than the RGB-I3D-TC method.",
+          "Data augmentation can further improve the performance of STCNet.",
+          "Average scores across S0–S5: STCNet-A .872, STCNet-B .882, STCNet-C .877, STCNet .885."
+        ],
+        "ablation_studies": [
+          "Variants STCNet-A, STCNet-B, and STCNet-C are compared with STCNet across splits S0–S5, with STCNet achieving the highest average (.885).",
+          "A plain CNN model based on SE-ResNeXt-50 is compared with original baseline methods, showing that a stronger backbone helps smoke recognition.",
+          "Grad-CAM is applied to visualize the active regions of the two pathways in input frames."
+        ],
+        "limitations": [
+          "未在摘要中明确说明"
+        ],
+        "unanswered_questions": [
+          "What exact input resolution and frame-sampling stride are used beyond N=8?",
+          "What are the precise definitions of STCNet-A, STCNet-B, and STCNet-C?",
+          "What are the exact baseline F-score values and the full comparison table?",
+          "How are the S0–S5 splits constructed (e.g., cross-validation or fixed splits)?"
+        ],
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1",
+          "2011.04863#p0001",
+          "2011.04863#p0042",
+          "2011.04863#p0043",
+          "2011.04863#p0049",
+          "2011.04863#p0057",
+          "2011.04863#p0073",
+          "2011.04863#p0080",
+          "2011.04863#p0096"
+        ],
+        "confidence": 0.8,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "fulltext",
+        "evidence_details": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0042",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "We assume that residual frames and RGB frames could focus on motion information and texture semantic information respectively.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0043",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "For smoke video detection task, an input video is split into N subsections of same size, one RGB frame is sampled in each subsection (N=8 in this work).",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0049",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "In order to reserve color and long-term dependence information, stacked residual frames of RGB channel are set as temporal path input.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0057",
+            "section": "method",
+            "page_start": 4,
+            "page_end": 4,
+            "quote": "The spatial path focuses on the smoke appearance and background information, while the temporal branch focuses on the moving region.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0073",
+            "section": "experiments",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0080",
+            "section": "experiments",
+            "page_start": 6,
+            "page_end": 6,
+            "quote": "When adopting 8 frames as input, our STCNet gains 6.2% higher F-score than the RGB-I3D-TC method, which confirms the remarkable ability of STCNet for smoke temporal modeling.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0096",
+            "section": "experiments",
+            "page_start": 7,
+            "page_end": 7,
+            "quote": "STCNet-A .87 .88 .89 .89 .84 .86 .872 STCNet-B .88 .89 .90 .90 .85 .87 .882 STCNet-C .88 .89 .90 .88 .85 .86 .877 STCNet .88 .89 .90 .90 .86 .88 .885",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "c001",
+            "category": "other",
+            "statement": "The model consumes RGB frames sampled from video subsections as spatial-path input and stacked RGB-channel residual frames as temporal-path input.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0043",
+              "2011.04863#p0049"
+            ],
+            "rationale": "p0043 states one RGB frame is sampled per subsection (N=8); p0049 states stacked residual frames of RGB channel are the temporal path input."
+          },
+          {
+            "claim_id": "c002",
+            "category": "other",
+            "statement": "Residual frames are obtained by subtracting adjacent frames to highlight changing regions between frames.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0049"
+            ],
+            "rationale": "p0049 explicitly describes obtaining residual frames by subtracting adjacent frames."
+          },
+          {
+            "claim_id": "c003",
+            "category": "architecture",
+            "statement": "The spatial and temporal pathways share the same architecture but use different weights, with the spatial path focusing on appearance/background and the temporal branch on moving regions.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0057"
+            ],
+            "rationale": "p0057 states the temporal network architecture is the same as the spatial network but weights differ, and describes each path's focus."
+          },
+          {
+            "claim_id": "c004",
+            "category": "other",
+            "statement": "With 8 frames as input, STCNet achieves a 6.2% higher F-score than RGB-I3D-TC on the RISE dataset.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0080"
+            ],
+            "rationale": "p0080 reports the 6.2% F-score improvement over RGB-I3D-TC with 8 frames."
+          },
+          {
+            "claim_id": "c005",
+            "category": "other",
+            "statement": "STCNet achieves the highest average score (.885) among the reported variants across splits S0–S5.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0096"
+            ],
+            "rationale": "p0096 table lists STCNet average .885 versus STCNet-A .872, STCNet-B .882, STCNet-C .877."
+          },
+          {
+            "claim_id": "c006",
+            "category": "other",
+            "statement": "The exact construction of the S0–S5 splits and the definitions of STCNet-A/B/C are not described in the supplied paragraphs.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "The table reports per-split scores but the supplied text does not define the splits or variant configurations."
+          }
+        ],
+        "analyzed_paragraph_ids": [
+          "p0001",
+          "p0012",
+          "p0037",
+          "p0039",
+          "p0042",
+          "p0043",
+          "p0049",
+          "p0057",
+          "p0059",
+          "p0073",
+          "p0080",
+          "p0096"
+        ]
+      },
+      "reproduction_assessment": {
+        "paper_id": "2011.04863",
+        "code_availability": "not_provided",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "unknown",
+        "estimated_difficulty": "medium",
+        "reproduction_risks": [
+          "No code_url field present; abstract mentions a future GitHub link but it is not supplied as code_url, so code availability cannot be confirmed",
+          "RISE industrial smoke dataset is named but no access link, license, or split details are provided",
+          "Exact frame sampling, residual frame construction, and dual pyramid fusion details are only partially described in supplied paragraphs",
+          "No training schedule, hyperparameters, or total training time reported in supplied text",
+          "Single GPU (RTX2080TI) reported but memory footprint and batch size not stated"
+        ],
+        "recommendation": "Feasible to attempt reproduction at medium difficulty: architecture and input pipeline (8 RGB frames plus stacked residual frames, spatial/temporal CNN paths, dual pyramid fusion) are described at a high level, and hardware is stated. However, code is not confirmed available, dataset access and license are unclear, and several training details are missing, so expect engineering effort to reconstruct preprocessing and training configuration.",
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1"
+        ],
+        "code_access_status": "not_checked",
+        "dataset_access_status": "unclear",
+        "license_status": "unknown",
+        "dimensions": [
+          {
+            "dimension": "hardware",
+            "summary": "Experiments conducted on a personal computer with Intel Core i7-9700 CPU and NVIDIA RTX2080TI GPU.",
+            "provenance": "paper",
+            "evidence_refs": [
+              "2011.04863"
+            ],
+            "notes": [
+              "Single GPU configuration stated"
+            ]
+          }
+        ],
+        "source_evidence": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission partic",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0012",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "However, the dynamic characteristics of smoke often play an important role in the recognition process. When the human eyes distinguish smoke from the video, dynamic features are often used as key reference information. If the recognition model could learn context information from sequence data, its ",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0037",
+            "section": "related_work",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "Another research direction of video understanding is 3D CNN methods and its (2+1)D CNN variants. Tran et al. [15] proposed to use 3D CNN to model appearance and motion information simultaneously for videos. Carreira et al. [16] introduced a Two-Stream Inflated 3D ConvNet (I3D) that is based on 2D Co",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0039",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure d",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0042",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "Inspired by two-stream methods, the proposed STCNet uses residual frames to focus on subtle temporal features of moving smoke areas. The intuition behind the STCNet is that spatial and temporal branches may guide each other and recognize smoke objects cooperatively. We assume that residual frames an",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0043",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "B. Overview of Methodology With the assumption that the magnitudes of residual frames usually correlate with the smoke motion regions, we devise the Spatio-Temporal Cross Network (STCNet) as shown in Figure 3. For smoke video detection task, an input video is split into N subsections of same size, o",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          }
+        ],
+        "unknowns": [
+          "Whether the mentioned GitHub repository exists and is usable",
+          "RISE dataset access procedure and license",
+          "Training hyperparameters (optimizer, learning rate, epochs, batch size)",
+          "VRAM usage and training time",
+          "Exact fusion layer dimensions and cross operation details",
+          "Full metric set beyond F-score"
+        ],
+        "next_steps": [
+          "Check the GitHub URL mentioned in the abstract for code availability (not supplied as code_url)",
+          "Locate RISE industrial smoke dataset and confirm license and access",
+          "Extract full method section for fusion and residual frame details",
+          "Identify training hyperparameters from experiments section",
+          "Reproduce with 8-frame sampling and residual frame input on RTX2080TI-class hardware"
+        ]
+      },
+      "run_status": "report_ready_with_issues",
+      "citations_exist": null,
+      "citations_support_claims": null,
+      "missing_key_evidence": null,
+      "unsupported_experimental_numbers": null,
+      "human_judgment": null,
+      "notes": null,
+      "review_status": "pending"
+    },
+    {
+      "query_id": "q03-data-and-metrics",
+      "question": "What datasets and evaluation metrics are used?",
+      "actual_retrieved_paper_id": "2011.04863",
+      "actual_retrieved_paragraphs": [
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0001",
+          "section": "abstract",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke. To overcome these problems, a novel Spatio- Temporal Cross Network (STCNet) is proposed to recognize industrial smoke emissions. The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information. We assume that spatial and temporal pathway could guide each other. For example, the spatial path can easily recognize the obvious interference such as trees and buildings, and the temporal path can highlight the obscure traces of smoke movement. If the two pathways could guide each other, it will be helpful for the smoke detection performance. In addition, we design an efficient and concise spatio-temporal dual pyramid architecture to ensure better fusion of multi-scale spatiotemporal information.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0011",
+          "section": "introduction",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "[2] proposed to detect and separate smoke from a single image frame by convex optimization. Yuan et al. [37] proposed to combine local binary pattern (LBP) like features, kernel principal component analysis (KPCA), and Gaussian process regression (GPR) for smoke detection. There are also some researches that apply convolutional neural networks (CNNs) to smoke detection and recognition. Yin et al. [38] proposed a deep normalization and convolutional neural network (DNCNN) with 14 layers for smoke recognition, in which batch normalization is used to speed up the training process and boost accuracy of smoke recognition.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0012",
+          "section": "introduction",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "However, the dynamic characteristics of smoke often play an important role in the recognition process. When the human eyes distinguish smoke from the video, dynamic features are often used as key reference information. If the recognition model could learn context information from sequence data, its recognition accuracy will be improved theoretically. From motion point of view, namely higher order linear dynamical system (h-LDS) descriptor was proposed as a dynamic texture descriptor for video smoke identification [5]. There are some researchers trying to use deep learning method for smoke detection. Lin et al. [6] proposed a joint detection framework for video smoke detection, in which faster RCNN is employed to generate suspected smoke boxes and 3D CNN is used to extract spatio-temporal features of the clip.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0039",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure details are reported, which are very important to decomposition of spatial and temporal components for smoke videos. Finally, we describe the spatio-temporal feature cross operation.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0040",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "A. Intuition For video smoke detection task, it is a natural idea to apply existing video understanding methods directly to detect smoke from videoes. However, experiments suggest that general video understanding frameworks are not good at dealing with light smoke objects. These methods seem to pay more attention to obvious motion information. For the RISE dataset studied in this paper, industrial smoke objects usually have no obvious contours and texture features. Moreover, some samples are hard to recognize from single image, even for human eyes. In addition, due to the lack of effective smoke feature descriptors, it is difficult to generate the smoke optical flow representation.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0044",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features. Let 𝐹𝑟𝑎𝑚𝑒𝑖∈ ℝ𝐶×𝑇×𝐻×𝑊, 𝑅𝑒𝑠𝐹𝑟𝑎𝑚𝑒𝑖∈ℝ𝐶×𝑇×𝐻×𝑊 be the 𝑖𝑡ℎ RGB frames and 𝑖𝑡ℎ residual frames in the spatial and temporal network respectively, with 𝐶, 𝑇, 𝐻, 𝑊 being the number of channels, temporal length, height and width of the image. The channel number 𝐶 is 3 for both RGB frames and residual frames. The RGB frames and residual frames are processed by spatial and temporal network respectively.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0049",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "2) Residual frames For the industrial smoke detection task, one of the most challenging problems is that smoke features are not as intuitive as general object recognition. Therefore, we hope to obtain residual frames by subtracting adjacent frames to highlight the changing regions between frames. In order to reserve color and long-term dependence information, stacked residual frames of RGB channel are set as temporal path input.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0056",
+          "section": "method",
+          "page_start": 4,
+          "page_end": 4,
+          "text": "Figure 1. Input RGB frames (the top row) in RISE dataset and corresponding residual frames (the bottom row). For clarity, red and blue arrows are used to mark smoke and steam (non smoke) respectively in the input images.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0071",
+          "section": "method",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "In order to make the research more convincing, we discuss different ways of fusing methods between two pathway. Conv fusion is another common feature fusion method. We also design to change the orange arrow and addition operation into convolution fusion in Figure 2. However, two problems are exposed, one is the slow convergence speed, another is the reduction of accuracy. Finally, identity mapping is used in the orange arrows in this work.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0073",
+          "section": "experiments",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset. Experiments were conducted on a personal computer with CPU of Intel Core i7- 9700 and GPU of NVIDIA RTX2080TI using the Pytorch framework.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0100",
+          "section": "experiments",
+          "page_start": 7,
+          "page_end": 7,
+          "text": "Figure 7. Grad-CAM visualization for spatial and temporal pathway. For clarity, red and blue arrows are used to mark smoke and steam (non smoke) respectively in input images. The second row is visualization for spatial path, and the last row is for temporal pathway.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0105",
+          "section": "experiments",
+          "page_start": 9,
+          "page_end": 9,
+          "text": "In Figure 8, red arrows are used to mark smoke regions which cannot be detected. The smoke in the first and third rows is almost completely obscured by steam. Smoke in second and third rows have a small amount for a short duration. These may be the reasons why the model failed to detect smoke.",
+          "source_type": "fulltext"
+        }
+      ],
+      "agent_answer": {
+        "paper_id": "2011.04863",
+        "research_background": "Industrial smoke emissions threaten natural ecosystems and human health, and computer vision has been proposed as a low-cost way to identify smoke. Industrial smoke detection is difficult because emission particles decay rapidly outside stacks or facilities and because steam closely resembles smoke.",
+        "research_problem": "How to recognize industrial smoke emissions in video when smoke has no obvious contours or texture, decays rapidly, is easily confused with steam, and is hard to describe with effective smoke feature descriptors or optical flow.",
+        "prior_work_limitations": [
+          "Prior smoke detection approaches include convex-optimization detection from a single frame, handcrafted LBP-like features with KPCA and Gaussian process regression, and CNN-based recognition such as a 14-layer DNCNN.",
+          "Dynamic characteristics of smoke matter for recognition, and some works use dynamic texture descriptors such as h-LDS or combine Faster R-CNN with 3D CNN for spatio-temporal features.",
+          "General video understanding frameworks are reported to perform poorly on light smoke objects and to focus on obvious motion information.",
+          "For the RISE dataset, industrial smoke objects usually have no obvious contours and texture features, some samples are hard to recognize even by human eyes from a single image, and the lack of effective smoke feature descriptors makes smoke optical flow difficult to generate."
+        ],
+        "architecture": "STCNet is a two-path architecture: a spatial path using a CNN to extract smoke texture features from RGB frames and a temporal path using the same CNN without weight sharing to compute smoke motion features from stacked residual frames obtained by subtracting adjacent frames. The two pathways are intended to guide each other, and a spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information. Identity mapping is used in the cross-connection arrows of the fusion design.",
+        "key_components": [
+          "Spatial pathway (RGB frames, texture features)",
+          "Temporal pathway (residual frames, motion features)",
+          "Residual frames computed by subtracting adjacent frames",
+          "Spatio-temporal dual pyramid architecture for multi-scale fusion",
+          "Spatio-temporal feature cross operation",
+          "Identity mapping in cross connections"
+        ],
+        "method": "RGB frames and residual frames (both with channel number 3) are processed by the spatial and temporal networks respectively. Residual frames are produced by subtracting adjacent frames to highlight changing regions while reserving color and long-term dependence information. The spatial and temporal pathways are designed to guide each other, and a concise spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information. Convolution fusion was also tried for the cross connections but exposed slow convergence and reduced accuracy, so identity mapping was used instead.",
+        "claimed_contributions": [
+          "A novel Spatio-Temporal Cross Network (STCNet) for recognizing industrial smoke emissions.",
+          "A spatial pathway for texture features and a temporal pathway for smoke motion information that can guide each other.",
+          "An efficient and concise spatio-temporal dual pyramid architecture for better fusion of multi-scale spatiotemporal information.",
+          "Extensive experiments on a public dataset showing clear improvements over the best competitors on the RISE industrial smoke detection dataset by 6.2%."
+        ],
+        "datasets": [
+          "RISE industrial smoke emission dataset — public dataset used for training/evaluation and for the reported comparison; also used in the residual-frame illustration and Grad-CAM visualization"
+        ],
+        "experimental_setup": [
+          "Evaluation on the RISE industrial smoke emission dataset.",
+          "Experiments conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU using the PyTorch framework.",
+          "Comparison against best competitors on RISE (specific baselines not enumerated in the supplied paragraphs).",
+          "Fusion comparison between convolution fusion and identity mapping for the cross connections."
+        ],
+        "evaluation_metrics": [
+          "未在摘要中明确说明（所提供段落未给出指标名称，仅报告相对提升 6.2%）"
+        ],
+        "experimental_evidence": [
+          "Experiments were run on the RISE dataset with an Intel Core i7-9700 CPU and NVIDIA RTX2080TI GPU using PyTorch.",
+          "Grad-CAM visualizations are shown for the spatial and temporal pathways.",
+          "Failure cases are visualized where smoke regions cannot be detected, attributed to smoke being almost completely obscured by steam or present in small amounts for a short duration."
+        ],
+        "main_results": [
+          "STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2%.",
+          "Convolution fusion for the cross connections showed slow convergence speed and reduced accuracy compared with the identity-mapping design."
+        ],
+        "ablation_studies": [
+          "A fusion-method comparison was performed: replacing the orange-arrow addition operation with convolution fusion led to slow convergence and reduced accuracy, so identity mapping was adopted."
+        ],
+        "limitations": [
+          "Failure cases remain: smoke almost completely obscured by steam and smoke present in small amounts for a short duration may not be detected.",
+          "Convolution fusion in the cross connections reduced accuracy and slowed convergence."
+        ],
+        "unanswered_questions": [
+          "Which evaluation metrics (e.g., accuracy, precision, recall, F1, mAP) are used is not stated in the supplied paragraphs.",
+          "The exact train/test split and dataset scale of RISE are not provided in the supplied paragraphs.",
+          "The specific baseline methods compared against are not enumerated in the supplied paragraphs.",
+          "The absolute performance values behind the 6.2% improvement are not given in the supplied paragraphs."
+        ],
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1",
+          "2011.04863#p0001",
+          "2011.04863#p0011",
+          "2011.04863#p0012",
+          "2011.04863#p0040",
+          "2011.04863#p0044",
+          "2011.04863#p0049",
+          "2011.04863#p0071",
+          "2011.04863#p0073",
+          "2011.04863#p0105"
+        ],
+        "confidence": 0.7,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "fulltext",
+        "evidence_details": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Industrial smoke emissions present a serious threat to natural ecosystems and human health.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0011",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Yin et al. [38] proposed a deep normalization and convolutional neural network (DNCNN) with 14 layers for smoke recognition, in which batch normalization is used to speed up the training process and boost accuracy of smoke recognition.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0012",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Lin et al. [6] proposed a joint detection framework for video smoke detection, in which faster RCNN is employed to generate suspected smoke boxes and 3D CNN is used to extract spatio-temporal features of the clip.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0040",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "However, experiments suggest that general video understanding frameworks are not good at dealing with light smoke objects.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0040",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "For the RISE dataset studied in this paper, industrial smoke objects usually have no obvious contours and texture features.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0044",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0049",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "Therefore, we hope to obtain residual frames by subtracting adjacent frames to highlight the changing regions between frames.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0071",
+            "section": "method",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "However, two problems are exposed, one is the slow convergence speed, another is the reduction of accuracy. Finally, identity mapping is used in the orange arrows in this work.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0073",
+            "section": "experiments",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset. Experiments were conducted on a personal computer with CPU of Intel Core i7- 9700 and GPU of NVIDIA RTX2080TI using the Pytorch framework.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "c001",
+            "category": "dataset",
+            "statement": "The method is evaluated on the public RISE industrial smoke emission dataset.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0073",
+              "2011.04863#p0040"
+            ],
+            "rationale": "The experiments section states evaluation on the RISE industrial smoke emission dataset, and the method section refers to the RISE dataset studied in the paper."
+          },
+          {
+            "claim_id": "c002",
+            "category": "other",
+            "statement": "The supplied paragraphs do not name the evaluation metrics used; only a relative 6.2% improvement is reported.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "The abstract reports a 6.2% improvement but no metric name, and no supplied paragraph lists metric names."
+          },
+          {
+            "claim_id": "c003",
+            "category": "architecture",
+            "statement": "STCNet uses a spatial CNN pathway on RGB frames and a non-weight-sharing temporal CNN pathway on residual frames.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0044",
+              "2011.04863#p0049"
+            ],
+            "rationale": "Paragraph p0044 describes the two-path architecture and p0049 describes residual frames as temporal input."
+          },
+          {
+            "claim_id": "c004",
+            "category": "other",
+            "statement": "STCNet improves over the best competitors on RISE by 6.2%.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0001"
+            ],
+            "rationale": "The abstract states clear improvements against the best competitors by 6.2% on the RISE dataset."
+          },
+          {
+            "claim_id": "c005",
+            "category": "ablation",
+            "statement": "Convolution fusion for cross connections slowed convergence and reduced accuracy, so identity mapping was used.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0071"
+            ],
+            "rationale": "Paragraph p0071 explicitly reports these two problems and the final choice of identity mapping."
+          },
+          {
+            "claim_id": "c006",
+            "category": "other",
+            "statement": "The model fails to detect smoke that is almost completely obscured by steam or present in small amounts for a short duration.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0105"
+            ],
+            "rationale": "Paragraph p0105 attributes the failure cases to these conditions."
+          },
+          {
+            "claim_id": "c007",
+            "category": "other",
+            "statement": "Experiments used an Intel Core i7-9700 CPU and NVIDIA RTX2080TI GPU with PyTorch.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0073"
+            ],
+            "rationale": "Paragraph p0073 states the hardware and framework."
+          },
+          {
+            "claim_id": "c008",
+            "category": "dataset",
+            "statement": "The exact train/test split and scale of the RISE dataset are not stated in the supplied paragraphs.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "The experiments paragraph names the dataset but gives no split or size information."
+          }
+        ],
+        "analyzed_paragraph_ids": [
+          "p0001",
+          "p0011",
+          "p0012",
+          "p0039",
+          "p0040",
+          "p0044",
+          "p0049",
+          "p0056",
+          "p0071",
+          "p0073",
+          "p0100",
+          "p0105"
+        ]
+      },
+      "reproduction_assessment": {
+        "paper_id": "2011.04863",
+        "code_availability": "not_provided",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "unknown",
+        "estimated_difficulty": "hard",
+        "reproduction_risks": [
+          "No code repository is linked in the supplied metadata (code_url is null); the abstract only promises future release, so implementation must be reconstructed from the method description.",
+          "The RISE industrial smoke dataset is named but no access link, license, or download procedure is supplied; availability and terms are unclear.",
+          "Exact training schedule, hyperparameters, optimizer settings, and data preprocessing details are not present in the supplied paragraphs.",
+          "The spatio-temporal dual pyramid fusion and cross-operation details are only partially described in the supplied text, raising architecture-completeness risk.",
+          "Reported 6.2% improvement over best competitors cannot be verified without the baseline configurations and metric definitions.",
+          "Compute requirements (training time, memory, cost) are not stated in the abstract."
+        ],
+        "recommendation": "Treat as a hard reproduction: the architecture is described at a high level but no code is linked and the RISE dataset access/license is unspecified. Reconstructing STCNet and its dual-pyramid fusion from the paper alone is feasible in principle but requires resolving dataset access and filling in training details before committing compute.",
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1"
+        ],
+        "code_access_status": "not_checked",
+        "dataset_access_status": "unclear",
+        "license_status": "unknown",
+        "dimensions": [
+          {
+            "dimension": "hardware",
+            "summary": "A single NVIDIA RTX2080TI GPU with an Intel Core i7-9700 CPU was used.",
+            "provenance": "paper",
+            "evidence_refs": [
+              "2011.04863"
+            ],
+            "notes": [
+              "No multi-GPU or cluster usage is mentioned."
+            ]
+          }
+        ],
+        "source_evidence": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission partic",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0011",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "[2] proposed to detect and separate smoke from a single image frame by convex optimization. Yuan et al. [37] proposed to combine local binary pattern (LBP) like features, kernel principal component analysis (KPCA), and Gaussian process regression (GPR) for smoke detection. There are also some resear",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0012",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "However, the dynamic characteristics of smoke often play an important role in the recognition process. When the human eyes distinguish smoke from the video, dynamic features are often used as key reference information. If the recognition model could learn context information from sequence data, its ",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0039",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure d",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0040",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "A. Intuition For video smoke detection task, it is a natural idea to apply existing video understanding methods directly to detect smoke from videoes. However, experiments suggest that general video understanding frameworks are not good at dealing with light smoke objects. These methods seem to pay ",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0044",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features. Let 𝐹𝑟𝑎𝑚𝑒𝑖∈ ℝ𝐶×𝑇×𝐻×𝑊, 𝑅𝑒𝑠𝐹𝑟𝑎𝑚𝑒𝑖∈ℝ𝐶×𝑇×𝐻×𝑊 be the 𝑖𝑡ℎ RGB frames and 𝑖𝑡ℎ residual",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          }
+        ],
+        "unknowns": [
+          "Whether the promised code at the GitHub URL was ever released (code_url is null).",
+          "RISE dataset download link, access conditions, and license.",
+          "Exact evaluation metric used for the 6.2% improvement claim.",
+          "Training hyperparameters, epochs, optimizer, and data splits.",
+          "Training time, VRAM usage, and total compute cost.",
+          "Backbone CNN architecture details and pyramid fusion dimensions."
+        ],
+        "next_steps": [
+          "Check whether the GitHub URL mentioned in the abstract resolves to a public repository (not confirmed by input).",
+          "Locate the RISE industrial smoke dataset and confirm its license and access terms.",
+          "Extract the exact metric definition and baseline configurations from the full paper.",
+          "Reconstruct the two-pathway architecture and dual pyramid fusion from the method section.",
+          "Estimate compute budget from the stated RTX2080TI setup once training details are known."
+        ]
+      },
+      "run_status": "report_ready_with_issues",
+      "citations_exist": null,
+      "citations_support_claims": null,
+      "missing_key_evidence": null,
+      "unsupported_experimental_numbers": null,
+      "human_judgment": null,
+      "notes": null,
+      "review_status": "pending"
+    },
+    {
+      "query_id": "q04-reported-results",
+      "question": "What experimental results are reported?",
+      "actual_retrieved_paper_id": "2011.04863",
+      "actual_retrieved_paragraphs": [
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0001",
+          "section": "abstract",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke. To overcome these problems, a novel Spatio- Temporal Cross Network (STCNet) is proposed to recognize industrial smoke emissions. The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information. We assume that spatial and temporal pathway could guide each other. For example, the spatial path can easily recognize the obvious interference such as trees and buildings, and the temporal path can highlight the obscure traces of smoke movement. If the two pathways could guide each other, it will be helpful for the smoke detection performance. In addition, we design an efficient and concise spatio-temporal dual pyramid architecture to ensure better fusion of multi-scale spatiotemporal information.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0030",
+          "section": "related_work",
+          "page_start": 2,
+          "page_end": 2,
+          "text": "In recent years, Deep learning methods has achieved competitive results on various tasks, such as visual recognition [40], speech recognition [41] and natural language processing [42]. Researchers designed a deep normalization and convolutional neural network (DNCNN) for smoke detection, which is a superior alternative for traditional hand-crafted methods [38]. Zhao et al. [43] demonstrated the effectiveness of using saliency detection and deep convolutional neural network in localization and recognition of wildfire in unmanned aerial vehicle (UAV) images. Given the smoke candidate patch, the dark channel was reported to has more elaborate information of the smoke and the detailed features of dark channel images have been used as cue to perform smoke detection [4]. One of the difficulties in smoke recognition is the limitation of smoke sample number for training. To ease this limitation, Xu et al. [44] proposed an framework based fast detector SSD and MSCNN for smoke detection using synthetic smoke image samples.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0039",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure details are reported, which are very important to decomposition of spatial and temporal components for smoke videos. Finally, we describe the spatio-temporal feature cross operation.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0040",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "A. Intuition For video smoke detection task, it is a natural idea to apply existing video understanding methods directly to detect smoke from videoes. However, experiments suggest that general video understanding frameworks are not good at dealing with light smoke objects. These methods seem to pay more attention to obvious motion information. For the RISE dataset studied in this paper, industrial smoke objects usually have no obvious contours and texture features. Moreover, some samples are hard to recognize from single image, even for human eyes. In addition, due to the lack of effective smoke feature descriptors, it is difficult to generate the smoke optical flow representation.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0041",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "Detailed experimental results will be shown in the Section Ⅳ- C.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0044",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features. Let 𝐹𝑟𝑎𝑚𝑒𝑖∈ ℝ𝐶×𝑇×𝐻×𝑊, 𝑅𝑒𝑠𝐹𝑟𝑎𝑚𝑒𝑖∈ℝ𝐶×𝑇×𝐻×𝑊 be the 𝑖𝑡ℎ RGB frames and 𝑖𝑡ℎ residual frames in the spatial and temporal network respectively, with 𝐶, 𝑇, 𝐻, 𝑊 being the number of channels, temporal length, height and width of the image. The channel number 𝐶 is 3 for both RGB frames and residual frames. The RGB frames and residual frames are processed by spatial and temporal network respectively.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0065",
+          "section": "method",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "In addition, we also design a dual pyramid variant, in which connections fuse from the temporal to the spatial path. The detail results will be reported in Section Ⅳ-D.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0073",
+          "section": "experiments",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset. Experiments were conducted on a personal computer with CPU of Intel Core i7- 9700 and GPU of NVIDIA RTX2080TI using the Pytorch framework.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0078",
+          "section": "experiments",
+          "page_start": 6,
+          "page_end": 6,
+          "text": "C. Comparisons on RISE We compare the proposed method with primary methods on video understanding [10] [12] [14] [16] [35]. The comparison results are shown in Table Ⅱ. Abbreviation ND and FP means no data augmentation and frame perturbation, respectively.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0081",
+          "section": "experiments",
+          "page_start": 6,
+          "page_end": 6,
+          "text": "Moreover, the parameters, FLOPs, latency and throughput characterization of each method are also reported in Table Ⅲ.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0088",
+          "section": "experiments",
+          "page_start": 6,
+          "page_end": 6,
+          "text": "The same hyperparameters are adopted for three models. The results are reported in Table Ⅳ.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0106",
+          "section": "experiments",
+          "page_start": 9,
+          "page_end": 9,
+          "text": "Some false positive cases are shown in Figure 9. We use red dotted arrows to mark the regions that cause false positives. In the first two rows, light steam leads to false detection results.",
+          "source_type": "fulltext"
+        }
+      ],
+      "agent_answer": {
+        "paper_id": "2011.04863",
+        "research_background": "Industrial smoke emissions pose a serious threat to natural ecosystems and human health, and prior work has shown that computer vision is a low-cost, convenient way to identify smoke. Industrial smoke detection remains challenging because emission particles often decay rapidly outside stacks or facilities and because steam closely resembles smoke.",
+        "research_problem": "How to reliably recognize industrial smoke emissions in video, given that smoke objects often lack obvious contours and texture, are hard to recognize even from a single image, and are easily confused with steam; general video understanding frameworks reportedly focus on obvious motion and handle light smoke poorly.",
+        "prior_work_limitations": [
+          "General video understanding frameworks are reported to be poor at dealing with light smoke objects and seem to pay more attention to obvious motion information.",
+          "For the RISE dataset, industrial smoke objects usually have no obvious contours and texture features, and some samples are hard to recognize from a single image even for human eyes.",
+          "Due to the lack of effective smoke feature descriptors, it is difficult to generate a smoke optical flow representation.",
+          "Prior smoke recognition work faced a limitation in the number of smoke samples for training (addressed in prior work via synthetic samples)."
+        ],
+        "architecture": "STCNet is a two-path architecture: a spatial path using a CNN to extract smoke texture features from RGB frames, and a temporal path using the same CNN without weight sharing to compute smoke motion features from residual frames. RGB frames and residual frames (both with C=3 channels) are processed by the spatial and temporal networks respectively. The two pathways are designed to guide each other, and an efficient, concise spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information. A dual pyramid variant is also designed in which connections fuse from the temporal to the spatial path.",
+        "key_components": [
+          "Spatial pathway (CNN on RGB frames for texture features)",
+          "Temporal pathway (non-weight-sharing CNN on residual frames for motion features)",
+          "Spatio-temporal dual pyramid architecture for multi-scale fusion",
+          "Dual pyramid variant with temporal-to-spatial connections",
+          "Spatio-temporal feature cross operation"
+        ],
+        "method": "The paper proposes a Spatio-Temporal Cross Network (STCNet) for video-based industrial smoke detection. It decomposes spatial and temporal components of smoke videos, extracts texture features via a spatial CNN path and motion features via a temporal CNN path on residual frames, lets the two pathways guide each other, and fuses multi-scale spatiotemporal information through a dual pyramid structure. The method is evaluated on the RISE industrial smoke emission dataset.",
+        "claimed_contributions": [
+          "A novel Spatio-Temporal Cross Network (STCNet) for recognizing industrial smoke emissions.",
+          "A spatial pathway for texture features and a temporal pathway for smoke motion information that are assumed to guide each other.",
+          "An efficient and concise spatio-temporal dual pyramid architecture for better fusion of multi-scale spatiotemporal information.",
+          "Extensive experiments on a public dataset showing clear improvements on the RISE industrial smoke detection dataset against the best competitors by 6.2%."
+        ],
+        "datasets": [
+          "RISE industrial smoke emission dataset — public dataset used for training/evaluation and comparisons"
+        ],
+        "experimental_setup": [
+          "Experiments conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU using the PyTorch framework.",
+          "Comparison with primary video understanding methods [10][12][14][16][35] on RISE, reported in Table II; abbreviations ND and FP mean no data augmentation and frame perturbation respectively.",
+          "Parameters, FLOPs, latency and throughput characterization of each method reported in Table III.",
+          "Ablation-style comparison of three models using the same hyperparameters, reported in Table IV."
+        ],
+        "evaluation_metrics": [
+          "未在摘要中明确说明（正文仅提及参数、FLOPs、延迟和吞吐量表征，以及对比表格中的性能结果，具体指标名称未在所给段落中给出）"
+        ],
+        "experimental_evidence": [
+          "Extensive experiments on the public RISE dataset are reported; the abstract states STCNet achieves clear improvements over the best competitors by 6.2%.",
+          "Comparison results against primary video understanding methods are reported in Table II.",
+          "Parameters, FLOPs, latency and throughput of each method are reported in Table III.",
+          "Results for three models with the same hyperparameters are reported in Table IV.",
+          "False positive cases are shown in Figure 9, where light steam leads to false detection results in the first two rows."
+        ],
+        "main_results": [
+          "STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2% (as stated in the abstract).",
+          "Light steam is identified as a cause of false positives in the shown failure cases."
+        ],
+        "ablation_studies": [
+          "A dual pyramid variant with connections fusing from the temporal to the spatial path is designed, with detailed results stated to be reported in Section IV-D.",
+          "Three models are compared under the same hyperparameters, with results reported in Table IV; the specific ablation conclusions are not given in the supplied paragraphs."
+        ],
+        "limitations": [
+          "Light steam can lead to false positive detections (shown in Figure 9).",
+          "未在摘要中明确说明其他局限性。"
+        ],
+        "unanswered_questions": [
+          "What exact evaluation metric (e.g., accuracy, mAP) is used for the RISE comparisons?",
+          "What are the numeric results in Tables II, III and IV for each baseline and for STCNet?",
+          "What are the specific conclusions of the dual pyramid ablation in Section IV-D?",
+          "What data splits and training protocol were used on RISE?",
+          "How does STCNet compare quantitatively on efficiency (parameters, FLOPs, latency, throughput) against baselines?"
+        ],
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1",
+          "2011.04863#p0001",
+          "2011.04863#p0040",
+          "2011.04863#p0044",
+          "2011.04863#p0065",
+          "2011.04863#p0073",
+          "2011.04863#p0078",
+          "2011.04863#p0081",
+          "2011.04863#p0106"
+        ],
+        "confidence": 0.7,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "fulltext",
+        "evidence_details": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Industrial smoke emissions present a serious threat to natural ecosystems and human health.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "In addition, we design an efficient and concise spatio-temporal dual pyramid architecture to ensure better fusion of multi-scale spatiotemporal information.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0040",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "However, experiments suggest that general video understanding frameworks are not good at dealing with light smoke objects.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0040",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "For the RISE dataset studied in this paper, industrial smoke objects usually have no obvious contours and texture features.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0040",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "In addition, due to the lack of effective smoke feature descriptors, it is difficult to generate the smoke optical flow representation.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0044",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0065",
+            "section": "method",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "In addition, we also design a dual pyramid variant, in which connections fuse from the temporal to the spatial path.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0073",
+            "section": "experiments",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0078",
+            "section": "experiments",
+            "page_start": 6,
+            "page_end": 6,
+            "quote": "We compare the proposed method with primary methods on video understanding [10] [12] [14] [16] [35].",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "c001",
+            "category": "other",
+            "statement": "Industrial smoke detection is challenging because emission particles decay rapidly and steam resembles smoke.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0001"
+            ],
+            "rationale": "The abstract paragraph explicitly states these difficulties."
+          },
+          {
+            "claim_id": "c002",
+            "category": "architecture",
+            "statement": "STCNet uses a spatial CNN path on RGB frames and a non-weight-sharing temporal CNN path on residual frames.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0044"
+            ],
+            "rationale": "The method paragraph describes the two-path architecture and inputs directly."
+          },
+          {
+            "claim_id": "c003",
+            "category": "other",
+            "statement": "General video understanding frameworks handle light smoke poorly and focus on obvious motion.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0040"
+            ],
+            "rationale": "The intuition paragraph states this based on experiments."
+          },
+          {
+            "claim_id": "c004",
+            "category": "result",
+            "statement": "STCNet improves over the best competitors on the RISE dataset by 6.2%.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863",
+              "https://arxiv.org/abs/2011.04863v1"
+            ],
+            "rationale": "This figure is stated in the abstract; the fulltext paragraphs supplied do not include the result tables."
+          },
+          {
+            "claim_id": "c005",
+            "category": "other",
+            "statement": "Comparisons against video understanding baselines and efficiency characterization are reported in Tables II and III.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0078",
+              "2011.04863#p0081"
+            ],
+            "rationale": "The experiments paragraphs reference these tables explicitly."
+          },
+          {
+            "claim_id": "c006",
+            "category": "ablation",
+            "statement": "A dual pyramid variant with temporal-to-spatial fusion is evaluated, with details in Section IV-D.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0065"
+            ],
+            "rationale": "The method paragraph states the variant and where results are reported."
+          },
+          {
+            "claim_id": "c007",
+            "category": "limitation",
+            "statement": "Light steam causes false positive detections.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0106"
+            ],
+            "rationale": "The experiments paragraph describes false positive cases caused by light steam."
+          },
+          {
+            "claim_id": "c008",
+            "category": "metric",
+            "statement": "The exact evaluation metric used for RISE comparisons is not specified in the supplied paragraphs.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "The paragraph references Table II but does not name the metric."
+          },
+          {
+            "claim_id": "c009",
+            "category": "result",
+            "statement": "Numeric results for each baseline and for STCNet in Tables II–IV are not available in the supplied text.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "Only table references are given, not the table contents."
+          }
+        ],
+        "analyzed_paragraph_ids": [
+          "p0001",
+          "p0030",
+          "p0039",
+          "p0040",
+          "p0041",
+          "p0044",
+          "p0065",
+          "p0073",
+          "p0078",
+          "p0081",
+          "p0088",
+          "p0106"
+        ]
+      },
+      "reproduction_assessment": {
+        "paper_id": "2011.04863",
+        "code_availability": "not_provided",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "unknown",
+        "estimated_difficulty": "hard",
+        "reproduction_risks": [
+          "No code_url field present in metadata; abstract mentions a future GitHub link but it is not supplied as code_url, so code availability cannot be confirmed",
+          "RISE industrial smoke detection dataset is referenced but no dataset link or access instructions are provided in the supplied text",
+          "No license information is stated in the supplied metadata or paragraphs",
+          "Training time, compute budget, and full hyperparameter settings are not reported in the supplied paragraphs",
+          "Architecture details (dual pyramid fusion, cross operation) are only partially described in the supplied excerpts",
+          "Only a single GPU (NVIDIA RTX2080TI) is mentioned; no distributed or multi-GPU setup described"
+        ],
+        "recommendation": "Reproduction is feasible in principle given the described two-path architecture and the RISE dataset, but is risky: code is not confirmed available (code_url absent), dataset access and license are unclear, and key training details (hyperparameters, schedule, compute) are not in the supplied text. Treat as hard until code and dataset access are verified.",
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1"
+        ],
+        "code_access_status": "not_checked",
+        "dataset_access_status": "unclear",
+        "license_status": "unknown",
+        "dimensions": [
+          {
+            "dimension": "hardware",
+            "summary": "Single personal computer with Intel Core i7-9700 CPU and NVIDIA RTX2080TI GPU.",
+            "provenance": "paper",
+            "evidence_refs": [
+              "2011.04863"
+            ],
+            "notes": [
+              "No multi-GPU or cluster described"
+            ]
+          }
+        ],
+        "source_evidence": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission partic",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0030",
+            "section": "related_work",
+            "page_start": 2,
+            "page_end": 2,
+            "quote": "In recent years, Deep learning methods has achieved competitive results on various tasks, such as visual recognition [40], speech recognition [41] and natural language processing [42]. Researchers designed a deep normalization and convolutional neural network (DNCNN) for smoke detection, which is a ",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0039",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure d",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0040",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "A. Intuition For video smoke detection task, it is a natural idea to apply existing video understanding methods directly to detect smoke from videoes. However, experiments suggest that general video understanding frameworks are not good at dealing with light smoke objects. These methods seem to pay ",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0041",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "Detailed experimental results will be shown in the Section Ⅳ- C.",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0044",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features. Let 𝐹𝑟𝑎𝑚𝑒𝑖∈ ℝ𝐶×𝑇×𝐻×𝑊, 𝑅𝑒𝑠𝐹𝑟𝑎𝑚𝑒𝑖∈ℝ𝐶×𝑇×𝐻×𝑊 be the 𝑖𝑡ℎ RGB frames and 𝑖𝑡ℎ residual",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          }
+        ],
+        "unknowns": [
+          "Whether the GitHub repository mentioned in the abstract is actually available",
+          "RISE dataset access procedure and license",
+          "PyTorch and CUDA versions",
+          "Training schedule, epochs, learning rate, batch size",
+          "Training time and VRAM requirements",
+          "Exact backbone CNN architecture",
+          "Precise metric definitions and train/val/test split"
+        ],
+        "next_steps": [
+          "Verify the GitHub repository mentioned in the abstract is reachable and licensed",
+          "Locate RISE dataset access and license terms",
+          "Extract full architecture and hyperparameter details from the full paper PDF",
+          "Identify baseline methods corresponding to citations [10][12][14][16][35]",
+          "Confirm PyTorch/CUDA versions and training schedule from the paper body"
+        ]
+      },
+      "run_status": "report_ready_with_issues",
+      "citations_exist": null,
+      "citations_support_claims": null,
+      "missing_key_evidence": null,
+      "unsupported_experimental_numbers": null,
+      "human_judgment": null,
+      "notes": null,
+      "review_status": "pending"
+    },
+    {
+      "query_id": "q05-reproduction-gaps",
+      "question": "Which implementation details or reproduction conditions remain undisclosed?",
+      "actual_retrieved_paper_id": "2011.04863",
+      "actual_retrieved_paragraphs": [
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0001",
+          "section": "abstract",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke. To overcome these problems, a novel Spatio- Temporal Cross Network (STCNet) is proposed to recognize industrial smoke emissions. The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information. We assume that spatial and temporal pathway could guide each other. For example, the spatial path can easily recognize the obvious interference such as trees and buildings, and the temporal path can highlight the obscure traces of smoke movement. If the two pathways could guide each other, it will be helpful for the smoke detection performance. In addition, we design an efficient and concise spatio-temporal dual pyramid architecture to ensure better fusion of multi-scale spatiotemporal information.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0039",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure details are reported, which are very important to decomposition of spatial and temporal components for smoke videos. Finally, we describe the spatio-temporal feature cross operation.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0044",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features. Let 𝐹𝑟𝑎𝑚𝑒𝑖∈ ℝ𝐶×𝑇×𝐻×𝑊, 𝑅𝑒𝑠𝐹𝑟𝑎𝑚𝑒𝑖∈ℝ𝐶×𝑇×𝐻×𝑊 be the 𝑖𝑡ℎ RGB frames and 𝑖𝑡ℎ residual frames in the spatial and temporal network respectively, with 𝐶, 𝑇, 𝐻, 𝑊 being the number of channels, temporal length, height and width of the image. The channel number 𝐶 is 3 for both RGB frames and residual frames. The RGB frames and residual frames are processed by spatial and temporal network respectively.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0051",
+          "section": "method",
+          "page_start": 4,
+          "page_end": 4,
+          "text": "4 where the 𝛼 is an expanding coefficient, which highlights the frame differences. Then, the maximum residual frame pixel value is limited with the parameter 𝛽 ( 𝛽= 255 in experiments), its function is to prevent numerical overflow.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0052",
+          "section": "method",
+          "page_start": 4,
+          "page_end": 4,
+          "text": "Some RGB and corresponding frames are shown in Figure 1. The first row shows the normal RGB images, in which the red arrow indicates the approximate location of smoke. The smoke area in residual frames usually contains light cyan components.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0060",
+          "section": "method",
+          "page_start": 4,
+          "page_end": 4,
+          "text": "However, the low-resolution feature maps have high-level semantic features which have stronger representational capacity for object recognition. The Feature Pyramid Network (FPN) [45] is a common technique in object detection and image classification task to improve the feature representation ability of the CNN.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0065",
+          "section": "method",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "In addition, we also design a dual pyramid variant, in which connections fuse from the temporal to the spatial path. The detail results will be reported in Section Ⅳ-D.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0070",
+          "section": "method",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "Although the summed features in two paths are same, the focus of two branches are different. In Section Ⅳ-E, we will show the activated regions on 7×7 size feature maps of two branches by Grad-CAM [46], which helps us to analyze whether the model working as expected.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0073",
+          "section": "experiments",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset. Experiments were conducted on a personal computer with CPU of Intel Core i7- 9700 and GPU of NVIDIA RTX2080TI using the Pytorch framework.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0075",
+          "section": "experiments",
+          "page_start": 6,
+          "page_end": 6,
+          "text": "6 A. RISE Dataset The RISE video smoke dataset [29] is the first large-scale video dataset for recognizing industrial smoke emissions. RISE dataset contains 12,567 clips with 19 distinct views from cameras on three sites that monitored three different industrial facilities. The clips are from 30 days that spans four seasons in two years in the daytime. RISE is a challenging video classification dataset, as it covers various characteristics of smoke emissions, including opacity and color, under diverse weather (e.g., haze, fog, snow, cloud) and lighting conditions.",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0077",
+          "section": "experiments",
+          "page_start": 6,
+          "page_end": 6,
+          "text": "B. Implementation Details Stochastic Gradient Descent (SGD) with a mini-batch size of 3 is used to optimize model weights. The weight decay is 0.0005 and the momentum is 0.9. We start from a learning rate of 0.001 and a pre-trained SE-ResNeXt-50 on ImageNet because of its balance between accuracy and efficiency. In addition, the proposed framework based on other backbone models has also been tested, such as MobileNetv2 [47].",
+          "source_type": "fulltext"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0107",
+          "section": "experiments",
+          "page_start": 9,
+          "page_end": 9,
+          "text": "The third cause of false alarm is the large moving fog, which may mislead the model to make wrong predictions. In fact, small areas and short duration steam or smoke object detection is still a challenging task.",
+          "source_type": "fulltext"
+        }
+      ],
+      "agent_answer": {
+        "paper_id": "2011.04863",
+        "research_background": "Industrial smoke emissions threaten natural ecosystems and human health, and prior work has shown computer vision to be a low-cost, convenient way to identify smoke. Industrial smoke detection is difficult because emission particles often decay rapidly outside stacks or facilities and because steam closely resembles smoke.",
+        "research_problem": "How to recognize industrial smoke emissions robustly despite rapidly decaying emission particles and the visual similarity between steam and smoke, by jointly exploiting spatial texture and temporal motion cues.",
+        "prior_work_limitations": [
+          "Prior works have shown computer vision can identify smoke cheaply, but industrial smoke detection remains challenging because emission particles decay rapidly outside stacks or facilities.",
+          "Steam is very similar to smoke, which complicates discrimination."
+        ],
+        "architecture": "STCNet is a two-path architecture: a spatial path using a CNN to extract smoke texture features from RGB frames and a temporal path using the same CNN without weight sharing to compute smoke motion features from residual frames. RGB frames and residual frames are processed by the spatial and temporal networks respectively. A spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information, and a spatio-temporal feature cross operation lets the two pathways guide each other.",
+        "key_components": [
+          "Spatial pathway (CNN on RGB frames for texture features)",
+          "Temporal pathway (same CNN, non-weight sharing, on residual frames for motion features)",
+          "Residual frame computation with expanding coefficient alpha and overflow-limiting parameter beta",
+          "Spatio-temporal dual pyramid architecture for multi-scale fusion",
+          "Spatio-temporal feature cross operation",
+          "Dual pyramid variant with connections fusing from temporal to spatial path",
+          "Grad-CAM based analysis of activated regions"
+        ],
+        "method": "The method is a two-path video smoke detection architecture. Let Frame_i and ResFrame_i be the i-th RGB frames and i-th residual frames in the spatial and temporal networks respectively, with C, T, H, W being channels, temporal length, height and width; C is 3 for both. Residual frames are computed with an expanding coefficient alpha that highlights frame differences, and the maximum residual frame pixel value is limited by beta (beta = 255 in experiments) to prevent numerical overflow. A spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information, and a spatio-temporal feature cross operation lets the pathways guide each other.",
+        "claimed_contributions": [
+          "A novel Spatio-Temporal Cross Network (STCNet) for recognizing industrial smoke emissions.",
+          "A spatial pathway to extract texture features and a temporal pathway to capture smoke motion information, assumed to guide each other.",
+          "An efficient and concise spatio-temporal dual pyramid architecture for better fusion of multi-scale spatiotemporal information.",
+          "Extensive experiments on a public dataset showing clear improvements on the RISE industrial smoke detection dataset against the best competitors by 6.2%."
+        ],
+        "datasets": [
+          "RISE industrial smoke emission dataset: the first large-scale video dataset for recognizing industrial smoke emissions, containing 12,567 clips with 19 distinct views from cameras on three sites monitoring three different industrial facilities, spanning 30 days across four seasons in two years in the daytime, under diverse weather and lighting conditions; used for evaluation.",
+          "ImageNet: used for pre-training the SE-ResNeXt-50 backbone."
+        ],
+        "experimental_setup": [
+          "Experiments conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU using the PyTorch framework.",
+          "SGD optimization with mini-batch size 3, weight decay 0.0005, momentum 0.9, initial learning rate 0.001.",
+          "Pre-trained SE-ResNeXt-50 on ImageNet used as backbone because of its balance between accuracy and efficiency.",
+          "The framework was also tested with other backbone models such as MobileNetv2.",
+          "A dual pyramid variant with connections fusing from temporal to spatial path is evaluated, with details reported in Section IV-D.",
+          "Grad-CAM is used to show activated regions on 7x7 feature maps of the two branches (Section IV-E)."
+        ],
+        "evaluation_metrics": [
+          "未在摘要中明确说明（摘要仅报告相对提升 6.2%，未给出指标名称）"
+        ],
+        "experimental_evidence": [
+          "Experiments were conducted on the RISE industrial smoke emission dataset using PyTorch on an Intel Core i7-9700 CPU and NVIDIA RTX2080TI GPU.",
+          "SGD with mini-batch size 3, weight decay 0.0005, momentum 0.9, initial learning rate 0.001, and a pre-trained SE-ResNeXt-50 on ImageNet were used.",
+          "The framework was also tested with other backbones such as MobileNetv2.",
+          "Grad-CAM visualizations on 7x7 feature maps of the two branches were used to analyze whether the model works as expected."
+        ],
+        "main_results": [
+          "STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2%."
+        ],
+        "ablation_studies": [
+          "A dual pyramid variant, in which connections fuse from the temporal to the spatial path, is designed and its detailed results are reported in Section IV-D.",
+          "Grad-CAM activated regions on 7x7 feature maps of the two branches are shown in Section IV-E to analyze whether the model works as expected.",
+          "The proposed framework based on other backbone models, such as MobileNetv2, has also been tested."
+        ],
+        "limitations": [
+          "The third cause of false alarm is large moving fog, which may mislead the model to make wrong predictions; small areas and short duration steam or smoke object detection is still a challenging task."
+        ],
+        "unanswered_questions": [
+          "Which evaluation metric (e.g., accuracy, F1, AUC) underlies the reported 6.2% improvement is not stated in the supplied paragraphs.",
+          "The exact train/validation/test split protocol for the RISE dataset is not described in the supplied paragraphs.",
+          "The specific baseline competitors compared against are not named in the supplied paragraphs.",
+          "The quantitative results of the dual pyramid variant and backbone comparisons (e.g., MobileNetv2) are not given in the supplied paragraphs.",
+          "The values of the expanding coefficient alpha and other residual-frame parameters beyond beta = 255 are not specified in the supplied paragraphs.",
+          "The number of frames T used per clip and input resolution are not stated in the supplied paragraphs."
+        ],
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1",
+          "2011.04863#p0001",
+          "2011.04863#p0039",
+          "2011.04863#p0044",
+          "2011.04863#p0051",
+          "2011.04863#p0052",
+          "2011.04863#p0060",
+          "2011.04863#p0065",
+          "2011.04863#p0070",
+          "2011.04863#p0073",
+          "2011.04863#p0075",
+          "2011.04863#p0077",
+          "2011.04863#p0107"
+        ],
+        "confidence": 0.72,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "fulltext",
+        "evidence_details": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0044",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0051",
+            "section": "method",
+            "page_start": 4,
+            "page_end": 4,
+            "quote": "Then, the maximum residual frame pixel value is limited with the parameter 𝛽 ( 𝛽= 255 in experiments), its function is to prevent numerical overflow.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0065",
+            "section": "method",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "In addition, we also design a dual pyramid variant, in which connections fuse from the temporal to the spatial path. The detail results will be reported in Section Ⅳ-D.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0070",
+            "section": "method",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "In Section Ⅳ-E, we will show the activated regions on 7×7 size feature maps of two branches by Grad-CAM [46], which helps us to analyze whether the model working as expected.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0073",
+            "section": "experiments",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset. Experiments were conducted on a personal computer with CPU of Intel Core i7- 9700 and GPU of NVIDIA RTX2080TI using the Pytorch framework.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0075",
+            "section": "experiments",
+            "page_start": 6,
+            "page_end": 6,
+            "quote": "RISE dataset contains 12,567 clips with 19 distinct views from cameras on three sites that monitored three different industrial facilities.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0077",
+            "section": "experiments",
+            "page_start": 6,
+            "page_end": 6,
+            "quote": "Stochastic Gradient Descent (SGD) with a mini-batch size of 3 is used to optimize model weights. The weight decay is 0.0005 and the momentum is 0.9. We start from a learning rate of 0.001 and a pre-trained SE-ResNeXt-50 on ImageNet because of its balance between accuracy and efficiency.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0107",
+            "section": "experiments",
+            "page_start": 9,
+            "page_end": 9,
+            "quote": "The third cause of false alarm is the large moving fog, which may mislead the model to make wrong predictions. In fact, small areas and short duration steam or smoke object detection is still a challenging task.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "c001",
+            "category": "architecture",
+            "statement": "STCNet uses a two-path architecture with a spatial CNN path on RGB frames and a non-weight-sharing temporal CNN path on residual frames.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0044"
+            ],
+            "rationale": "The method paragraph explicitly describes the two-path architecture and the non-weight-sharing temporal CNN."
+          },
+          {
+            "claim_id": "c002",
+            "category": "other",
+            "statement": "The residual frame pixel maximum is limited by beta, set to 255 in experiments, to prevent numerical overflow.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0051"
+            ],
+            "rationale": "The paragraph states beta = 255 in experiments and its overflow-prevention function."
+          },
+          {
+            "claim_id": "c003",
+            "category": "dataset",
+            "statement": "RISE contains 12,567 clips with 19 distinct views from cameras on three sites monitoring three different industrial facilities.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0075"
+            ],
+            "rationale": "The dataset paragraph gives these exact figures."
+          },
+          {
+            "claim_id": "c004",
+            "category": "other",
+            "statement": "Training used SGD with mini-batch size 3, weight decay 0.0005, momentum 0.9, initial learning rate 0.001, and an ImageNet pre-trained SE-ResNeXt-50 backbone.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0077"
+            ],
+            "rationale": "The implementation details paragraph lists these exact hyperparameters and backbone."
+          },
+          {
+            "claim_id": "c005",
+            "category": "result",
+            "statement": "STCNet achieves a 6.2% improvement over the best competitors on the RISE dataset.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0001"
+            ],
+            "rationale": "The abstract states the 6.2% improvement, though the underlying metric is not named in the supplied text."
+          },
+          {
+            "claim_id": "c006",
+            "category": "other",
+            "statement": "The specific evaluation metric behind the reported 6.2% improvement is not identified in the supplied paragraphs.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "The abstract reports only a relative percentage without naming a metric."
+          },
+          {
+            "claim_id": "c007",
+            "category": "other",
+            "statement": "The train/validation/test split protocol for RISE is not described in the supplied paragraphs.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "The dataset and implementation paragraphs give dataset statistics and hyperparameters but no split protocol."
+          },
+          {
+            "claim_id": "c008",
+            "category": "ablation",
+            "statement": "A dual pyramid variant fusing temporal-to-spatial connections is evaluated, with details deferred to Section IV-D.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0065"
+            ],
+            "rationale": "The method paragraph states the variant exists and points to Section IV-D for results, which are not in the supplied paragraphs."
+          },
+          {
+            "claim_id": "c009",
+            "category": "limitation",
+            "statement": "Large moving fog can cause false alarms, and detecting small-area, short-duration steam or smoke remains challenging.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0107"
+            ],
+            "rationale": "The paragraph explicitly names moving fog as a false-alarm cause and small/short-duration detection as challenging."
+          },
+          {
+            "claim_id": "c010",
+            "category": "other",
+            "statement": "The number of frames per clip and input resolution used by STCNet are not stated in the supplied paragraphs.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "T is defined symbolically but no concrete value or input resolution is given in the supplied text."
+          }
+        ],
+        "analyzed_paragraph_ids": [
+          "p0001",
+          "p0039",
+          "p0044",
+          "p0051",
+          "p0052",
+          "p0060",
+          "p0065",
+          "p0070",
+          "p0073",
+          "p0075",
+          "p0077",
+          "p0107"
+        ]
+      },
+      "reproduction_assessment": {
+        "paper_id": "2011.04863",
+        "code_availability": "not_provided",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "unknown",
+        "estimated_difficulty": "medium",
+        "reproduction_risks": [
+          "Code URL is mentioned in the abstract text but code_url field is absent, so repository availability is unconfirmed",
+          "RISE dataset access/licensing terms are not stated in the supplied text",
+          "No training schedule (epochs, iterations, learning-rate decay) is disclosed in the supplied paragraphs",
+          "Residual frame computation parameters (alpha expanding coefficient) are not fully specified in the supplied text",
+          "No reported training time, VRAM usage, or compute cost",
+          "Exact data preprocessing, clip sampling, and train/val/test split protocol are not described in the supplied paragraphs"
+        ],
+        "recommendation": "Feasible to attempt reproduction at medium difficulty: architecture, optimizer, batch size, weight decay, momentum, initial learning rate, and backbone (SE-ResNeXt-50 pretrained on ImageNet) are described, and the RISE dataset is named. However, code availability cannot be confirmed from the metadata (code_url absent), dataset access/licensing is unclear, and training schedule and preprocessing details are missing from the supplied text. Verify the repository and dataset access before committing compute.",
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1"
+        ],
+        "code_access_status": "unverified",
+        "dataset_access_status": "unclear",
+        "license_status": "unknown",
+        "dimensions": [
+          {
+            "dimension": "hardware",
+            "summary": "Experiments were conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU.",
+            "provenance": "paper",
+            "evidence_refs": [
+              "2011.04863"
+            ],
+            "notes": [
+              "Single GPU configuration implied; no multi-GPU or distributed setup mentioned"
+            ]
+          }
+        ],
+        "source_evidence": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission partic",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0039",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure d",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0044",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features. Let 𝐹𝑟𝑎𝑚𝑒𝑖∈ ℝ𝐶×𝑇×𝐻×𝑊, 𝑅𝑒𝑠𝐹𝑟𝑎𝑚𝑒𝑖∈ℝ𝐶×𝑇×𝐻×𝑊 be the 𝑖𝑡ℎ RGB frames and 𝑖𝑡ℎ residual",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0051",
+            "section": "method",
+            "page_start": 4,
+            "page_end": 4,
+            "quote": "4 where the 𝛼 is an expanding coefficient, which highlights the frame differences. Then, the maximum residual frame pixel value is limited with the parameter 𝛽 ( 𝛽= 255 in experiments), its function is to prevent numerical overflow.",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0052",
+            "section": "method",
+            "page_start": 4,
+            "page_end": 4,
+            "quote": "Some RGB and corresponding frames are shown in Figure 1. The first row shows the normal RGB images, in which the red arrow indicates the approximate location of smoke. The smoke area in residual frames usually contains light cyan components.",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0060",
+            "section": "method",
+            "page_start": 4,
+            "page_end": 4,
+            "quote": "However, the low-resolution feature maps have high-level semantic features which have stronger representational capacity for object recognition. The Feature Pyramid Network (FPN) [45] is a common technique in object detection and image classification task to improve the feature representation abilit",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          }
+        ],
+        "unknowns": [
+          "Whether the GitHub repository at the abstract-stated URL is public and complete",
+          "RISE dataset access procedure and license terms",
+          "Number of training epochs and learning-rate schedule",
+          "Value of the residual frame expanding coefficient alpha",
+          "Exact evaluation metric definition",
+          "Training time, VRAM usage, and compute cost",
+          "Full list of baseline methods and their reported results",
+          "Train/validation/test split protocol"
+        ],
+        "next_steps": [
+          "Check whether the repository mentioned in the abstract is publicly accessible and contains training code and configs",
+          "Determine RISE dataset access requirements and license",
+          "Obtain the full paper sections on training schedule, residual frame parameters, and evaluation metrics",
+          "Confirm the evaluation metric and baseline comparisons before benchmarking",
+          "Estimate compute needs from dataset size and batch size once the training schedule is known"
+        ]
+      },
+      "run_status": "report_ready_with_issues",
+      "citations_exist": null,
+      "citations_support_claims": null,
+      "missing_key_evidence": null,
+      "unsupported_experimental_numbers": null,
+      "human_judgment": null,
+      "notes": null,
+      "review_status": "pending"
+    }
+  ]
+}

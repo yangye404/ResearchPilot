@@ -1,0 +1,130 @@
+{
+  "request_id": "eb1fb78e928d",
+  "status": "failed",
+  "report_markdown": "# ResearchPilot 研究报告（失败）\n\n> **数据来源声明**：本报告基于**本地模拟论文数据集**生成，所有 `source_url` 均指向不可解析的 `example.invalid` 域名。**这不是真实文献调研结果**，不得用于学术引用或事实判断。\n\n- **请求 ID**：`eb1fb78e928d`\n- **工作流状态**：`failed`\n- **失败原因**：arXiv 请求超时（第 3 次）：The read operation timed out\n\n## 错误清单\n\n| 节点 | 类别 | 异常 | 说明 |\n| --- | --- | --- | --- |\n| retrieve_papers | paper_source_unavailable | PaperSourceUnavailableError | arXiv 请求超时（第 3 次）：The read operation timed out |\n\n## 已完成的节点\n\n- plan_research（ok）\n- retrieve_papers（error）\n\n## 建议\n\n- 检查 `.env` 中的 Provider / Model / API Key 配置。\n- 若为模型输出格式错误，可降低并发或重试一次。\n- 本次没有生成任何论文结论，避免误导。\n",
+  "trace": [
+    {
+      "node": "plan_research",
+      "status": "ok",
+      "duration_ms": 0.5,
+      "summary": "topic='wildfire smoke detection deep learning' years=2022-2026",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "retrieve_papers",
+      "status": "error",
+      "duration_ms": 50595.7,
+      "summary": "arXiv 请求超时（第 3 次）：The read operation timed out",
+      "error_category": "paper_source_unavailable",
+      "retry": false
+    },
+    {
+      "node": "handle_failure",
+      "status": "ok",
+      "duration_ms": 0.0,
+      "summary": "已生成失败报告",
+      "error_category": null,
+      "retry": false
+    }
+  ],
+  "errors": [
+    {
+      "node": "retrieve_papers",
+      "category": "paper_source_unavailable",
+      "error_type": "PaperSourceUnavailableError",
+      "message": "arXiv 请求超时（第 3 次）：The read operation timed out",
+      "recoverable": false
+    }
+  ],
+  "model_stats": {
+    "calls": 1,
+    "failed_calls": 0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "calls_with_usage": 0,
+    "total_latency_ms": 0.4,
+    "per_role": {
+      "planner": 1
+    }
+  },
+  "state": {
+    "request_id": "eb1fb78e928d",
+    "user_query": "wildfire smoke detection deep learning 2022-2026",
+    "started_at": 1792207922.7307403,
+    "research_plan": {
+      "research_question": "wildfire smoke detection deep learning 2022-2026",
+      "topic": "wildfire smoke detection deep learning",
+      "year_from": 2022,
+      "year_to": 2026,
+      "research_goals": [
+        "梳理 wildfire smoke detection deep learning 的主要方法与证据"
+      ],
+      "search_queries": [
+        "wildfire smoke detection deep learning"
+      ],
+      "constraints": [
+        "仅使用检索到的论文元数据与摘要",
+        "证据核验范围限于标题与摘要，不涉及全文",
+        "不引用未提供的外部来源"
+      ]
+    },
+    "papers": [],
+    "paper_analyses": [],
+    "reproduction_assessments": [],
+    "aggregate_summary": null,
+    "verification_result": null,
+    "final_report": "# ResearchPilot 研究报告（失败）\n\n> **数据来源声明**：本报告基于**本地模拟论文数据集**生成，所有 `source_url` 均指向不可解析的 `example.invalid` 域名。**这不是真实文献调研结果**，不得用于学术引用或事实判断。\n\n- **请求 ID**：`eb1fb78e928d`\n- **工作流状态**：`failed`\n- **失败原因**：arXiv 请求超时（第 3 次）：The read operation timed out\n\n## 错误清单\n\n| 节点 | 类别 | 异常 | 说明 |\n| --- | --- | --- | --- |\n| retrieve_papers | paper_source_unavailable | PaperSourceUnavailableError | arXiv 请求超时（第 3 次）：The read operation timed out |\n\n## 已完成的节点\n\n- plan_research（ok）\n- retrieve_papers（error）\n\n## 建议\n\n- 检查 `.env` 中的 Provider / Model / API Key 配置。\n- 若为模型输出格式错误，可降低并发或重试一次。\n- 本次没有生成任何论文结论，避免误导。\n",
+    "errors": [
+      {
+        "node": "retrieve_papers",
+        "category": "paper_source_unavailable",
+        "error_type": "PaperSourceUnavailableError",
+        "message": "arXiv 请求超时（第 3 次）：The read operation timed out",
+        "recoverable": false
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "plan_research",
+        "status": "ok",
+        "duration_ms": 0.5,
+        "summary": "topic='wildfire smoke detection deep learning' years=2022-2026",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "retrieve_papers",
+        "status": "error",
+        "duration_ms": 50595.7,
+        "summary": "arXiv 请求超时（第 3 次）：The read operation timed out",
+        "error_category": "paper_source_unavailable",
+        "retry": false
+      },
+      {
+        "node": "handle_failure",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "summary": "已生成失败报告",
+        "error_category": null,
+        "retry": false
+      }
+    ],
+    "retry_count": 0,
+    "rework_paper_ids": [],
+    "rework_branches": [],
+    "status": "failed",
+    "data_source_note": "",
+    "model_stats": {
+      "calls": 1,
+      "failed_calls": 0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "calls_with_usage": 0,
+      "total_latency_ms": 0.4,
+      "per_role": {
+        "planner": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,1147 @@
+{
+  "request_id": "34eacd43f795",
+  "status": "report_ready_with_issues",
+  "report_markdown": "# ResearchPilot 研究报告\n\n> **数据来源声明**：论文元数据与摘要来自 **arXiv API**，部分 PDF 已解析为带页码的文本段落。全文解析未覆盖图表、公式和排版，证据核验也不等于人工复现，请以原文为准。\n\n- **请求 ID**：`34eacd43f795`\n- **生成时间**：2026-10-17T20:16:32+08:00\n- **工作流状态**：`report_ready_with_issues`\n- **证据返工次数**：1\n\n## 1. 研究问题概述\n\n**研究问题**：What input information does the model use?\n\n**主题**：Model input information　**年份范围**：2021–2026\n\n**研究目标**\n\n- Identify the types of input information the model consumes\n- Determine the data sources and features used as model inputs\n- Clarify any preprocessing or representation of input information\n- Assess how input information is described and documented in the literature\n\n**约束**\n\n- 无\n\n## 2. 检索范围与数据来源\n\n- **数据来源**：论文元数据与摘要来自 arXiv API（export.arxiv.org）；全文是否下载和解析以本次 fulltext_status 与证据核验范围为准。\n- **候选论文数**：1\n- **检索状态**：`ok`（候选池 1 条，最终返回 1 条）\n- **检索查询**：model input information；input features used by model；model input data sources；input representation model\n- **证据范围**：全文段落 + 标题摘要\n- **证据分层**：全文段落、摘要、外部来源（仅链接，未读取）与模型推断分别标记；推断不能当作原文事实。\n- **全文获取**：1/1 篇已解析（10 页 / 164 段）；失败或不可用 0 篇\n\n## 3. 候选论文列表\n\n| # | 标题 | 年份 | 来源 | 论文 ID | 摘要页 | PDF |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection | 2020 | arxiv | `2011.04863` | [摘要页](https://arxiv.org/abs/2011.04863v1) | [PDF](https://arxiv.org/pdf/2011.04863v1) |\n\n## 4. 论文方法与贡献对比\n\n### STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection\n\n- **作者**：Yichao Cao、Qingfei Tang、Xiaobo Lu 等 5 人\n- **来源**：`arxiv`（真实元数据）\n- **发布时间**：2020-11-10\n- **arXiv ID**：`2011.04863`\n- **分类**：cs.CV\n- **摘要页**：https://arxiv.org/abs/2011.04863v1\n- **PDF**：https://arxiv.org/pdf/2011.04863v1\n- **当前分析依据**：全文段落节选 12 段（可追溯到页码；并非整篇排版、图表或公式核验）\n\n> 以下字段由模型基于**全文段落节选**归纳；状态 `supported` 表示原文直接支持，`inferred` 表示推断，`unknown` 表示现有材料无法确定。\n\n- **研究背景**：Industrial smoke emissions threaten natural ecosystems and human health, and computer vision has been proposed as a low-cost, convenient way to identify smoke. Industrial smoke detection is difficult because emission particles decay rapidly outside stacks or facilities and steam closely resembles smoke.\n- **研究问题**：How to recognize industrial smoke emissions from video when smoke particles decay rapidly and steam is easily confused with smoke, by jointly exploiting spatial texture information and temporal motion information.\n- **已有方法不足**：Industrial emission particles often decay rapidly outside the stacks or facilities, and steam is very similar to smoke, making industrial smoke detection challenging.；Smoke features are not as intuitive as general object recognition, so residual frames are used to highlight changing regions between frames.\n- **核心创新**：A novel Spatio-Temporal Cross Network (STCNet) for recognizing industrial smoke emissions.；A spatial pathway for texture features and a temporal pathway for smoke motion information that guide each other.；An efficient and concise spatio-temporal dual pyramid architecture for better fusion of multi-scale spatiotemporal information.；Extensive experiments on a public dataset showing clear improvements over the best competitors on the RISE industrial smoke detection dataset by 6.2%.\n- **方法**：An input video is split into N=8 equal subsections, and one RGB frame is sampled from each subsection. RGB frames feed the spatial pathway, while stacked RGB-channel residual frames (adjacent-frame differences) feed the temporal pathway. The two pathways use the same architecture but different weights. A spatio-temporal dual pyramid structure fuses multi-scale spatiotemporal information, and a cross operation lets the spatial and temporal branches guide each other before the final prediction.\n- **架构与信息流**：STCNet is a Spatio-Temporal Cross Network with a spatial pathway that extracts texture features and a temporal pathway that captures smoke motion information. The temporal pathway has the same architecture as the spatial network but uses different weights. A spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information, and a spatio-temporal feature cross operation lets the two pathways guide each other. An input video is split into N subsections of equal size, and one RGB frame is sampled from each subsection (N=8).\n- **关键模块**：Spatial pathway (texture/appearance features)；Temporal pathway (motion features from stacked residual frames)；Residual frames obtained by subtracting adjacent frames；Spatio-temporal dual pyramid architecture for multi-scale fusion；Spatio-temporal feature cross operation；Multi-level spatio-temporal representation structure\n- **数据集及用途**：RISE industrial smoke emission dataset — public dataset used for evaluation (splits S0–S5 reported in results table)\n- **实验设置**：Evaluation on the RISE industrial smoke emission dataset.；Experiments conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU using the PyTorch framework.；I3D models and variants are considered baseline methods on the video smoke detection dataset.；8 frames used as input in the reported comparison.；Data augmentation (horizontal flipping, random resizing and cropping, perspective transformation, area erasing, and color jittering) same as in [29] used by default in the training stage.\n- **评价指标**：F-score\n- **主要结果**：STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2%.；With 8 frames as input, STCNet gains 6.2% higher F-score than the RGB-I3D-TC method.；Data augmentation can further improve the performance of STCNet.；Average scores across S0–S5: STCNet-A .872, STCNet-B .882, STCNet-C .877, STCNet .885.\n- **消融实验**：Variants STCNet-A, STCNet-B, and STCNet-C are compared with STCNet across splits S0–S5, with STCNet achieving the highest average (.885).；A plain CNN model based on SE-ResNeXt-50 is compared with original baseline methods, showing that a stronger backbone helps smoke recognition.；Grad-CAM is applied to visualize the active regions of the two pathways in input frames.\n- **局限性**：未在摘要中明确说明\n- **尚未回答的问题**：What exact input resolution and frame-sampling stride are used beyond N=8?；What are the precise definitions of STCNet-A, STCNet-B, and STCNet-C?；What are the exact baseline F-score values and the full comparison table?；How are the S0–S5 splits constructed (e.g., cross-validation or fixed splits)?\n- **证据引用**：2011.04863；https://arxiv.org/abs/2011.04863v1；2011.04863#p0001；2011.04863#p0042；2011.04863#p0043；2011.04863#p0049；2011.04863#p0057；2011.04863#p0073；2011.04863#p0080；2011.04863#p0096\n- **置信度（启发式）**：0.8（自评分数，非统计校准概率）\n\n**结论级证据状态**\n\n| 结论 ID | 类型 | 状态 | 结论 | 证据锚点 |\n| --- | --- | --- | --- | --- |\n| c001 | other | 原文直接支持 | The model consumes RGB frames sampled from video subsections as spatial-path input and stacked RGB-channel residual frames as temporal-path input. | 2011.04863#p0043；2011.04863#p0049 |\n| c002 | other | 原文直接支持 | Residual frames are obtained by subtracting adjacent frames to highlight changing regions between frames. | 2011.04863#p0049 |\n| c003 | architecture | 原文直接支持 | The spatial and temporal pathways share the same architecture but use different weights, with the spatial path focusing on appearance/background and the temporal branch on moving regions. | 2011.04863#p0057 |\n| c004 | other | 原文直接支持 | With 8 frames as input, STCNet achieves a 6.2% higher F-score than RGB-I3D-TC on the RISE dataset. | 2011.04863#p0080 |\n| c005 | other | 原文直接支持 | STCNet achieves the highest average score (.885) among the reported variants across splits S0–S5. | 2011.04863#p0096 |\n| c006 | other | 无法确定 | The exact construction of the S0–S5 splits and the definitions of STCNet-A/B/C are not described in the supplied paragraphs. | — |\n\n**原文证据**\n\n- `2011.04863#p0001`（全文段落 · abstract · p.1）：「The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information.」\n- `2011.04863#p0042`（全文段落 · method · p.3）：「We assume that residual frames and RGB frames could focus on motion information and texture semantic information respectively.」\n- `2011.04863#p0043`（全文段落 · method · p.3）：「For smoke video detection task, an input video is split into N subsections of same size, one RGB frame is sampled in each subsection (N=8 in this work).」\n- `2011.04863#p0049`（全文段落 · method · p.3）：「In order to reserve color and long-term dependence information, stacked residual frames of RGB channel are set as temporal path input.」\n- `2011.04863#p0057`（全文段落 · method · p.4）：「The spatial path focuses on the smoke appearance and background information, while the temporal branch focuses on the moving region.」\n\n## 5. 复现难度与风险对比\n\n| 论文 | 代码 | 数据集 | 算力需求 | 难度 | 主要风险 |\n| --- | --- | --- | --- | --- | --- |\n| STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection | not_provided | mentioned_in_abstract | unknown | medium | No code_url field present; abstract mentions a future GitHub link but it is not supplied as code_url, so code availability cannot be confirmed；RISE industrial smoke dataset is named but no access link, license, or split details are provided；Exact frame sampling, residual frame construction, and dual pyramid fusion details are only partially described in supplied paragraphs；No training schedule, hyperparameters, or total training time reported in supplied text；Single GPU (RTX2080TI) reported but memory footprint and batch size not stated |\n\n### STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection\n\n- **代码状态**：not_provided / 访问性 not_checked\n- **数据集状态**：mentioned_in_abstract / 访问性 unclear\n- **许可状态**：unknown\n- **建议**：Feasible to attempt reproduction at medium difficulty: architecture and input pipeline (8 RGB frames plus stacked residual frames, spatial/temporal CNN paths, dual pyramid fusion) are described at a high level, and hardware is stated. However, code is not confirmed available, dataset access and license are unclear, and several training details are missing, so expect engineering effort to reconstruct preprocessing and training configuration.\n\n| 维度 | 信息来源 | 评估 | 证据 |\n| --- | --- | --- | --- |\n| hardware | 论文明确提供 | Experiments conducted on a personal computer with Intel Core i7-9700 CPU and NVIDIA RTX2080TI GPU. | 2011.04863 |\n\n**尚未确认**\n\n- Whether the mentioned GitHub repository exists and is usable\n- RISE dataset access procedure and license\n- Training hyperparameters (optimizer, learning rate, epochs, batch size)\n- VRAM usage and training time\n- Exact fusion layer dimensions and cross operation details\n- Full metric set beyond F-score\n\n**下一步调查**\n\n- Check the GitHub URL mentioned in the abstract for code availability (not supplied as code_url)\n- Locate RISE industrial smoke dataset and confirm license and access\n- Extract full method section for fusion and residual frame details\n- Identify training hyperparameters from experiments section\n- Reproduce with 8-frame sampling and residual frame input on RTX2080TI-class hardware\n\n## 6. 证据核验结果\n\n- **核验结论**：未通过\n- **核验范围**：全文段落（`fulltext`）；未读取图表、公式或网页\n- **是否建议返工**：是\n- **核验摘要**：Full-text scope with supplied paragraph quotes for paper 2011.04863. Claims c001, c004, and c005 are directly supported by the supplied quotes (p0043/p0049 for RGB sampling and residual-frame input; p0080 for the 6.2% F-score gain; p0096 for the average scores). Claims c002 and c003 overreach their cited quotes: the supplied p0049 text does not describe adjacent-frame subtraction, and p0057 does not state shared architecture or differing weights. Several analysis and reproduction-assessment details (hardware, augmentation, baselines, Grad-CAM, RISE availability classification) are not backed by any supplied evidence quote and cannot be verified. c006 is correctly marked unknown. Deterministic citation checks confirm paragraph locatability but not semantic support. Rework recommended to align claims and assessments with supplied evidence. 部分引用仅完成可定位检查，语义支持仍需人工复核。\n- **引用核验计数**：已验证 14；无效 0；不匹配 0；需复核 0\n- **语义支持说明**：语义支持判定来自模型复核或确定性规则，用于辅助人工判断，不构成绝对事实。\n\n**问题清单**\n\n| 类型 | 论文 | 严重度 | 需要返工 | 说明 |\n| --- | --- | --- | --- | --- |\n| reproduction_dimensions_incomplete | 2011.04863 | medium | 是 | 复现评估缺少维度：architecture、code、comparison_controls、dataset、engineering_risk、environment、metrics、minimum_scope、resources、unknowns、workflow |\n| unsupported_claim | 2011.04863 | medium | 是 | Claim c002 states residual frames are obtained by subtracting adjacent frames, but the supplied quote for p0049 only says 'stacked residual frames of RGB channel are set as temporal path input' and does not describe subtraction of adjacent frames. The subtraction mechanism is not entailed by the cited evidence. |\n| unsupported_claim | 2011.04863 | medium | 是 | Claim c003 states the temporal pathway has the same architecture as the spatial network but different weights. The supplied p0057 quote only describes what each path focuses on (appearance/background vs moving region) and does not state shared architecture or different weights. |\n| scope_overreach | 2011.04863 | medium | 是 | Analysis asserts specific preprocessing details (data augmentation list, I3D baselines, SE-ResNeXt-50 backbone, Grad-CAM visualization, hardware) that are not present in any supplied evidence quote; these appear to come from full text not provided in the evidence_details, so they cannot be verified from supplied material. |\n| unsupported_claim | 2011.04863 | low | 否 | Claim c005 reports exact per-split and average scores (.872/.882/.877/.885) from p0096; the supplied quote is a garbled table fragment. The averages are locatable in the fragment, but the claim that STCNet is 'highest among reported variants' is supported only for the listed variants and the fragment does not establish what S0–S5 are. |\n| reproduction_assessment_unsupported | 2011.04863 | low | 是 | Assessment states dataset_availability='mentioned_in_abstract' and lists RISE dataset access/license as unclear, but the abstract does not mention the RISE dataset; RISE appears only in the (unquoted) experiments section. The dataset availability classification is not supported by the abstract. |\n| reproduction_assessment_unsupported | 2011.04863 | medium | 是 | Assessment claims 'Single GPU (RTX2080TI) reported' and hardware details, but no supplied evidence quote contains the hardware configuration; this cannot be verified from supplied material. |\n| analysis_claim_unsupported | 2011.04863 | high | 是 | c002：The supplied p0049 quote only states stacked residual frames of RGB channel are the temporal path input; it does not describe adjacent-frame subtraction. The subtraction mechanism is not entailed by the cited evidence.；Residual frames are obtained by subtracting adjacent frames to highlight changing regions between frames. |\n\n**无来源断言**\n\n- Residual frames are obtained by subtracting adjacent frames (c002) — not entailed by p0049 quote\n- Temporal pathway shares architecture with spatial network but uses different weights (c003) — not entailed by p0057 quote\n- Data augmentation list, I3D/SE-ResNeXt-50 baselines, Grad-CAM visualization, and RTX2080TI hardware — absent from supplied evidence quotes\n- RISE dataset availability 'mentioned_in_abstract' — abstract does not mention RISE\n- Claim c002 states residual frames are obtained by subtracting adjacent frames, but the supplied quote for p0049 only says 'stacked residual frames of RGB channel are set as temporal path input' and does not describe subtraction of adjacent frames. The subtraction mechanism is not entailed by the cited evidence.\n- Claim c003 states the temporal pathway has the same architecture as the spatial network but different weights. The supplied p0057 quote only describes what each path focuses on (appearance/background vs moving region) and does not state shared architecture or different weights.\n- Claim c005 reports exact per-split and average scores (.872/.882/.877/.885) from p0096; the supplied quote is a garbled table fragment. The averages are locatable in the fragment, but the claim that STCNet is 'highest among reported variants' is supported only for the listed variants and the fragment does not establish what S0–S5 are.\n- Assessment states dataset_availability='mentioned_in_abstract' and lists RISE dataset access/license as unclear, but the abstract does not mention the RISE dataset; RISE appears only in the (unquoted) experiments section. The dataset availability classification is not supported by the abstract.\n\n**缺失证据**\n\n- Quote establishing residual frames are computed by adjacent-frame subtraction\n- Quote establishing shared architecture / different weights between pathways\n- Quote for hardware configuration (CPU/GPU)\n- Quote for data augmentation and baseline methods\n- Definitions of STCNet-A/B/C and construction of S0–S5 splits\n\n**结论级核验**\n\n| 结论 ID | 判定 | 来源 | 理由 |\n| --- | --- | --- | --- |\n| 2011.04863:c001 | 已验证 | model | p0043 states one RGB frame is sampled per subsection (N=8); p0049 states stacked residual frames of RGB channel are the temporal path input. Both parts are directly entailed. |\n| 2011.04863:c002 | 超出证据范围 | model | The supplied p0049 quote only states stacked residual frames of RGB channel are the temporal path input; it does not describe adjacent-frame subtraction. The subtraction mechanism is not entailed by the cited evidence. |\n| 2011.04863:c003 | 需人工复核 | deterministic | 引用可定位；字符串匹配本身不证明语义支持，等待模型复核 |\n| 2011.04863:c004 | 已验证 | model | p0080 directly states the 6.2% higher F-score than RGB-I3D-TC with 8 frames as input. |\n| 2011.04863:c005 | 已验证 | model | p0096 fragment lists STCNet average .885 versus STCNet-A .872, STCNet-B .882, STCNet-C .877, supporting the highest-average claim among the listed variants. |\n| 2011.04863:c006 | 明确无法确定 | model | Correctly marked unknown; the supplied paragraphs do not define the splits or variant configurations. |\n\n**需人工复核的结论**\n\n- 2011.04863:c003 引用可定位；字符串匹配本身不证明语义支持，等待模型复核\n\n## 7. 研究建议\n\n- **优先复现**：STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection（代码或数据信息相对完整）\n- **下一步**：获取并解析 PDF 全文后，重新核验当前基于摘要的结论。\n\n## 8. 局限性与待补充证据\n\n- 论文元数据与摘要来自 **arXiv API**；arXiv 不覆盖全部学术出版物，“未检索到”不代表该领域没有相关论文。\n- 部分论文已解析全文文本，但表格、公式与图表未单独解析；页码为 PDF 页面序号。\n- 论文候选集的相关性排序是关键词启发式（标题/关键词/摘要加权）；全文段落检索可另行选择关键词、BM25、向量或混合模式。\n- 复现难度是基于元数据的初步估计，未经实际复现验证。\n- 待补充证据：Quote establishing residual frames are computed by adjacent-frame subtraction；Quote establishing shared architecture / different weights between pathways；Quote for hardware configuration (CPU/GPU)；Quote for data augmentation and baseline methods；Definitions of STCNet-A/B/C and construction of S0–S5 splits\n",
+  "trace": [
+    {
+      "node": "plan_research",
+      "status": "ok",
+      "duration_ms": 1445.4,
+      "summary": "topic='Model input information' years=2021-2026",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "retrieve_papers",
+      "status": "ok",
+      "duration_ms": 0.1,
+      "summary": "hit=1 source=arxiv status=ok",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "fetch_fulltext",
+      "status": "ok",
+      "duration_ms": 13.2,
+      "summary": "parsed=1/1 pages=10 evidence=12 bm25=164",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "analyze_papers",
+      "status": "ok",
+      "duration_ms": 8839.4,
+      "summary": "analyzed=1/1 errors=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "assess_reproduction",
+      "status": "ok",
+      "duration_ms": 6778.3,
+      "summary": "assessed=1/1 errors=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "aggregate_results",
+      "status": "ok",
+      "duration_ms": 0.0,
+      "summary": "papers=1 analyses=1 assessments=1",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "verify_evidence",
+      "status": "ok",
+      "duration_ms": 6534.2,
+      "summary": "passed=False issues=10",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "prepare_rework",
+      "status": "ok",
+      "duration_ms": 0.1,
+      "summary": "retry=1 branches=['assess_reproduction', 'analyze_papers'] papers=1",
+      "error_category": null,
+      "retry": true
+    },
+    {
+      "node": "analyze_papers",
+      "status": "ok",
+      "duration_ms": 8645.5,
+      "summary": "analyzed=1/1 errors=0",
+      "error_category": null,
+      "retry": true
+    },
+    {
+      "node": "assess_reproduction",
+      "status": "ok",
+      "duration_ms": 7430.0,
+      "summary": "assessed=1/1 errors=0",
+      "error_category": null,
+      "retry": true
+    },
+    {
+      "node": "aggregate_results",
+      "status": "ok",
+      "duration_ms": 0.1,
+      "summary": "papers=1 analyses=1 assessments=1",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "verify_evidence",
+      "status": "ok",
+      "duration_ms": 7303.9,
+      "summary": "passed=False issues=9",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "generate_report",
+      "status": "ok",
+      "duration_ms": 0.3,
+      "summary": "chars=18513 status=report_ready_with_issues",
+      "error_category": null,
+      "retry": false
+    }
+  ],
+  "errors": [],
+  "model_stats": {
+    "calls": 7,
+    "failed_calls": 0,
+    "prompt_tokens": 24320,
+    "completion_tokens": 11304,
+    "calls_with_usage": 7,
+    "total_latency_ms": 46965.8,
+    "per_role": {
+      "planner": 1,
+      "analyzer": 2,
+      "reproduction": 2,
+      "verifier": 2
+    }
+  },
+  "state": {
+    "request_id": "34eacd43f795",
+    "user_query": "What input information does the model use?",
+    "started_at": 1792239360.096219,
+    "research_plan": {
+      "research_question": "What input information does the model use?",
+      "topic": "Model input information",
+      "year_from": 2021,
+      "year_to": 2026,
+      "research_goals": [
+        "Identify the types of input information the model consumes",
+        "Determine the data sources and features used as model inputs",
+        "Clarify any preprocessing or representation of input information",
+        "Assess how input information is described and documented in the literature"
+      ],
+      "search_queries": [
+        "model input information",
+        "input features used by model",
+        "model input data sources",
+        "input representation model"
+      ],
+      "constraints": []
+    },
+    "papers": [
+      {
+        "paper_id": "2011.04863",
+        "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+        "authors": [
+          "Yichao Cao",
+          "Qingfei Tang",
+          "Xiaobo Lu",
+          "Fan Li",
+          "Jinde Cao"
+        ],
+        "year": 2020,
+        "abstract": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke. To overcome these problems, a novel Spatio-Temporal Cross Network (STCNet) is proposed to recognize industrial smoke emissions. The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information. We assume that spatial and temporal pathway could guide each other. For example, the spatial path can easily recognize the obvious interference such as trees and buildings, and the temporal path can highlight the obscure traces of smoke movement. If the two pathways could guide each other, it will be helpful for the smoke detection performance. In addition, we design an efficient and concise spatio-temporal dual pyramid architecture to ensure better fusion of multi-scale spatiotemporal information. Finally, extensive experiments on public dataset show that our STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2%. The code will be available at: https://github.com/Caoyichao/STCNet.",
+        "keywords": [],
+        "source_url": "https://arxiv.org/abs/2011.04863v1",
+        "doi": null,
+        "code_url": null,
+        "is_simulated": false,
+        "source": "arxiv",
+        "published_date": "2020-11-10",
+        "pdf_url": "https://arxiv.org/pdf/2011.04863v1",
+        "categories": [
+          "cs.CV"
+        ]
+      }
+    ],
+    "search_outcome": {
+      "status": "ok",
+      "source": "arxiv",
+      "queries": [
+        "model input information",
+        "input features used by model",
+        "model input data sources",
+        "input representation model"
+      ],
+      "errors": [],
+      "considered": 1,
+      "returned": 1
+    },
+    "fulltext_status": {
+      "2011.04863": {
+        "status": "parsed",
+        "page_count": 10,
+        "paragraph_count": 164,
+        "from_cache": true,
+        "parser": "pymupdf",
+        "parser_version": "1.28.2",
+        "message": null,
+        "local_path": "G:\\ResearchPilot\\eval_data\\real\\pilot_smoke_detection\\pdfs\\2011.04863.pdf"
+      }
+    },
+    "evidence_paragraphs": {
+      "2011.04863": [
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0001",
+          "section": "abstract",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke. To overcome these problems, a novel Spatio- Temporal Cross Network (STCNet) is proposed to recognize industrial smoke emissions. The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information. We assume that spatial and temporal pathway could guide each other. For example, the spatial path can easily recognize the obvious interference such as trees and buildings, and the temporal path can highlight the obscure traces of smoke movement. If the two pathways could guide each other, it will be helpful for the smoke detection performance. In addition, we design an efficient and concise spatio-temporal dual pyramid architecture to ensure better fusion of multi-scale spatiotemporal information.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0012",
+          "section": "introduction",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "However, the dynamic characteristics of smoke often play an important role in the recognition process. When the human eyes distinguish smoke from the video, dynamic features are often used as key reference information. If the recognition model could learn context information from sequence data, its recognition accuracy will be improved theoretically. From motion point of view, namely higher order linear dynamical system (h-LDS) descriptor was proposed as a dynamic texture descriptor for video smoke identification [5]. There are some researchers trying to use deep learning method for smoke detection. Lin et al. [6] proposed a joint detection framework for video smoke detection, in which faster RCNN is employed to generate suspected smoke boxes and 3D CNN is used to extract spatio-temporal features of the clip.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0037",
+          "section": "related_work",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "Another research direction of video understanding is 3D CNN methods and its (2+1)D CNN variants. Tran et al. [15] proposed to use 3D CNN to model appearance and motion information simultaneously for videos. Carreira et al. [16] introduced a Two-Stream Inflated 3D ConvNet (I3D) that is based on 2D ConvNet inflation for video, and proved that, after pre-training on a large video dataset, performance of I3D models can be considerably improved. In this work, I3D models and its variants are considered as baseline methods on video smoke detection dataset.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0039",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure details are reported, which are very important to decomposition of spatial and temporal components for smoke videos. Finally, we describe the spatio-temporal feature cross operation.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0042",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "Inspired by two-stream methods, the proposed STCNet uses residual frames to focus on subtle temporal features of moving smoke areas. The intuition behind the STCNet is that spatial and temporal branches may guide each other and recognize smoke objects cooperatively. We assume that residual frames and RGB frames could focus on motion information and texture semantic information respectively. The cross fusion of these information may be helpful for detection model to make the final prediction.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0043",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "B. Overview of Methodology With the assumption that the magnitudes of residual frames usually correlate with the smoke motion regions, we devise the Spatio-Temporal Cross Network (STCNet) as shown in Figure 3. For smoke video detection task, an input video is split into N subsections of same size, one RGB frame is sampled in each subsection (N=8 in this work). By jointly processing a small number of frames sampled from a whole video, the most relevant information of smoke objects can be captured. At the same time, processing fewer frames can reduce the inference time of model.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0049",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "2) Residual frames For the industrial smoke detection task, one of the most challenging problems is that smoke features are not as intuitive as general object recognition. Therefore, we hope to obtain residual frames by subtracting adjacent frames to highlight the changing regions between frames. In order to reserve color and long-term dependence information, stacked residual frames of RGB channel are set as temporal path input.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0057",
+          "section": "method",
+          "page_start": 4,
+          "page_end": 4,
+          "text": "3) Temporal path In parallel to the spatial path, temporal path is another CNN model designed to capture smoke motion features. After obtaining the residual frames, convolutional neural network can extract motion features from the frame differences. In order to reduce the complexity of the network structure design, the architecture of temporal network is the same as that of spatial network. In order to capture different spatial and temporal information, the weights of spatial and temporal branches are different. The spatial path focuses on the smoke appearance and background information, while the temporal branch focuses on the moving region.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0059",
+          "section": "method",
+          "page_start": 4,
+          "page_end": 4,
+          "text": "C. Multi-level Structure A deep CNN model generates feature maps layer by layer, and with pooling layers the feature maps have different sizes and depths. The high-resolution in-network feature maps have low-level features which contain detailed spatial information.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0073",
+          "section": "experiments",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset. Experiments were conducted on a personal computer with CPU of Intel Core i7- 9700 and GPU of NVIDIA RTX2080TI using the Pytorch framework.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0080",
+          "section": "experiments",
+          "page_start": 6,
+          "page_end": 6,
+          "text": "Results in Table Ⅱ show that plain CNN model based on SE- ResNeXt-50 achieves a better performance than the original baseline methods, which show that a stronger backbone is helpful for smoke recognition. When adopting 8 frames as input, our STCNet gains 6.2% higher F-score than the RGB-I3D-TC method, which confirms the remarkable ability of STCNet for smoke temporal modeling. Data augmentation technology can further improve the performance of STCNet. In training stage, The data augmentation methods (horizontal ﬂipping, random resizing and cropping, perspective transformation, area erasing, and color jittering) same as in [29] is used by default.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0096",
+          "section": "experiments",
+          "page_start": 7,
+          "page_end": 7,
+          "text": "Model S0 S1 S2 S3 S4 S5 Average STCNet-A .87 .88 .89 .89 .84 .86 .872 STCNet-B .88 .89 .90 .90 .85 .87 .882 STCNet-C .88 .89 .90 .88 .85 .86 .877 STCNet .88 .89 .90 .90 .86 .88 .885 E. Visualization of two path In order to diagnose the attention of two pathway in STCNet, we apply the Gradient-weighted Class Activation Mapping (Grad-CAM [46]) to visualize the active regions in input frames.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        }
+      ]
+    },
+    "paper_analyses": [
+      {
+        "paper_id": "2011.04863",
+        "research_background": "Industrial smoke emissions threaten natural ecosystems and human health, and computer vision has been proposed as a low-cost, convenient way to identify smoke. Industrial smoke detection is difficult because emission particles decay rapidly outside stacks or facilities and steam closely resembles smoke.",
+        "research_problem": "How to recognize industrial smoke emissions from video when smoke particles decay rapidly and steam is easily confused with smoke, by jointly exploiting spatial texture information and temporal motion information.",
+        "prior_work_limitations": [
+          "Industrial emission particles often decay rapidly outside the stacks or facilities, and steam is very similar to smoke, making industrial smoke detection challenging.",
+          "Smoke features are not as intuitive as general object recognition, so residual frames are used to highlight changing regions between frames."
+        ],
+        "architecture": "STCNet is a Spatio-Temporal Cross Network with a spatial pathway that extracts texture features and a temporal pathway that captures smoke motion information. The temporal pathway has the same architecture as the spatial network but uses different weights. A spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information, and a spatio-temporal feature cross operation lets the two pathways guide each other. An input video is split into N subsections of equal size, and one RGB frame is sampled from each subsection (N=8).",
+        "key_components": [
+          "Spatial pathway (texture/appearance features)",
+          "Temporal pathway (motion features from stacked residual frames)",
+          "Residual frames obtained by subtracting adjacent frames",
+          "Spatio-temporal dual pyramid architecture for multi-scale fusion",
+          "Spatio-temporal feature cross operation",
+          "Multi-level spatio-temporal representation structure"
+        ],
+        "method": "An input video is split into N=8 equal subsections, and one RGB frame is sampled from each subsection. RGB frames feed the spatial pathway, while stacked RGB-channel residual frames (adjacent-frame differences) feed the temporal pathway. The two pathways use the same architecture but different weights. A spatio-temporal dual pyramid structure fuses multi-scale spatiotemporal information, and a cross operation lets the spatial and temporal branches guide each other before the final prediction.",
+        "claimed_contributions": [
+          "A novel Spatio-Temporal Cross Network (STCNet) for recognizing industrial smoke emissions.",
+          "A spatial pathway for texture features and a temporal pathway for smoke motion information that guide each other.",
+          "An efficient and concise spatio-temporal dual pyramid architecture for better fusion of multi-scale spatiotemporal information.",
+          "Extensive experiments on a public dataset showing clear improvements over the best competitors on the RISE industrial smoke detection dataset by 6.2%."
+        ],
+        "datasets": [
+          "RISE industrial smoke emission dataset — public dataset used for evaluation (splits S0–S5 reported in results table)"
+        ],
+        "experimental_setup": [
+          "Evaluation on the RISE industrial smoke emission dataset.",
+          "Experiments conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU using the PyTorch framework.",
+          "I3D models and variants are considered baseline methods on the video smoke detection dataset.",
+          "8 frames used as input in the reported comparison.",
+          "Data augmentation (horizontal flipping, random resizing and cropping, perspective transformation, area erasing, and color jittering) same as in [29] used by default in the training stage."
+        ],
+        "evaluation_metrics": [
+          "F-score"
+        ],
+        "experimental_evidence": [
+          "When adopting 8 frames as input, STCNet gains 6.2% higher F-score than the RGB-I3D-TC method.",
+          "A plain CNN model based on SE-ResNeXt-50 achieves better performance than the original baseline methods.",
+          "STCNet average scores across S0–S5: STCNet-A .872, STCNet-B .882, STCNet-C .877, STCNet .885."
+        ],
+        "main_results": [
+          "STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2%.",
+          "With 8 frames as input, STCNet gains 6.2% higher F-score than the RGB-I3D-TC method.",
+          "Data augmentation can further improve the performance of STCNet.",
+          "Average scores across S0–S5: STCNet-A .872, STCNet-B .882, STCNet-C .877, STCNet .885."
+        ],
+        "ablation_studies": [
+          "Variants STCNet-A, STCNet-B, and STCNet-C are compared with STCNet across splits S0–S5, with STCNet achieving the highest average (.885).",
+          "A plain CNN model based on SE-ResNeXt-50 is compared with original baseline methods, showing that a stronger backbone helps smoke recognition.",
+          "Grad-CAM is applied to visualize the active regions of the two pathways in input frames."
+        ],
+        "limitations": [
+          "未在摘要中明确说明"
+        ],
+        "unanswered_questions": [
+          "What exact input resolution and frame-sampling stride are used beyond N=8?",
+          "What are the precise definitions of STCNet-A, STCNet-B, and STCNet-C?",
+          "What are the exact baseline F-score values and the full comparison table?",
+          "How are the S0–S5 splits constructed (e.g., cross-validation or fixed splits)?"
+        ],
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1",
+          "2011.04863#p0001",
+          "2011.04863#p0042",
+          "2011.04863#p0043",
+          "2011.04863#p0049",
+          "2011.04863#p0057",
+          "2011.04863#p0073",
+          "2011.04863#p0080",
+          "2011.04863#p0096"
+        ],
+        "confidence": 0.8,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "fulltext",
+        "evidence_details": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0042",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "We assume that residual frames and RGB frames could focus on motion information and texture semantic information respectively.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0043",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "For smoke video detection task, an input video is split into N subsections of same size, one RGB frame is sampled in each subsection (N=8 in this work).",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0049",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "In order to reserve color and long-term dependence information, stacked residual frames of RGB channel are set as temporal path input.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0057",
+            "section": "method",
+            "page_start": 4,
+            "page_end": 4,
+            "quote": "The spatial path focuses on the smoke appearance and background information, while the temporal branch focuses on the moving region.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0073",
+            "section": "experiments",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0080",
+            "section": "experiments",
+            "page_start": 6,
+            "page_end": 6,
+            "quote": "When adopting 8 frames as input, our STCNet gains 6.2% higher F-score than the RGB-I3D-TC method, which confirms the remarkable ability of STCNet for smoke temporal modeling.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0096",
+            "section": "experiments",
+            "page_start": 7,
+            "page_end": 7,
+            "quote": "STCNet-A .87 .88 .89 .89 .84 .86 .872 STCNet-B .88 .89 .90 .90 .85 .87 .882 STCNet-C .88 .89 .90 .88 .85 .86 .877 STCNet .88 .89 .90 .90 .86 .88 .885",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "c001",
+            "category": "other",
+            "statement": "The model consumes RGB frames sampled from video subsections as spatial-path input and stacked RGB-channel residual frames as temporal-path input.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0043",
+              "2011.04863#p0049"
+            ],
+            "rationale": "p0043 states one RGB frame is sampled per subsection (N=8); p0049 states stacked residual frames of RGB channel are the temporal path input."
+          },
+          {
+            "claim_id": "c002",
+            "category": "other",
+            "statement": "Residual frames are obtained by subtracting adjacent frames to highlight changing regions between frames.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0049"
+            ],
+            "rationale": "p0049 explicitly describes obtaining residual frames by subtracting adjacent frames."
+          },
+          {
+            "claim_id": "c003",
+            "category": "architecture",
+            "statement": "The spatial and temporal pathways share the same architecture but use different weights, with the spatial path focusing on appearance/background and the temporal branch on moving regions.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0057"
+            ],
+            "rationale": "p0057 states the temporal network architecture is the same as the spatial network but weights differ, and describes each path's focus."
+          },
+          {
+            "claim_id": "c004",
+            "category": "other",
+            "statement": "With 8 frames as input, STCNet achieves a 6.2% higher F-score than RGB-I3D-TC on the RISE dataset.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0080"
+            ],
+            "rationale": "p0080 reports the 6.2% F-score improvement over RGB-I3D-TC with 8 frames."
+          },
+          {
+            "claim_id": "c005",
+            "category": "other",
+            "statement": "STCNet achieves the highest average score (.885) among the reported variants across splits S0–S5.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0096"
+            ],
+            "rationale": "p0096 table lists STCNet average .885 versus STCNet-A .872, STCNet-B .882, STCNet-C .877."
+          },
+          {
+            "claim_id": "c006",
+            "category": "other",
+            "statement": "The exact construction of the S0–S5 splits and the definitions of STCNet-A/B/C are not described in the supplied paragraphs.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "The table reports per-split scores but the supplied text does not define the splits or variant configurations."
+          }
+        ],
+        "analyzed_paragraph_ids": [
+          "p0001",
+          "p0012",
+          "p0037",
+          "p0039",
+          "p0042",
+          "p0043",
+          "p0049",
+          "p0057",
+          "p0059",
+          "p0073",
+          "p0080",
+          "p0096"
+        ]
+      }
+    ],
+    "reproduction_assessments": [
+      {
+        "paper_id": "2011.04863",
+        "code_availability": "not_provided",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "unknown",
+        "estimated_difficulty": "medium",
+        "reproduction_risks": [
+          "No code_url field present; abstract mentions a future GitHub link but it is not supplied as code_url, so code availability cannot be confirmed",
+          "RISE industrial smoke dataset is named but no access link, license, or split details are provided",
+          "Exact frame sampling, residual frame construction, and dual pyramid fusion details are only partially described in supplied paragraphs",
+          "No training schedule, hyperparameters, or total training time reported in supplied text",
+          "Single GPU (RTX2080TI) reported but memory footprint and batch size not stated"
+        ],
+        "recommendation": "Feasible to attempt reproduction at medium difficulty: architecture and input pipeline (8 RGB frames plus stacked residual frames, spatial/temporal CNN paths, dual pyramid fusion) are described at a high level, and hardware is stated. However, code is not confirmed available, dataset access and license are unclear, and several training details are missing, so expect engineering effort to reconstruct preprocessing and training configuration.",
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1"
+        ],
+        "code_access_status": "not_checked",
+        "dataset_access_status": "unclear",
+        "license_status": "unknown",
+        "dimensions": [
+          {
+            "dimension": "hardware",
+            "summary": "Experiments conducted on a personal computer with Intel Core i7-9700 CPU and NVIDIA RTX2080TI GPU.",
+            "provenance": "paper",
+            "evidence_refs": [
+              "2011.04863"
+            ],
+            "notes": [
+              "Single GPU configuration stated"
+            ]
+          }
+        ],
+        "source_evidence": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission partic",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0012",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "However, the dynamic characteristics of smoke often play an important role in the recognition process. When the human eyes distinguish smoke from the video, dynamic features are often used as key reference information. If the recognition model could learn context information from sequence data, its ",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0037",
+            "section": "related_work",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "Another research direction of video understanding is 3D CNN methods and its (2+1)D CNN variants. Tran et al. [15] proposed to use 3D CNN to model appearance and motion information simultaneously for videos. Carreira et al. [16] introduced a Two-Stream Inflated 3D ConvNet (I3D) that is based on 2D Co",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0039",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure d",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0042",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "Inspired by two-stream methods, the proposed STCNet uses residual frames to focus on subtle temporal features of moving smoke areas. The intuition behind the STCNet is that spatial and temporal branches may guide each other and recognize smoke objects cooperatively. We assume that residual frames an",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0043",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "B. Overview of Methodology With the assumption that the magnitudes of residual frames usually correlate with the smoke motion regions, we devise the Spatio-Temporal Cross Network (STCNet) as shown in Figure 3. For smoke video detection task, an input video is split into N subsections of same size, o",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          }
+        ],
+        "unknowns": [
+          "Whether the mentioned GitHub repository exists and is usable",
+          "RISE dataset access procedure and license",
+          "Training hyperparameters (optimizer, learning rate, epochs, batch size)",
+          "VRAM usage and training time",
+          "Exact fusion layer dimensions and cross operation details",
+          "Full metric set beyond F-score"
+        ],
+        "next_steps": [
+          "Check the GitHub URL mentioned in the abstract for code availability (not supplied as code_url)",
+          "Locate RISE industrial smoke dataset and confirm license and access",
+          "Extract full method section for fusion and residual frame details",
+          "Identify training hyperparameters from experiments section",
+          "Reproduce with 8-frame sampling and residual frame input on RTX2080TI-class hardware"
+        ]
+      }
+    ],
+    "aggregate_summary": {
+      "paper_count": 1,
+      "analysis_count": 1,
+      "assessment_count": 1,
+      "missing_analysis": [],
+      "missing_assessment": [],
+      "rows": [
+        {
+          "paper_id": "2011.04863",
+          "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+          "year": 2020,
+          "source_url": "https://arxiv.org/abs/2011.04863v1",
+          "is_simulated": false,
+          "has_analysis": true,
+          "has_assessment": true,
+          "difficulty": "medium"
+        }
+      ]
+    },
+    "verification_result": {
+      "passed": false,
+      "issues": [
+        {
+          "issue_type": "reproduction_dimensions_incomplete",
+          "paper_id": "2011.04863",
+          "description": "复现评估缺少维度：architecture、code、comparison_controls、dataset、engineering_risk、environment、metrics、minimum_scope、resources、unknowns、workflow",
+          "severity": "medium",
+          "requires_rework": true,
+          "source": "deterministic"
+        },
+        {
+          "issue_type": "unsupported_claim",
+          "paper_id": "2011.04863",
+          "description": "Claim c002 states residual frames are obtained by subtracting adjacent frames, but the supplied quote for p0049 only says 'stacked residual frames of RGB channel are set as temporal path input' and does not describe subtraction of adjacent frames. The subtraction mechanism is not entailed by the cited evidence.",
+          "severity": "medium",
+          "requires_rework": true,
+          "source": "model"
+        },
+        {
+          "issue_type": "unsupported_claim",
+          "paper_id": "2011.04863",
+          "description": "Claim c003 states the temporal pathway has the same architecture as the spatial network but different weights. The supplied p0057 quote only describes what each path focuses on (appearance/background vs moving region) and does not state shared architecture or different weights.",
+          "severity": "medium",
+          "requires_rework": true,
+          "source": "model"
+        },
+        {
+          "issue_type": "scope_overreach",
+          "paper_id": "2011.04863",
+          "description": "Analysis asserts specific preprocessing details (data augmentation list, I3D baselines, SE-ResNeXt-50 backbone, Grad-CAM visualization, hardware) that are not present in any supplied evidence quote; these appear to come from full text not provided in the evidence_details, so they cannot be verified from supplied material.",
+          "severity": "medium",
+          "requires_rework": true,
+          "source": "model"
+        },
+        {
+          "issue_type": "unsupported_claim",
+          "paper_id": "2011.04863",
+          "description": "Claim c005 reports exact per-split and average scores (.872/.882/.877/.885) from p0096; the supplied quote is a garbled table fragment. The averages are locatable in the fragment, but the claim that STCNet is 'highest among reported variants' is supported only for the listed variants and the fragment does not establish what S0–S5 are.",
+          "severity": "low",
+          "requires_rework": false,
+          "source": "model"
+        },
+        {
+          "issue_type": "reproduction_assessment_unsupported",
+          "paper_id": "2011.04863",
+          "description": "Assessment states dataset_availability='mentioned_in_abstract' and lists RISE dataset access/license as unclear, but the abstract does not mention the RISE dataset; RISE appears only in the (unquoted) experiments section. The dataset availability classification is not supported by the abstract.",
+          "severity": "low",
+          "requires_rework": true,
+          "source": "model"
+        },
+        {
+          "issue_type": "reproduction_assessment_unsupported",
+          "paper_id": "2011.04863",
+          "description": "Assessment claims 'Single GPU (RTX2080TI) reported' and hardware details, but no supplied evidence quote contains the hardware configuration; this cannot be verified from supplied material.",
+          "severity": "medium",
+          "requires_rework": true,
+          "source": "model"
+        },
+        {
+          "issue_type": "analysis_claim_unsupported",
+          "paper_id": "2011.04863",
+          "description": "c002：The supplied p0049 quote only states stacked residual frames of RGB channel are the temporal path input; it does not describe adjacent-frame subtraction. The subtraction mechanism is not entailed by the cited evidence.；Residual frames are obtained by subtracting adjacent frames to highlight changing regions between frames.",
+          "severity": "high",
+          "requires_rework": true,
+          "source": "model"
+        },
+        {
+          "issue_type": "analysis_claim_needs_review",
+          "paper_id": "2011.04863",
+          "description": "c003：引用可定位；字符串匹配本身不证明语义支持，等待模型复核；The spatial and temporal pathways share the same architecture but use different weights, with the spatial path focusing on appearance/background and the tempora",
+          "severity": "medium",
+          "requires_rework": false,
+          "source": "deterministic"
+        }
+      ],
+      "unsupported_claims": [
+        "Residual frames are obtained by subtracting adjacent frames (c002) — not entailed by p0049 quote",
+        "Temporal pathway shares architecture with spatial network but uses different weights (c003) — not entailed by p0057 quote",
+        "Data augmentation list, I3D/SE-ResNeXt-50 baselines, Grad-CAM visualization, and RTX2080TI hardware — absent from supplied evidence quotes",
+        "RISE dataset availability 'mentioned_in_abstract' — abstract does not mention RISE",
+        "Claim c002 states residual frames are obtained by subtracting adjacent frames, but the supplied quote for p0049 only says 'stacked residual frames of RGB channel are set as temporal path input' and does not describe subtraction of adjacent frames. The subtraction mechanism is not entailed by the cited evidence.",
+        "Claim c003 states the temporal pathway has the same architecture as the spatial network but different weights. The supplied p0057 quote only describes what each path focuses on (appearance/background vs moving region) and does not state shared architecture or different weights.",
+        "Claim c005 reports exact per-split and average scores (.872/.882/.877/.885) from p0096; the supplied quote is a garbled table fragment. The averages are locatable in the fragment, but the claim that STCNet is 'highest among reported variants' is supported only for the listed variants and the fragment does not establish what S0–S5 are.",
+        "Assessment states dataset_availability='mentioned_in_abstract' and lists RISE dataset access/license as unclear, but the abstract does not mention the RISE dataset; RISE appears only in the (unquoted) experiments section. The dataset availability classification is not supported by the abstract.",
+        "Assessment claims 'Single GPU (RTX2080TI) reported' and hardware details, but no supplied evidence quote contains the hardware configuration; this cannot be verified from supplied material.",
+        "c002：The supplied p0049 quote only states stacked residual frames of RGB channel are the temporal path input; it does not describe adjacent-frame subtraction. The subtraction mechanism is not entailed by the cited evidence.；Residual frames are obtained by subtracting adjacent frames to highlight changing regions between frames.",
+        "c002：The supplied p0049 quote only states stacked residual frames of RGB channel are the temporal path input; it does not describe adjacent-frame subtraction. The subtraction mechanism is not entailed by the cited evidence."
+      ],
+      "missing_evidence": [
+        "Quote establishing residual frames are computed by adjacent-frame subtraction",
+        "Quote establishing shared architecture / different weights between pathways",
+        "Quote for hardware configuration (CPU/GPU)",
+        "Quote for data augmentation and baseline methods",
+        "Definitions of STCNet-A/B/C and construction of S0–S5 splits"
+      ],
+      "retry_recommended": true,
+      "verification_summary": "Full-text scope with supplied paragraph quotes for paper 2011.04863. Claims c001, c004, and c005 are directly supported by the supplied quotes (p0043/p0049 for RGB sampling and residual-frame input; p0080 for the 6.2% F-score gain; p0096 for the average scores). Claims c002 and c003 overreach their cited quotes: the supplied p0049 text does not describe adjacent-frame subtraction, and p0057 does not state shared architecture or differing weights. Several analysis and reproduction-assessment details (hardware, augmentation, baselines, Grad-CAM, RISE availability classification) are not backed by any supplied evidence quote and cannot be verified. c006 is correctly marked unknown. Deterministic citation checks confirm paragraph locatability but not semantic support. Rework recommended to align claims and assessments with supplied evidence. 部分引用仅完成可定位检查，语义支持仍需人工复核。",
+      "scope": "fulltext",
+      "reviewed_paper_ids": [
+        "2011.04863"
+      ],
+      "verified_citations": [
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0001",
+          "paragraph_id": "p0001",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0042",
+          "paragraph_id": "p0042",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0043",
+          "paragraph_id": "p0043",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0049",
+          "paragraph_id": "p0049",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0057",
+          "paragraph_id": "p0057",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0073",
+          "paragraph_id": "p0073",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0080",
+          "paragraph_id": "p0080",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0096",
+          "paragraph_id": "p0096",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0001",
+          "paragraph_id": "p0001",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0012",
+          "paragraph_id": "p0012",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0037",
+          "paragraph_id": "p0037",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0039",
+          "paragraph_id": "p0039",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0042",
+          "paragraph_id": "p0042",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0043",
+          "paragraph_id": "p0043",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        }
+      ],
+      "invalid_citations": [],
+      "mismatched_citations": [],
+      "needs_review_citations": [],
+      "claim_verifications": [
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c001",
+          "statement": "The model consumes RGB frames sampled from video subsections as spatial-path input and stacked RGB-channel residual frames as temporal-path input.",
+          "verdict": "verified",
+          "reason": "p0043 states one RGB frame is sampled per subsection (N=8); p0049 states stacked residual frames of RGB channel are the temporal path input. Both parts are directly entailed.",
+          "evidence_refs": [
+            "2011.04863#p0043",
+            "2011.04863#p0049"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c002",
+          "statement": "Residual frames are obtained by subtracting adjacent frames to highlight changing regions between frames.",
+          "verdict": "unsupported",
+          "reason": "The supplied p0049 quote only states stacked residual frames of RGB channel are the temporal path input; it does not describe adjacent-frame subtraction. The subtraction mechanism is not entailed by the cited evidence.",
+          "evidence_refs": [
+            "2011.04863#p0049"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c003",
+          "statement": "The spatial and temporal pathways share the same architecture but use different weights, with the spatial path focusing on appearance/background and the temporal branch on moving regions.",
+          "verdict": "needs_human_review",
+          "reason": "引用可定位；字符串匹配本身不证明语义支持，等待模型复核",
+          "evidence_refs": [
+            "2011.04863#p0057"
+          ],
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c004",
+          "statement": "With 8 frames as input, STCNet achieves a 6.2% higher F-score than RGB-I3D-TC on the RISE dataset.",
+          "verdict": "verified",
+          "reason": "p0080 directly states the 6.2% higher F-score than RGB-I3D-TC with 8 frames as input.",
+          "evidence_refs": [
+            "2011.04863#p0080"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c005",
+          "statement": "STCNet achieves the highest average score (.885) among the reported variants across splits S0–S5.",
+          "verdict": "verified",
+          "reason": "p0096 fragment lists STCNet average .885 versus STCNet-A .872, STCNet-B .882, STCNet-C .877, supporting the highest-average claim among the listed variants.",
+          "evidence_refs": [
+            "2011.04863#p0096"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c006",
+          "statement": "The exact construction of the S0–S5 splits and the definitions of STCNet-A/B/C are not described in the supplied paragraphs.",
+          "verdict": "acknowledged_unknown",
+          "reason": "Correctly marked unknown; the supplied paragraphs do not define the splits or variant configurations.",
+          "evidence_refs": [],
+          "source": "model"
+        }
+      ],
+      "insufficient_evidence_claims": [],
+      "needs_human_review_claims": [
+        "2011.04863:c003 引用可定位；字符串匹配本身不证明语义支持，等待模型复核"
+      ],
+      "semantic_support_note": "语义支持判定来自模型复核或确定性规则，用于辅助人工判断，不构成绝对事实。"
+    },
+    "final_report": "# ResearchPilot 研究报告\n\n> **数据来源声明**：论文元数据与摘要来自 **arXiv API**，部分 PDF 已解析为带页码的文本段落。全文解析未覆盖图表、公式和排版，证据核验也不等于人工复现，请以原文为准。\n\n- **请求 ID**：`34eacd43f795`\n- **生成时间**：2026-10-17T20:16:32+08:00\n- **工作流状态**：`report_ready_with_issues`\n- **证据返工次数**：1\n\n## 1. 研究问题概述\n\n**研究问题**：What input information does the model use?\n\n**主题**：Model input information　**年份范围**：2021–2026\n\n**研究目标**\n\n- Identify the types of input information the model consumes\n- Determine the data sources and features used as model inputs\n- Clarify any preprocessing or representation of input information\n- Assess how input information is described and documented in the literature\n\n**约束**\n\n- 无\n\n## 2. 检索范围与数据来源\n\n- **数据来源**：论文元数据与摘要来自 arXiv API（export.arxiv.org）；全文是否下载和解析以本次 fulltext_status 与证据核验范围为准。\n- **候选论文数**：1\n- **检索状态**：`ok`（候选池 1 条，最终返回 1 条）\n- **检索查询**：model input information；input features used by model；model input data sources；input representation model\n- **证据范围**：全文段落 + 标题摘要\n- **证据分层**：全文段落、摘要、外部来源（仅链接，未读取）与模型推断分别标记；推断不能当作原文事实。\n- **全文获取**：1/1 篇已解析（10 页 / 164 段）；失败或不可用 0 篇\n\n## 3. 候选论文列表\n\n| # | 标题 | 年份 | 来源 | 论文 ID | 摘要页 | PDF |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection | 2020 | arxiv | `2011.04863` | [摘要页](https://arxiv.org/abs/2011.04863v1) | [PDF](https://arxiv.org/pdf/2011.04863v1) |\n\n## 4. 论文方法与贡献对比\n\n### STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection\n\n- **作者**：Yichao Cao、Qingfei Tang、Xiaobo Lu 等 5 人\n- **来源**：`arxiv`（真实元数据）\n- **发布时间**：2020-11-10\n- **arXiv ID**：`2011.04863`\n- **分类**：cs.CV\n- **摘要页**：https://arxiv.org/abs/2011.04863v1\n- **PDF**：https://arxiv.org/pdf/2011.04863v1\n- **当前分析依据**：全文段落节选 12 段（可追溯到页码；并非整篇排版、图表或公式核验）\n\n> 以下字段由模型基于**全文段落节选**归纳；状态 `supported` 表示原文直接支持，`inferred` 表示推断，`unknown` 表示现有材料无法确定。\n\n- **研究背景**：Industrial smoke emissions threaten natural ecosystems and human health, and computer vision has been proposed as a low-cost, convenient way to identify smoke. Industrial smoke detection is difficult because emission particles decay rapidly outside stacks or facilities and steam closely resembles smoke.\n- **研究问题**：How to recognize industrial smoke emissions from video when smoke particles decay rapidly and steam is easily confused with smoke, by jointly exploiting spatial texture information and temporal motion information.\n- **已有方法不足**：Industrial emission particles often decay rapidly outside the stacks or facilities, and steam is very similar to smoke, making industrial smoke detection challenging.；Smoke features are not as intuitive as general object recognition, so residual frames are used to highlight changing regions between frames.\n- **核心创新**：A novel Spatio-Temporal Cross Network (STCNet) for recognizing industrial smoke emissions.；A spatial pathway for texture features and a temporal pathway for smoke motion information that guide each other.；An efficient and concise spatio-temporal dual pyramid architecture for better fusion of multi-scale spatiotemporal information.；Extensive experiments on a public dataset showing clear improvements over the best competitors on the RISE industrial smoke detection dataset by 6.2%.\n- **方法**：An input video is split into N=8 equal subsections, and one RGB frame is sampled from each subsection. RGB frames feed the spatial pathway, while stacked RGB-channel residual frames (adjacent-frame differences) feed the temporal pathway. The two pathways use the same architecture but different weights. A spatio-temporal dual pyramid structure fuses multi-scale spatiotemporal information, and a cross operation lets the spatial and temporal branches guide each other before the final prediction.\n- **架构与信息流**：STCNet is a Spatio-Temporal Cross Network with a spatial pathway that extracts texture features and a temporal pathway that captures smoke motion information. The temporal pathway has the same architecture as the spatial network but uses different weights. A spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information, and a spatio-temporal feature cross operation lets the two pathways guide each other. An input video is split into N subsections of equal size, and one RGB frame is sampled from each subsection (N=8).\n- **关键模块**：Spatial pathway (texture/appearance features)；Temporal pathway (motion features from stacked residual frames)；Residual frames obtained by subtracting adjacent frames；Spatio-temporal dual pyramid architecture for multi-scale fusion；Spatio-temporal feature cross operation；Multi-level spatio-temporal representation structure\n- **数据集及用途**：RISE industrial smoke emission dataset — public dataset used for evaluation (splits S0–S5 reported in results table)\n- **实验设置**：Evaluation on the RISE industrial smoke emission dataset.；Experiments conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU using the PyTorch framework.；I3D models and variants are considered baseline methods on the video smoke detection dataset.；8 frames used as input in the reported comparison.；Data augmentation (horizontal flipping, random resizing and cropping, perspective transformation, area erasing, and color jittering) same as in [29] used by default in the training stage.\n- **评价指标**：F-score\n- **主要结果**：STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2%.；With 8 frames as input, STCNet gains 6.2% higher F-score than the RGB-I3D-TC method.；Data augmentation can further improve the performance of STCNet.；Average scores across S0–S5: STCNet-A .872, STCNet-B .882, STCNet-C .877, STCNet .885.\n- **消融实验**：Variants STCNet-A, STCNet-B, and STCNet-C are compared with STCNet across splits S0–S5, with STCNet achieving the highest average (.885).；A plain CNN model based on SE-ResNeXt-50 is compared with original baseline methods, showing that a stronger backbone helps smoke recognition.；Grad-CAM is applied to visualize the active regions of the two pathways in input frames.\n- **局限性**：未在摘要中明确说明\n- **尚未回答的问题**：What exact input resolution and frame-sampling stride are used beyond N=8?；What are the precise definitions of STCNet-A, STCNet-B, and STCNet-C?；What are the exact baseline F-score values and the full comparison table?；How are the S0–S5 splits constructed (e.g., cross-validation or fixed splits)?\n- **证据引用**：2011.04863；https://arxiv.org/abs/2011.04863v1；2011.04863#p0001；2011.04863#p0042；2011.04863#p0043；2011.04863#p0049；2011.04863#p0057；2011.04863#p0073；2011.04863#p0080；2011.04863#p0096\n- **置信度（启发式）**：0.8（自评分数，非统计校准概率）\n\n**结论级证据状态**\n\n| 结论 ID | 类型 | 状态 | 结论 | 证据锚点 |\n| --- | --- | --- | --- | --- |\n| c001 | other | 原文直接支持 | The model consumes RGB frames sampled from video subsections as spatial-path input and stacked RGB-channel residual frames as temporal-path input. | 2011.04863#p0043；2011.04863#p0049 |\n| c002 | other | 原文直接支持 | Residual frames are obtained by subtracting adjacent frames to highlight changing regions between frames. | 2011.04863#p0049 |\n| c003 | architecture | 原文直接支持 | The spatial and temporal pathways share the same architecture but use different weights, with the spatial path focusing on appearance/background and the temporal branch on moving regions. | 2011.04863#p0057 |\n| c004 | other | 原文直接支持 | With 8 frames as input, STCNet achieves a 6.2% higher F-score than RGB-I3D-TC on the RISE dataset. | 2011.04863#p0080 |\n| c005 | other | 原文直接支持 | STCNet achieves the highest average score (.885) among the reported variants across splits S0–S5. | 2011.04863#p0096 |\n| c006 | other | 无法确定 | The exact construction of the S0–S5 splits and the definitions of STCNet-A/B/C are not described in the supplied paragraphs. | — |\n\n**原文证据**\n\n- `2011.04863#p0001`（全文段落 · abstract · p.1）：「The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information.」\n- `2011.04863#p0042`（全文段落 · method · p.3）：「We assume that residual frames and RGB frames could focus on motion information and texture semantic information respectively.」\n- `2011.04863#p0043`（全文段落 · method · p.3）：「For smoke video detection task, an input video is split into N subsections of same size, one RGB frame is sampled in each subsection (N=8 in this work).」\n- `2011.04863#p0049`（全文段落 · method · p.3）：「In order to reserve color and long-term dependence information, stacked residual frames of RGB channel are set as temporal path input.」\n- `2011.04863#p0057`（全文段落 · method · p.4）：「The spatial path focuses on the smoke appearance and background information, while the temporal branch focuses on the moving region.」\n\n## 5. 复现难度与风险对比\n\n| 论文 | 代码 | 数据集 | 算力需求 | 难度 | 主要风险 |\n| --- | --- | --- | --- | --- | --- |\n| STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection | not_provided | mentioned_in_abstract | unknown | medium | No code_url field present; abstract mentions a future GitHub link but it is not supplied as code_url, so code availability cannot be confirmed；RISE industrial smoke dataset is named but no access link, license, or split details are provided；Exact frame sampling, residual frame construction, and dual pyramid fusion details are only partially described in supplied paragraphs；No training schedule, hyperparameters, or total training time reported in supplied text；Single GPU (RTX2080TI) reported but memory footprint and batch size not stated |\n\n### STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection\n\n- **代码状态**：not_provided / 访问性 not_checked\n- **数据集状态**：mentioned_in_abstract / 访问性 unclear\n- **许可状态**：unknown\n- **建议**：Feasible to attempt reproduction at medium difficulty: architecture and input pipeline (8 RGB frames plus stacked residual frames, spatial/temporal CNN paths, dual pyramid fusion) are described at a high level, and hardware is stated. However, code is not confirmed available, dataset access and license are unclear, and several training details are missing, so expect engineering effort to reconstruct preprocessing and training configuration.\n\n| 维度 | 信息来源 | 评估 | 证据 |\n| --- | --- | --- | --- |\n| hardware | 论文明确提供 | Experiments conducted on a personal computer with Intel Core i7-9700 CPU and NVIDIA RTX2080TI GPU. | 2011.04863 |\n\n**尚未确认**\n\n- Whether the mentioned GitHub repository exists and is usable\n- RISE dataset access procedure and license\n- Training hyperparameters (optimizer, learning rate, epochs, batch size)\n- VRAM usage and training time\n- Exact fusion layer dimensions and cross operation details\n- Full metric set beyond F-score\n\n**下一步调查**\n\n- Check the GitHub URL mentioned in the abstract for code availability (not supplied as code_url)\n- Locate RISE industrial smoke dataset and confirm license and access\n- Extract full method section for fusion and residual frame details\n- Identify training hyperparameters from experiments section\n- Reproduce with 8-frame sampling and residual frame input on RTX2080TI-class hardware\n\n## 6. 证据核验结果\n\n- **核验结论**：未通过\n- **核验范围**：全文段落（`fulltext`）；未读取图表、公式或网页\n- **是否建议返工**：是\n- **核验摘要**：Full-text scope with supplied paragraph quotes for paper 2011.04863. Claims c001, c004, and c005 are directly supported by the supplied quotes (p0043/p0049 for RGB sampling and residual-frame input; p0080 for the 6.2% F-score gain; p0096 for the average scores). Claims c002 and c003 overreach their cited quotes: the supplied p0049 text does not describe adjacent-frame subtraction, and p0057 does not state shared architecture or differing weights. Several analysis and reproduction-assessment details (hardware, augmentation, baselines, Grad-CAM, RISE availability classification) are not backed by any supplied evidence quote and cannot be verified. c006 is correctly marked unknown. Deterministic citation checks confirm paragraph locatability but not semantic support. Rework recommended to align claims and assessments with supplied evidence. 部分引用仅完成可定位检查，语义支持仍需人工复核。\n- **引用核验计数**：已验证 14；无效 0；不匹配 0；需复核 0\n- **语义支持说明**：语义支持判定来自模型复核或确定性规则，用于辅助人工判断，不构成绝对事实。\n\n**问题清单**\n\n| 类型 | 论文 | 严重度 | 需要返工 | 说明 |\n| --- | --- | --- | --- | --- |\n| reproduction_dimensions_incomplete | 2011.04863 | medium | 是 | 复现评估缺少维度：architecture、code、comparison_controls、dataset、engineering_risk、environment、metrics、minimum_scope、resources、unknowns、workflow |\n| unsupported_claim | 2011.04863 | medium | 是 | Claim c002 states residual frames are obtained by subtracting adjacent frames, but the supplied quote for p0049 only says 'stacked residual frames of RGB channel are set as temporal path input' and does not describe subtraction of adjacent frames. The subtraction mechanism is not entailed by the cited evidence. |\n| unsupported_claim | 2011.04863 | medium | 是 | Claim c003 states the temporal pathway has the same architecture as the spatial network but different weights. The supplied p0057 quote only describes what each path focuses on (appearance/background vs moving region) and does not state shared architecture or different weights. |\n| scope_overreach | 2011.04863 | medium | 是 | Analysis asserts specific preprocessing details (data augmentation list, I3D baselines, SE-ResNeXt-50 backbone, Grad-CAM visualization, hardware) that are not present in any supplied evidence quote; these appear to come from full text not provided in the evidence_details, so they cannot be verified from supplied material. |\n| unsupported_claim | 2011.04863 | low | 否 | Claim c005 reports exact per-split and average scores (.872/.882/.877/.885) from p0096; the supplied quote is a garbled table fragment. The averages are locatable in the fragment, but the claim that STCNet is 'highest among reported variants' is supported only for the listed variants and the fragment does not establish what S0–S5 are. |\n| reproduction_assessment_unsupported | 2011.04863 | low | 是 | Assessment states dataset_availability='mentioned_in_abstract' and lists RISE dataset access/license as unclear, but the abstract does not mention the RISE dataset; RISE appears only in the (unquoted) experiments section. The dataset availability classification is not supported by the abstract. |\n| reproduction_assessment_unsupported | 2011.04863 | medium | 是 | Assessment claims 'Single GPU (RTX2080TI) reported' and hardware details, but no supplied evidence quote contains the hardware configuration; this cannot be verified from supplied material. |\n| analysis_claim_unsupported | 2011.04863 | high | 是 | c002：The supplied p0049 quote only states stacked residual frames of RGB channel are the temporal path input; it does not describe adjacent-frame subtraction. The subtraction mechanism is not entailed by the cited evidence.；Residual frames are obtained by subtracting adjacent frames to highlight changing regions between frames. |\n\n**无来源断言**\n\n- Residual frames are obtained by subtracting adjacent frames (c002) — not entailed by p0049 quote\n- Temporal pathway shares architecture with spatial network but uses different weights (c003) — not entailed by p0057 quote\n- Data augmentation list, I3D/SE-ResNeXt-50 baselines, Grad-CAM visualization, and RTX2080TI hardware — absent from supplied evidence quotes\n- RISE dataset availability 'mentioned_in_abstract' — abstract does not mention RISE\n- Claim c002 states residual frames are obtained by subtracting adjacent frames, but the supplied quote for p0049 only says 'stacked residual frames of RGB channel are set as temporal path input' and does not describe subtraction of adjacent frames. The subtraction mechanism is not entailed by the cited evidence.\n- Claim c003 states the temporal pathway has the same architecture as the spatial network but different weights. The supplied p0057 quote only describes what each path focuses on (appearance/background vs moving region) and does not state shared architecture or different weights.\n- Claim c005 reports exact per-split and average scores (.872/.882/.877/.885) from p0096; the supplied quote is a garbled table fragment. The averages are locatable in the fragment, but the claim that STCNet is 'highest among reported variants' is supported only for the listed variants and the fragment does not establish what S0–S5 are.\n- Assessment states dataset_availability='mentioned_in_abstract' and lists RISE dataset access/license as unclear, but the abstract does not mention the RISE dataset; RISE appears only in the (unquoted) experiments section. The dataset availability classification is not supported by the abstract.\n\n**缺失证据**\n\n- Quote establishing residual frames are computed by adjacent-frame subtraction\n- Quote establishing shared architecture / different weights between pathways\n- Quote for hardware configuration (CPU/GPU)\n- Quote for data augmentation and baseline methods\n- Definitions of STCNet-A/B/C and construction of S0–S5 splits\n\n**结论级核验**\n\n| 结论 ID | 判定 | 来源 | 理由 |\n| --- | --- | --- | --- |\n| 2011.04863:c001 | 已验证 | model | p0043 states one RGB frame is sampled per subsection (N=8); p0049 states stacked residual frames of RGB channel are the temporal path input. Both parts are directly entailed. |\n| 2011.04863:c002 | 超出证据范围 | model | The supplied p0049 quote only states stacked residual frames of RGB channel are the temporal path input; it does not describe adjacent-frame subtraction. The subtraction mechanism is not entailed by the cited evidence. |\n| 2011.04863:c003 | 需人工复核 | deterministic | 引用可定位；字符串匹配本身不证明语义支持，等待模型复核 |\n| 2011.04863:c004 | 已验证 | model | p0080 directly states the 6.2% higher F-score than RGB-I3D-TC with 8 frames as input. |\n| 2011.04863:c005 | 已验证 | model | p0096 fragment lists STCNet average .885 versus STCNet-A .872, STCNet-B .882, STCNet-C .877, supporting the highest-average claim among the listed variants. |\n| 2011.04863:c006 | 明确无法确定 | model | Correctly marked unknown; the supplied paragraphs do not define the splits or variant configurations. |\n\n**需人工复核的结论**\n\n- 2011.04863:c003 引用可定位；字符串匹配本身不证明语义支持，等待模型复核\n\n## 7. 研究建议\n\n- **优先复现**：STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection（代码或数据信息相对完整）\n- **下一步**：获取并解析 PDF 全文后，重新核验当前基于摘要的结论。\n\n## 8. 局限性与待补充证据\n\n- 论文元数据与摘要来自 **arXiv API**；arXiv 不覆盖全部学术出版物，“未检索到”不代表该领域没有相关论文。\n- 部分论文已解析全文文本，但表格、公式与图表未单独解析；页码为 PDF 页面序号。\n- 论文候选集的相关性排序是关键词启发式（标题/关键词/摘要加权）；全文段落检索可另行选择关键词、BM25、向量或混合模式。\n- 复现难度是基于元数据的初步估计，未经实际复现验证。\n- 待补充证据：Quote establishing residual frames are computed by adjacent-frame subtraction；Quote establishing shared architecture / different weights between pathways；Quote for hardware configuration (CPU/GPU)；Quote for data augmentation and baseline methods；Definitions of STCNet-A/B/C and construction of S0–S5 splits\n",
+    "errors": [],
+    "execution_trace": [
+      {
+        "node": "plan_research",
+        "status": "ok",
+        "duration_ms": 1445.4,
+        "summary": "topic='Model input information' years=2021-2026",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "retrieve_papers",
+        "status": "ok",
+        "duration_ms": 0.1,
+        "summary": "hit=1 source=arxiv status=ok",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "fetch_fulltext",
+        "status": "ok",
+        "duration_ms": 13.2,
+        "summary": "parsed=1/1 pages=10 evidence=12 bm25=164",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "analyze_papers",
+        "status": "ok",
+        "duration_ms": 8839.4,
+        "summary": "analyzed=1/1 errors=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "assess_reproduction",
+        "status": "ok",
+        "duration_ms": 6778.3,
+        "summary": "assessed=1/1 errors=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "aggregate_results",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "summary": "papers=1 analyses=1 assessments=1",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "verify_evidence",
+        "status": "ok",
+        "duration_ms": 6534.2,
+        "summary": "passed=False issues=10",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "prepare_rework",
+        "status": "ok",
+        "duration_ms": 0.1,
+        "summary": "retry=1 branches=['assess_reproduction', 'analyze_papers'] papers=1",
+        "error_category": null,
+        "retry": true
+      },
+      {
+        "node": "analyze_papers",
+        "status": "ok",
+        "duration_ms": 8645.5,
+        "summary": "analyzed=1/1 errors=0",
+        "error_category": null,
+        "retry": true
+      },
+      {
+        "node": "assess_reproduction",
+        "status": "ok",
+        "duration_ms": 7430.0,
+        "summary": "assessed=1/1 errors=0",
+        "error_category": null,
+        "retry": true
+      },
+      {
+        "node": "aggregate_results",
+        "status": "ok",
+        "duration_ms": 0.1,
+        "summary": "papers=1 analyses=1 assessments=1",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "verify_evidence",
+        "status": "ok",
+        "duration_ms": 7303.9,
+        "summary": "passed=False issues=9",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "generate_report",
+        "status": "ok",
+        "duration_ms": 0.3,
+        "summary": "chars=18513 status=report_ready_with_issues",
+        "error_category": null,
+        "retry": false
+      }
+    ],
+    "retry_count": 1,
+    "rework_paper_ids": [
+      "2011.04863"
+    ],
+    "rework_branches": [
+      "assess_reproduction",
+      "analyze_papers"
+    ],
+    "status": "report_ready_with_issues",
+    "data_source_note": "论文元数据与摘要来自 arXiv API（export.arxiv.org）；全文是否下载和解析以本次 fulltext_status 与证据核验范围为准。",
+    "model_stats": {
+      "calls": 7,
+      "failed_calls": 0,
+      "prompt_tokens": 24320,
+      "completion_tokens": 11304,
+      "calls_with_usage": 7,
+      "total_latency_ms": 46965.8,
+      "per_role": {
+        "planner": 1,
+        "analyzer": 2,
+        "reproduction": 2,
+        "verifier": 2
+      }
+    }
+  }
+}

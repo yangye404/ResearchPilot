@@ -1,0 +1,273 @@
+{
+  "synthetic": true,
+  "note": "语料为人工合成段落（非真实论文），仅用于验证检索管线，不代表真实学术语料上的性能。",
+  "model": "hashing-64",
+  "dimension": 64,
+  "top_k": 3,
+  "candidate_k": 8,
+  "rrf_k": 60,
+  "corpus_size": 8,
+  "queries": [
+    {
+      "query": "How do systems keep track of slowly spreading clouds of smoke across consecutive pictures?",
+      "kind": "semantic_paraphrase",
+      "expected": [
+        "syn-a#p0002"
+      ],
+      "keyword_rank": null,
+      "vector_rank": null,
+      "bm25_rank": null,
+      "hybrid_rank": null,
+      "keyword_hits": [
+        "syn-a#p0001",
+        "syn-b#p0001"
+      ],
+      "vector_hits": [
+        "syn-b#p0003",
+        "syn-a#p0003",
+        "syn-c#p0002"
+      ],
+      "bm25_hits": [
+        "syn-b#p0001",
+        "syn-a#p0001"
+      ],
+      "hybrid_hits": [
+        "syn-b#p0001",
+        "syn-a#p0001",
+        "syn-b#p0003"
+      ],
+      "keyword_hit": false,
+      "vector_hit": false,
+      "bm25_hit": false,
+      "hybrid_hit": false
+    },
+    {
+      "query": "What happens to detection quality when annotated examples are scarce?",
+      "kind": "semantic_paraphrase",
+      "expected": [
+        "syn-b#p0001",
+        "syn-b#p0003"
+      ],
+      "keyword_rank": 1,
+      "vector_rank": 1,
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "keyword_hits": [
+        "syn-b#p0001",
+        "syn-b#p0003",
+        "syn-c#p0001"
+      ],
+      "vector_hits": [
+        "syn-b#p0001",
+        "syn-b#p0003",
+        "syn-c#p0001"
+      ],
+      "bm25_hits": [
+        "syn-b#p0001"
+      ],
+      "hybrid_hits": [
+        "syn-b#p0001",
+        "syn-b#p0003",
+        "syn-c#p0001"
+      ],
+      "keyword_hit": true,
+      "vector_hit": true,
+      "bm25_hit": true,
+      "hybrid_hit": true
+    },
+    {
+      "query": "Which compression steps make vision models cheaper to run on embedded hardware?",
+      "kind": "semantic_paraphrase",
+      "expected": [
+        "syn-c#p0001"
+      ],
+      "keyword_rank": 1,
+      "vector_rank": 2,
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "keyword_hits": [
+        "syn-c#p0001",
+        "syn-a#p0003",
+        "syn-b#p0002"
+      ],
+      "vector_hits": [
+        "syn-c#p0002",
+        "syn-c#p0001",
+        "syn-a#p0003"
+      ],
+      "bm25_hits": [
+        "syn-c#p0001",
+        "syn-b#p0002"
+      ],
+      "hybrid_hits": [
+        "syn-c#p0001",
+        "syn-b#p0002",
+        "syn-c#p0002"
+      ],
+      "keyword_hit": true,
+      "vector_hit": true,
+      "bm25_hit": true,
+      "hybrid_hit": true
+    },
+    {
+      "query": "What accuracy does the smoke detector reach and at what speed?",
+      "kind": "term_match",
+      "expected": [
+        "syn-a#p0003"
+      ],
+      "keyword_rank": 1,
+      "vector_rank": 1,
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "keyword_hits": [
+        "syn-a#p0003",
+        "syn-b#p0003",
+        "syn-c#p0001"
+      ],
+      "vector_hits": [
+        "syn-a#p0003",
+        "syn-b#p0003",
+        "syn-c#p0001"
+      ],
+      "bm25_hits": [
+        "syn-a#p0003",
+        "syn-b#p0001",
+        "syn-b#p0003"
+      ],
+      "hybrid_hits": [
+        "syn-a#p0003",
+        "syn-b#p0003",
+        "syn-b#p0001"
+      ],
+      "keyword_hit": true,
+      "vector_hit": true,
+      "bm25_hit": true,
+      "hybrid_hit": true
+    },
+    {
+      "query": "Temporal attention for smoke detection",
+      "kind": "term_match",
+      "expected": [
+        "syn-a#p0002"
+      ],
+      "keyword_rank": 1,
+      "vector_rank": 2,
+      "bm25_rank": 1,
+      "hybrid_rank": 1,
+      "keyword_hits": [
+        "syn-a#p0002",
+        "syn-a#p0001",
+        "syn-b#p0001"
+      ],
+      "vector_hits": [
+        "syn-b#p0002",
+        "syn-a#p0002",
+        "syn-a#p0001"
+      ],
+      "bm25_hits": [
+        "syn-a#p0002",
+        "syn-b#p0001",
+        "syn-a#p0001"
+      ],
+      "hybrid_hits": [
+        "syn-a#p0002",
+        "syn-a#p0001",
+        "syn-b#p0001"
+      ],
+      "keyword_hit": true,
+      "vector_hit": true,
+      "bm25_hit": true,
+      "hybrid_hit": true
+    },
+    {
+      "query": "What trade-offs appear when smoke detectors run on small devices?",
+      "kind": "cross_paper",
+      "expected": [
+        "syn-c#p0001",
+        "syn-c#p0002"
+      ],
+      "keyword_rank": 2,
+      "vector_rank": 2,
+      "bm25_rank": 1,
+      "hybrid_rank": 2,
+      "keyword_hits": [
+        "syn-b#p0001",
+        "syn-c#p0002",
+        "syn-a#p0001"
+      ],
+      "vector_hits": [
+        "syn-b#p0001",
+        "syn-c#p0002",
+        "syn-a#p0001"
+      ],
+      "bm25_hits": [
+        "syn-c#p0002",
+        "syn-b#p0001",
+        "syn-a#p0001"
+      ],
+      "hybrid_hits": [
+        "syn-b#p0001",
+        "syn-c#p0002",
+        "syn-a#p0001"
+      ],
+      "keyword_hit": true,
+      "vector_hit": true,
+      "bm25_hit": true,
+      "hybrid_hit": true
+    }
+  ],
+  "metrics": {
+    "keyword": {
+      "hit_at_k": 0.8333333333333334,
+      "mrr": 0.75
+    },
+    "vector": {
+      "hit_at_k": 0.8333333333333334,
+      "mrr": 0.5833333333333334
+    },
+    "bm25": {
+      "hit_at_k": 0.8333333333333334,
+      "mrr": 0.8333333333333334
+    },
+    "hybrid": {
+      "hit_at_k": 0.8333333333333334,
+      "mrr": 0.75
+    }
+  },
+  "changes": {
+    "hybrid_vs_keyword": {
+      "hit_at_k": 0.0,
+      "mrr": 0.0
+    },
+    "hybrid_vs_vector": {
+      "hit_at_k": 0.0,
+      "mrr": 0.16666666666666663
+    },
+    "hybrid_vs_bm25": {
+      "hit_at_k": 0.0,
+      "mrr": -0.08333333333333337
+    }
+  },
+  "misses": {
+    "keyword": [
+      "How do systems keep track of slowly spreading clouds of smoke across consecutive pictures?"
+    ],
+    "vector": [
+      "How do systems keep track of slowly spreading clouds of smoke across consecutive pictures?"
+    ],
+    "bm25": [
+      "How do systems keep track of slowly spreading clouds of smoke across consecutive pictures?"
+    ],
+    "hybrid": [
+      "How do systems keep track of slowly spreading clouds of smoke across consecutive pictures?"
+    ]
+  },
+  "keyword_hit_at_k": 0.8333333333333334,
+  "keyword_mrr": 0.75,
+  "vector_hit_at_k": 0.8333333333333334,
+  "vector_mrr": 0.5833333333333334,
+  "bm25_hit_at_k": 0.8333333333333334,
+  "bm25_mrr": 0.8333333333333334,
+  "hybrid_hit_at_k": 0.8333333333333334,
+  "hybrid_mrr": 0.75
+}

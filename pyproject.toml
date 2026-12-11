@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "researchpilot"
+version = "0.1.0"
+description = "ResearchPilot: 基于工具调用与混合检索的智能科研研究 Agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27,<0.29",
+    "faiss-cpu>=1.9,<2",
+    "langgraph>=1.2,<2",
+    "pydantic>=2.7,<3",
+    "pydantic-settings>=2.3,<3",
+    "pymupdf>=1.24,<2",
+    "rank-bm25>=0.2.2,<0.3",
+    "sentence-transformers>=3,<7",
+    "streamlit>=1.40,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+researchpilot = "researchpilot.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/researchpilot"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+markers = [
+    "live: 需要真实 API Key 与网络，默认不收集通过（用 -m live 且设置 RESEARCHPILOT_ENABLE_LIVE_TESTS=1）",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = [".tmp", "data", "reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "RUF"]
+# 中文注释/文档字符串里的全角标点会被 RUF001-003 判定为“易混淆 Unicode”，
+# 对中文项目属于误报，这里显式关闭。
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.format]
+quote-style = "double"

@@ -1,0 +1,477 @@
+{
+  "request_id": "f86cdb8b28fd",
+  "status": "report_ready",
+  "report_markdown": "# ResearchPilot 研究报告\n\n> **数据来源声明**：本报告基于**本地模拟论文数据集**生成，所有 `source_url` 均指向不可解析的 `example.invalid` 域名。**这不是真实文献调研结果**，不得用于学术引用或事实判断。\n\n- **请求 ID**：`f86cdb8b28fd`\n- **生成时间**：2026-10-17T13:14:29+08:00\n- **工作流状态**：`report_ready`\n- **证据返工次数**：0\n\n## 1. 研究问题概述\n\n**研究问题**：How do temporal attention features improve wildfire smoke detection? 2024-2026\n\n**主题**：How do temporal attention features improve wildfire smoke detection?　**年份范围**：2024–2026\n\n**研究目标**\n\n- 梳理 How do temporal attention features improve wildfire smoke detection? 的主要方法与证据\n\n**约束**\n\n- 仅使用检索到的论文元数据与摘要\n- 证据核验范围限于标题与摘要，不涉及全文\n- 不引用未提供的外部来源\n\n## 2. 检索范围与数据来源\n\n- **数据来源**：当前检索结果为本地模拟数据集，来源域名 example.invalid 不可解析，不代表任何真实发表文献。\n- **候选论文数**：2\n- **检索状态**：`ok`（候选池 2 条，最终返回 2 条）\n- **检索查询**：How do temporal attention features improve wildfire smoke detection\n- **证据范围**：全文段落 + 标题摘要\n- **全文获取**：2/2 篇已解析（3 页 / 8 段）；失败或不可用 0 篇\n\n## 3. 候选论文列表\n\n| # | 标题 | 年份 | 来源 | 论文 ID | 摘要页 | PDF |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | Temporal Attention for Wildfire Smoke Detection | 2025 | mock | `demo-vec-a` | [摘要页](https://example.invalid/demo/vec-a) | [PDF](https://example.invalid/demo/vec-a.pdf) |\n| 2 | Wildfire Smoke Detection with Weak Supervision | 2024 | mock | `demo-vec-b` | [摘要页](https://example.invalid/demo/vec-b) | [PDF](https://example.invalid/demo/vec-b.pdf) |\n\n## 4. 论文方法与贡献对比\n\n### Temporal Attention for Wildfire Smoke Detection\n\n- **作者**：A. Chen\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`demo-vec-a`\n- **摘要页**：https://example.invalid/demo/vec-a\n- **PDF**：https://example.invalid/demo/vec-a.pdf\n- **当前分析依据**：全文段落（可追溯到页码）\n\n> 以下字段由模型基于**摘要与全文段落**归纳；下方「原文证据」逐字来自解析文本。\n\n- **研究问题**：Early wildfire smoke detection remains challenging in surveillance video.\n- **方法**：未在所选全文段落中明确说明方法\n- **主要贡献**：未在所选全文段落中明确说明\n- **实验证据**：未提供（所选全文段落中未说明实验设置或结果）\n- **局限性**：未在所选全文段落中明确说明\n- **证据引用**：demo-vec-a；https://example.invalid/demo/vec-a；demo-vec-a#p0001；demo-vec-a#p0003；demo-vec-a#p0005\n- **置信度（启发式）**：0.45（自评分数，非统计校准概率）\n\n**原文证据**\n\n- `p0001`（abstract · p.1）：「Early wildfire smoke detection remains challenging in surveillance video.」\n- `p0003`（method · p.1）：「We combine a MobileNetV3 backbone with a temporal attention module for smoke detection.」\n- `p0005`（conclusion · p.2）：「Temporal features make the detector robust to slow-moving plumes.」\n\n### Wildfire Smoke Detection with Weak Supervision\n\n- **作者**：B. Li\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`demo-vec-b`\n- **摘要页**：https://example.invalid/demo/vec-b\n- **PDF**：https://example.invalid/demo/vec-b.pdf\n- **当前分析依据**：全文段落（可追溯到页码）\n\n> 以下字段由模型基于**摘要与全文段落**归纳；下方「原文证据」逐字来自解析文本。\n\n- **研究问题**：Wildfire smoke detection with few labels is still underexplored.\n- **方法**：未在所选全文段落中明确说明方法\n- **主要贡献**：未在所选全文段落中明确说明\n- **实验证据**：Accuracy drops by 3.1 points when the annotation budget is halved.\n- **局限性**：未在所选全文段落中明确说明\n- **证据引用**：demo-vec-b；https://example.invalid/demo/vec-b；demo-vec-b#p0001；demo-vec-b#p0002；demo-vec-b#p0003\n- **置信度（启发式）**：0.45（自评分数，非统计校准概率）\n\n**原文证据**\n\n- `p0001`（abstract · p.1）：「Wildfire smoke detection with few labels is still underexplored.」\n- `p0002`（method · p.1）：「A vision transformer is fine-tuned with weak supervision and pseudo labels.」\n- `p0003`（results · p.1）：「Accuracy drops by 3.1 points when the annotation budget is halved.」\n\n## 5. 复现难度与风险对比\n\n| 论文 | 代码 | 数据集 | 算力需求 | 难度 | 主要风险 |\n| --- | --- | --- | --- | --- | --- |\n| Temporal Attention for Wildfire Smoke Detection | not_provided | unknown | unknown | unknown | 论文未提供代码链接，需要自行实现；摘要未说明数据集获取方式；摘要未说明算力或训练时长 |\n| Wildfire Smoke Detection with Weak Supervision | not_provided | unknown | unknown | unknown | 论文未提供代码链接，需要自行实现；摘要未说明数据集获取方式；摘要未说明算力或训练时长 |\n\n## 6. 证据核验结果\n\n- **核验结论**：通过\n- **核验范围**：全文段落（`fulltext`）；未读取图表、公式或网页\n- **是否建议返工**：否\n- **核验摘要**：未在标题与摘要范围内发现无来源的结论。核验范围仅限摘要。\n\n**问题清单**\n\n_未发现问题。_\n\n**无来源断言**\n\n- 无\n\n**缺失证据**\n\n- 无\n\n## 7. 研究建议\n\n- **谨慎复现**：Temporal Attention for Wildfire Smoke Detection、Wildfire Smoke Detection with Weak Supervision（存在代码/数据/算力信息缺口）\n- **下一步**：接入真实学术 API 与全文后，重新执行本工作流以替换模拟结论。\n\n## 8. 局限性与待补充证据\n\n- 论文数据为**模拟数据**，不代表真实发表文献。\n- 部分论文已解析全文文本，但表格、公式与图表未单独解析；页码为 PDF 页面序号。\n- 未接入真实学术 API，检索结果不代表领域研究现状。\n- 复现难度是基于元数据的启发式判断，未经实际复现验证。\n",
+  "trace": [
+    {
+      "node": "plan_research",
+      "status": "ok",
+      "duration_ms": 0.5,
+      "summary": "topic='How do temporal attention features improve wildfire smoke detection?' years=2024-2026",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "retrieve_papers",
+      "status": "ok",
+      "duration_ms": 0.3,
+      "summary": "hit=2 source=mock status=ok",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "fetch_fulltext",
+      "status": "ok",
+      "duration_ms": 16899.9,
+      "summary": "parsed=2/2 pages=3 indexed=8",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "analyze_papers",
+      "status": "ok",
+      "duration_ms": 40.8,
+      "summary": "analyzed=2/2 errors=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "assess_reproduction",
+      "status": "ok",
+      "duration_ms": 40.8,
+      "summary": "assessed=2/2 errors=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "aggregate_results",
+      "status": "ok",
+      "duration_ms": 0.0,
+      "summary": "papers=2 analyses=2 assessments=2",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "verify_evidence",
+      "status": "ok",
+      "duration_ms": 0.3,
+      "summary": "passed=True issues=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "generate_report",
+      "status": "ok",
+      "duration_ms": 0.1,
+      "summary": "chars=4107 status=report_ready",
+      "error_category": null,
+      "retry": false
+    }
+  ],
+  "errors": [],
+  "model_stats": {
+    "calls": 6,
+    "failed_calls": 0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "calls_with_usage": 0,
+    "total_latency_ms": 0.7,
+    "per_role": {
+      "planner": 1,
+      "analyzer": 2,
+      "reproduction": 2,
+      "verifier": 1
+    }
+  },
+  "state": {
+    "request_id": "f86cdb8b28fd",
+    "user_query": "How do temporal attention features improve wildfire smoke detection? 2024-2026",
+    "started_at": 1792214053.021176,
+    "research_plan": {
+      "research_question": "How do temporal attention features improve wildfire smoke detection? 2024-2026",
+      "topic": "How do temporal attention features improve wildfire smoke detection?",
+      "year_from": 2024,
+      "year_to": 2026,
+      "research_goals": [
+        "梳理 How do temporal attention features improve wildfire smoke detection? 的主要方法与证据"
+      ],
+      "search_queries": [
+        "How do temporal attention features improve wildfire smoke detection"
+      ],
+      "constraints": [
+        "仅使用检索到的论文元数据与摘要",
+        "证据核验范围限于标题与摘要，不涉及全文",
+        "不引用未提供的外部来源"
+      ]
+    },
+    "papers": [
+      {
+        "paper_id": "demo-vec-a",
+        "title": "Temporal Attention for Wildfire Smoke Detection",
+        "authors": [
+          "A. Chen"
+        ],
+        "year": 2025,
+        "abstract": "We report 94.2 percent accuracy on SmokeBench for smoke detection.",
+        "keywords": [
+          "wildfire",
+          "smoke detection",
+          "temporal attention"
+        ],
+        "source_url": "https://example.invalid/demo/vec-a",
+        "doi": null,
+        "code_url": null,
+        "is_simulated": true,
+        "source": "mock",
+        "published_date": null,
+        "pdf_url": "https://example.invalid/demo/vec-a.pdf",
+        "categories": []
+      },
+      {
+        "paper_id": "demo-vec-b",
+        "title": "Wildfire Smoke Detection with Weak Supervision",
+        "authors": [
+          "B. Li"
+        ],
+        "year": 2024,
+        "abstract": "We study wildfire smoke detection with few annotated frames and report 3.1 points drop.",
+        "keywords": [
+          "wildfire",
+          "smoke detection",
+          "weak supervision"
+        ],
+        "source_url": "https://example.invalid/demo/vec-b",
+        "doi": null,
+        "code_url": null,
+        "is_simulated": true,
+        "source": "mock",
+        "published_date": null,
+        "pdf_url": "https://example.invalid/demo/vec-b.pdf",
+        "categories": []
+      }
+    ],
+    "search_outcome": {
+      "status": "ok",
+      "source": "mock",
+      "queries": [
+        "How do temporal attention features improve wildfire smoke detection"
+      ],
+      "errors": [],
+      "considered": 2,
+      "returned": 2
+    },
+    "fulltext_status": {
+      "demo-vec-a": {
+        "status": "parsed",
+        "page_count": 2,
+        "paragraph_count": 5,
+        "from_cache": false,
+        "parser": "pymupdf",
+        "parser_version": "1.28.2",
+        "message": null,
+        "local_path": ".tmp\\vec_cache2\\demo-vec-a.pdf"
+      },
+      "demo-vec-b": {
+        "status": "parsed",
+        "page_count": 1,
+        "paragraph_count": 3,
+        "from_cache": false,
+        "parser": "pymupdf",
+        "parser_version": "1.28.2",
+        "message": null,
+        "local_path": ".tmp\\vec_cache2\\demo-vec-b.pdf"
+      }
+    },
+    "paper_analyses": [
+      {
+        "paper_id": "demo-vec-a",
+        "research_problem": "Early wildfire smoke detection remains challenging in surveillance video.",
+        "method": "未在所选全文段落中明确说明方法",
+        "claimed_contributions": [
+          "未在所选全文段落中明确说明"
+        ],
+        "experimental_evidence": [
+          "未提供（所选全文段落中未说明实验设置或结果）"
+        ],
+        "limitations": [
+          "未在所选全文段落中明确说明"
+        ],
+        "evidence_refs": [
+          "demo-vec-a",
+          "https://example.invalid/demo/vec-a",
+          "demo-vec-a#p0001",
+          "demo-vec-a#p0003",
+          "demo-vec-a#p0005"
+        ],
+        "confidence": 0.45,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "fulltext",
+        "evidence_details": [
+          {
+            "paper_id": "demo-vec-a",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Early wildfire smoke detection remains challenging in surveillance video.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "demo-vec-a",
+            "source_type": "fulltext",
+            "paragraph_id": "p0003",
+            "section": "method",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "We combine a MobileNetV3 backbone with a temporal attention module for smoke detection.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "demo-vec-a",
+            "source_type": "fulltext",
+            "paragraph_id": "p0005",
+            "section": "conclusion",
+            "page_start": 2,
+            "page_end": 2,
+            "quote": "Temporal features make the detector robust to slow-moving plumes.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          }
+        ]
+      },
+      {
+        "paper_id": "demo-vec-b",
+        "research_problem": "Wildfire smoke detection with few labels is still underexplored.",
+        "method": "未在所选全文段落中明确说明方法",
+        "claimed_contributions": [
+          "未在所选全文段落中明确说明"
+        ],
+        "experimental_evidence": [
+          "Accuracy drops by 3.1 points when the annotation budget is halved."
+        ],
+        "limitations": [
+          "未在所选全文段落中明确说明"
+        ],
+        "evidence_refs": [
+          "demo-vec-b",
+          "https://example.invalid/demo/vec-b",
+          "demo-vec-b#p0001",
+          "demo-vec-b#p0002",
+          "demo-vec-b#p0003"
+        ],
+        "confidence": 0.45,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "fulltext",
+        "evidence_details": [
+          {
+            "paper_id": "demo-vec-b",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Wildfire smoke detection with few labels is still underexplored.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "demo-vec-b",
+            "source_type": "fulltext",
+            "paragraph_id": "p0002",
+            "section": "method",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "A vision transformer is fine-tuned with weak supervision and pseudo labels.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "demo-vec-b",
+            "source_type": "fulltext",
+            "paragraph_id": "p0003",
+            "section": "results",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Accuracy drops by 3.1 points when the annotation budget is halved.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          }
+        ]
+      }
+    ],
+    "reproduction_assessments": [
+      {
+        "paper_id": "demo-vec-a",
+        "code_availability": "not_provided",
+        "dataset_availability": "unknown",
+        "compute_requirements": "unknown",
+        "estimated_difficulty": "unknown",
+        "reproduction_risks": [
+          "论文未提供代码链接，需要自行实现",
+          "摘要未说明数据集获取方式",
+          "摘要未说明算力或训练时长"
+        ],
+        "recommendation": "建议先补充代码或数据获取信息，再决定是否投入复现。",
+        "evidence_refs": [
+          "demo-vec-a",
+          "https://example.invalid/demo/vec-a"
+        ]
+      },
+      {
+        "paper_id": "demo-vec-b",
+        "code_availability": "not_provided",
+        "dataset_availability": "unknown",
+        "compute_requirements": "unknown",
+        "estimated_difficulty": "unknown",
+        "reproduction_risks": [
+          "论文未提供代码链接，需要自行实现",
+          "摘要未说明数据集获取方式",
+          "摘要未说明算力或训练时长"
+        ],
+        "recommendation": "建议先补充代码或数据获取信息，再决定是否投入复现。",
+        "evidence_refs": [
+          "demo-vec-b",
+          "https://example.invalid/demo/vec-b"
+        ]
+      }
+    ],
+    "aggregate_summary": {
+      "paper_count": 2,
+      "analysis_count": 2,
+      "assessment_count": 2,
+      "missing_analysis": [],
+      "missing_assessment": [],
+      "rows": [
+        {
+          "paper_id": "demo-vec-a",
+          "title": "Temporal Attention for Wildfire Smoke Detection",
+          "year": 2025,
+          "source_url": "https://example.invalid/demo/vec-a",
+          "is_simulated": true,
+          "has_analysis": true,
+          "has_assessment": true,
+          "difficulty": "unknown"
+        },
+        {
+          "paper_id": "demo-vec-b",
+          "title": "Wildfire Smoke Detection with Weak Supervision",
+          "year": 2024,
+          "source_url": "https://example.invalid/demo/vec-b",
+          "is_simulated": true,
+          "has_analysis": true,
+          "has_assessment": true,
+          "difficulty": "unknown"
+        }
+      ]
+    },
+    "verification_result": {
+      "passed": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "missing_evidence": [],
+      "retry_recommended": false,
+      "verification_summary": "未在标题与摘要范围内发现无来源的结论。核验范围仅限摘要。",
+      "scope": "fulltext",
+      "reviewed_paper_ids": [
+        "demo-vec-a",
+        "demo-vec-b"
+      ]
+    },
+    "final_report": "# ResearchPilot 研究报告\n\n> **数据来源声明**：本报告基于**本地模拟论文数据集**生成，所有 `source_url` 均指向不可解析的 `example.invalid` 域名。**这不是真实文献调研结果**，不得用于学术引用或事实判断。\n\n- **请求 ID**：`f86cdb8b28fd`\n- **生成时间**：2026-10-17T13:14:29+08:00\n- **工作流状态**：`report_ready`\n- **证据返工次数**：0\n\n## 1. 研究问题概述\n\n**研究问题**：How do temporal attention features improve wildfire smoke detection? 2024-2026\n\n**主题**：How do temporal attention features improve wildfire smoke detection?　**年份范围**：2024–2026\n\n**研究目标**\n\n- 梳理 How do temporal attention features improve wildfire smoke detection? 的主要方法与证据\n\n**约束**\n\n- 仅使用检索到的论文元数据与摘要\n- 证据核验范围限于标题与摘要，不涉及全文\n- 不引用未提供的外部来源\n\n## 2. 检索范围与数据来源\n\n- **数据来源**：当前检索结果为本地模拟数据集，来源域名 example.invalid 不可解析，不代表任何真实发表文献。\n- **候选论文数**：2\n- **检索状态**：`ok`（候选池 2 条，最终返回 2 条）\n- **检索查询**：How do temporal attention features improve wildfire smoke detection\n- **证据范围**：全文段落 + 标题摘要\n- **全文获取**：2/2 篇已解析（3 页 / 8 段）；失败或不可用 0 篇\n\n## 3. 候选论文列表\n\n| # | 标题 | 年份 | 来源 | 论文 ID | 摘要页 | PDF |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | Temporal Attention for Wildfire Smoke Detection | 2025 | mock | `demo-vec-a` | [摘要页](https://example.invalid/demo/vec-a) | [PDF](https://example.invalid/demo/vec-a.pdf) |\n| 2 | Wildfire Smoke Detection with Weak Supervision | 2024 | mock | `demo-vec-b` | [摘要页](https://example.invalid/demo/vec-b) | [PDF](https://example.invalid/demo/vec-b.pdf) |\n\n## 4. 论文方法与贡献对比\n\n### Temporal Attention for Wildfire Smoke Detection\n\n- **作者**：A. Chen\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`demo-vec-a`\n- **摘要页**：https://example.invalid/demo/vec-a\n- **PDF**：https://example.invalid/demo/vec-a.pdf\n- **当前分析依据**：全文段落（可追溯到页码）\n\n> 以下字段由模型基于**摘要与全文段落**归纳；下方「原文证据」逐字来自解析文本。\n\n- **研究问题**：Early wildfire smoke detection remains challenging in surveillance video.\n- **方法**：未在所选全文段落中明确说明方法\n- **主要贡献**：未在所选全文段落中明确说明\n- **实验证据**：未提供（所选全文段落中未说明实验设置或结果）\n- **局限性**：未在所选全文段落中明确说明\n- **证据引用**：demo-vec-a；https://example.invalid/demo/vec-a；demo-vec-a#p0001；demo-vec-a#p0003；demo-vec-a#p0005\n- **置信度（启发式）**：0.45（自评分数，非统计校准概率）\n\n**原文证据**\n\n- `p0001`（abstract · p.1）：「Early wildfire smoke detection remains challenging in surveillance video.」\n- `p0003`（method · p.1）：「We combine a MobileNetV3 backbone with a temporal attention module for smoke detection.」\n- `p0005`（conclusion · p.2）：「Temporal features make the detector robust to slow-moving plumes.」\n\n### Wildfire Smoke Detection with Weak Supervision\n\n- **作者**：B. Li\n- **来源**：`mock`（模拟数据）\n- **论文 ID**：`demo-vec-b`\n- **摘要页**：https://example.invalid/demo/vec-b\n- **PDF**：https://example.invalid/demo/vec-b.pdf\n- **当前分析依据**：全文段落（可追溯到页码）\n\n> 以下字段由模型基于**摘要与全文段落**归纳；下方「原文证据」逐字来自解析文本。\n\n- **研究问题**：Wildfire smoke detection with few labels is still underexplored.\n- **方法**：未在所选全文段落中明确说明方法\n- **主要贡献**：未在所选全文段落中明确说明\n- **实验证据**：Accuracy drops by 3.1 points when the annotation budget is halved.\n- **局限性**：未在所选全文段落中明确说明\n- **证据引用**：demo-vec-b；https://example.invalid/demo/vec-b；demo-vec-b#p0001；demo-vec-b#p0002；demo-vec-b#p0003\n- **置信度（启发式）**：0.45（自评分数，非统计校准概率）\n\n**原文证据**\n\n- `p0001`（abstract · p.1）：「Wildfire smoke detection with few labels is still underexplored.」\n- `p0002`（method · p.1）：「A vision transformer is fine-tuned with weak supervision and pseudo labels.」\n- `p0003`（results · p.1）：「Accuracy drops by 3.1 points when the annotation budget is halved.」\n\n## 5. 复现难度与风险对比\n\n| 论文 | 代码 | 数据集 | 算力需求 | 难度 | 主要风险 |\n| --- | --- | --- | --- | --- | --- |\n| Temporal Attention for Wildfire Smoke Detection | not_provided | unknown | unknown | unknown | 论文未提供代码链接，需要自行实现；摘要未说明数据集获取方式；摘要未说明算力或训练时长 |\n| Wildfire Smoke Detection with Weak Supervision | not_provided | unknown | unknown | unknown | 论文未提供代码链接，需要自行实现；摘要未说明数据集获取方式；摘要未说明算力或训练时长 |\n\n## 6. 证据核验结果\n\n- **核验结论**：通过\n- **核验范围**：全文段落（`fulltext`）；未读取图表、公式或网页\n- **是否建议返工**：否\n- **核验摘要**：未在标题与摘要范围内发现无来源的结论。核验范围仅限摘要。\n\n**问题清单**\n\n_未发现问题。_\n\n**无来源断言**\n\n- 无\n\n**缺失证据**\n\n- 无\n\n## 7. 研究建议\n\n- **谨慎复现**：Temporal Attention for Wildfire Smoke Detection、Wildfire Smoke Detection with Weak Supervision（存在代码/数据/算力信息缺口）\n- **下一步**：接入真实学术 API 与全文后，重新执行本工作流以替换模拟结论。\n\n## 8. 局限性与待补充证据\n\n- 论文数据为**模拟数据**，不代表真实发表文献。\n- 部分论文已解析全文文本，但表格、公式与图表未单独解析；页码为 PDF 页面序号。\n- 未接入真实学术 API，检索结果不代表领域研究现状。\n- 复现难度是基于元数据的启发式判断，未经实际复现验证。\n",
+    "errors": [],
+    "execution_trace": [
+      {
+        "node": "plan_research",
+        "status": "ok",
+        "duration_ms": 0.5,
+        "summary": "topic='How do temporal attention features improve wildfire smoke detection?' years=2024-2026",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "retrieve_papers",
+        "status": "ok",
+        "duration_ms": 0.3,
+        "summary": "hit=2 source=mock status=ok",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "fetch_fulltext",
+        "status": "ok",
+        "duration_ms": 16899.9,
+        "summary": "parsed=2/2 pages=3 indexed=8",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "analyze_papers",
+        "status": "ok",
+        "duration_ms": 40.8,
+        "summary": "analyzed=2/2 errors=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "assess_reproduction",
+        "status": "ok",
+        "duration_ms": 40.8,
+        "summary": "assessed=2/2 errors=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "aggregate_results",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "summary": "papers=2 analyses=2 assessments=2",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "verify_evidence",
+        "status": "ok",
+        "duration_ms": 0.3,
+        "summary": "passed=True issues=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "generate_report",
+        "status": "ok",
+        "duration_ms": 0.1,
+        "summary": "chars=4107 status=report_ready",
+        "error_category": null,
+        "retry": false
+      }
+    ],
+    "retry_count": 0,
+    "rework_paper_ids": [],
+    "rework_branches": [],
+    "status": "report_ready",
+    "data_source_note": "当前检索结果为本地模拟数据集，来源域名 example.invalid 不可解析，不代表任何真实发表文献。",
+    "model_stats": {
+      "calls": 6,
+      "failed_calls": 0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "calls_with_usage": 0,
+      "total_latency_ms": 0.7,
+      "per_role": {
+        "planner": 1,
+        "analyzer": 2,
+        "reproduction": 2,
+        "verifier": 1
+      }
+    }
+  }
+}

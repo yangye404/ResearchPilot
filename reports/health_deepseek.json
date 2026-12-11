@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "provider": "deepseek",
+  "dialect": "openai_compatible",
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com/v1",
+  "latency_ms": 244.7,
+  "model_available": false,
+  "synthetic": false,
+  "detail": "端点与鉴权可用，已列出 2 个模型，但未包含目标模型 'deepseek-chat'，调用时可能失败。",
+  "error": null
+}

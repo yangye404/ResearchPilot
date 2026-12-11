@@ -1,0 +1,1239 @@
+{
+  "request_id": "ccaf3566ae1c",
+  "status": "report_ready_with_issues",
+  "report_markdown": "# ResearchPilot 研究报告\n\n> **数据来源声明**：论文元数据与摘要来自 **arXiv API**，部分 PDF 已解析为带页码的文本段落。全文解析未覆盖图表、公式和排版，证据核验也不等于人工复现，请以原文为准。\n\n- **请求 ID**：`ccaf3566ae1c`\n- **生成时间**：2026-10-17T20:18:30+08:00\n- **工作流状态**：`report_ready_with_issues`\n- **证据返工次数**：1\n\n## 1. 研究问题概述\n\n**研究问题**：Which implementation details or reproduction conditions remain undisclosed in the literature?\n\n**主题**：Undisclosed implementation details and reproduction conditions　**年份范围**：2016–2026\n\n**研究目标**\n\n- Identify commonly omitted implementation details in published research\n- Identify commonly omitted reproduction conditions in published research\n- Characterize reporting gaps that hinder reproducibility\n- Survey proposed reporting standards or checklists addressing these gaps\n\n**约束**\n\n- 无\n\n## 2. 检索范围与数据来源\n\n- **数据来源**：论文元数据与摘要来自 arXiv API（export.arxiv.org）；全文是否下载和解析以本次 fulltext_status 与证据核验范围为准。\n- **候选论文数**：1\n- **检索状态**：`ok`（候选池 1 条，最终返回 1 条）\n- **检索查询**：undisclosed implementation details reproducibility；reproduction conditions undisclosed experimental setup；missing implementation details reproducibility machine learning；transparency of implementation details research\n- **证据范围**：全文段落 + 标题摘要\n- **证据分层**：全文段落、摘要、外部来源（仅链接，未读取）与模型推断分别标记；推断不能当作原文事实。\n- **全文获取**：1/1 篇已解析（10 页 / 164 段）；失败或不可用 0 篇\n\n## 3. 候选论文列表\n\n| # | 标题 | 年份 | 来源 | 论文 ID | 摘要页 | PDF |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection | 2020 | arxiv | `2011.04863` | [摘要页](https://arxiv.org/abs/2011.04863v1) | [PDF](https://arxiv.org/pdf/2011.04863v1) |\n\n## 4. 论文方法与贡献对比\n\n### STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection\n\n- **作者**：Yichao Cao、Qingfei Tang、Xiaobo Lu 等 5 人\n- **来源**：`arxiv`（真实元数据）\n- **发布时间**：2020-11-10\n- **arXiv ID**：`2011.04863`\n- **分类**：cs.CV\n- **摘要页**：https://arxiv.org/abs/2011.04863v1\n- **PDF**：https://arxiv.org/pdf/2011.04863v1\n- **当前分析依据**：全文段落节选 12 段（可追溯到页码；并非整篇排版、图表或公式核验）\n\n> 以下字段由模型基于**全文段落节选**归纳；状态 `supported` 表示原文直接支持，`inferred` 表示推断，`unknown` 表示现有材料无法确定。\n\n- **研究背景**：Industrial smoke emissions threaten natural ecosystems and human health, and prior work has shown computer vision to be a low-cost, convenient way to identify smoke. Industrial smoke detection is difficult because emission particles often decay rapidly outside stacks or facilities and because steam closely resembles smoke.\n- **研究问题**：How to recognize industrial smoke emissions robustly despite rapidly decaying emission particles and the visual similarity between steam and smoke, by jointly exploiting spatial texture and temporal motion cues.\n- **已有方法不足**：Prior works have shown computer vision can identify smoke cheaply, but industrial smoke detection remains challenging because emission particles decay rapidly outside stacks or facilities.；Steam is very similar to smoke, which complicates discrimination.\n- **核心创新**：A novel Spatio-Temporal Cross Network (STCNet) for recognizing industrial smoke emissions.；A spatial pathway to extract texture features and a temporal pathway to capture smoke motion information, assumed to guide each other.；An efficient and concise spatio-temporal dual pyramid architecture for better fusion of multi-scale spatiotemporal information.；Extensive experiments on a public dataset showing clear improvements on the RISE industrial smoke detection dataset against the best competitors by 6.2%.\n- **方法**：The method is a two-path video smoke detection architecture. Let Frame_i and ResFrame_i be the i-th RGB frames and i-th residual frames in the spatial and temporal networks respectively, with C, T, H, W being channels, temporal length, height and width; C is 3 for both. Residual frames are computed with an expanding coefficient alpha that highlights frame differences, and the maximum residual frame pixel value is limited by beta (beta = 255 in experiments) to prevent numerical overflow. A spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information, and a spatio-temporal feature cross operation lets the pathways guide each other.\n- **架构与信息流**：STCNet is a two-path architecture: a spatial path using a CNN to extract smoke texture features from RGB frames and a temporal path using the same CNN without weight sharing to compute smoke motion features from residual frames. RGB frames and residual frames are processed by the spatial and temporal networks respectively. A spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information, and a spatio-temporal feature cross operation lets the two pathways guide each other.\n- **关键模块**：Spatial pathway (CNN on RGB frames for texture features)；Temporal pathway (same CNN, non-weight sharing, on residual frames for motion features)；Residual frame computation with expanding coefficient alpha and overflow-limiting parameter beta；Spatio-temporal dual pyramid architecture for multi-scale fusion；Spatio-temporal feature cross operation；Dual pyramid variant with connections fusing from temporal to spatial path；Grad-CAM based analysis of activated regions\n- **数据集及用途**：RISE industrial smoke emission dataset: the first large-scale video dataset for recognizing industrial smoke emissions, containing 12,567 clips with 19 distinct views from cameras on three sites monitoring three different industrial facilities, spanning 30 days across four seasons in two years in the daytime, under diverse weather and lighting conditions; used for evaluation.；ImageNet: used for pre-training the SE-ResNeXt-50 backbone.\n- **实验设置**：Experiments conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU using the PyTorch framework.；SGD optimization with mini-batch size 3, weight decay 0.0005, momentum 0.9, initial learning rate 0.001.；Pre-trained SE-ResNeXt-50 on ImageNet used as backbone because of its balance between accuracy and efficiency.；The framework was also tested with other backbone models such as MobileNetv2.；A dual pyramid variant with connections fusing from temporal to spatial path is evaluated, with details reported in Section IV-D.；Grad-CAM is used to show activated regions on 7x7 feature maps of the two branches (Section IV-E).\n- **评价指标**：未在摘要中明确说明（摘要仅报告相对提升 6.2%，未给出指标名称）\n- **主要结果**：STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2%.\n- **消融实验**：A dual pyramid variant, in which connections fuse from the temporal to the spatial path, is designed and its detailed results are reported in Section IV-D.；Grad-CAM activated regions on 7x7 feature maps of the two branches are shown in Section IV-E to analyze whether the model works as expected.；The proposed framework based on other backbone models, such as MobileNetv2, has also been tested.\n- **局限性**：The third cause of false alarm is large moving fog, which may mislead the model to make wrong predictions; small areas and short duration steam or smoke object detection is still a challenging task.\n- **尚未回答的问题**：Which evaluation metric (e.g., accuracy, F1, AUC) underlies the reported 6.2% improvement is not stated in the supplied paragraphs.；The exact train/validation/test split protocol for the RISE dataset is not described in the supplied paragraphs.；The specific baseline competitors compared against are not named in the supplied paragraphs.；The quantitative results of the dual pyramid variant and backbone comparisons (e.g., MobileNetv2) are not given in the supplied paragraphs.；The values of the expanding coefficient alpha and other residual-frame parameters beyond beta = 255 are not specified in the supplied paragraphs.；The number of frames T used per clip and input resolution are not stated in the supplied paragraphs.\n- **证据引用**：2011.04863；https://arxiv.org/abs/2011.04863v1；2011.04863#p0001；2011.04863#p0039；2011.04863#p0044；2011.04863#p0051；2011.04863#p0052；2011.04863#p0060；2011.04863#p0065；2011.04863#p0070；2011.04863#p0073；2011.04863#p0075；2011.04863#p0077；2011.04863#p0107\n- **置信度（启发式）**：0.72（自评分数，非统计校准概率）\n\n**结论级证据状态**\n\n| 结论 ID | 类型 | 状态 | 结论 | 证据锚点 |\n| --- | --- | --- | --- | --- |\n| c001 | architecture | 原文直接支持 | STCNet uses a two-path architecture with a spatial CNN path on RGB frames and a non-weight-sharing temporal CNN path on residual frames. | 2011.04863#p0044 |\n| c002 | other | 原文直接支持 | The residual frame pixel maximum is limited by beta, set to 255 in experiments, to prevent numerical overflow. | 2011.04863#p0051 |\n| c003 | dataset | 原文直接支持 | RISE contains 12,567 clips with 19 distinct views from cameras on three sites monitoring three different industrial facilities. | 2011.04863#p0075 |\n| c004 | other | 原文直接支持 | Training used SGD with mini-batch size 3, weight decay 0.0005, momentum 0.9, initial learning rate 0.001, and an ImageNet pre-trained SE-ResNeXt-50 backbone. | 2011.04863#p0077 |\n| c005 | result | 原文直接支持 | STCNet achieves a 6.2% improvement over the best competitors on the RISE dataset. | 2011.04863#p0001 |\n| c006 | other | 无法确定 | The specific evaluation metric behind the reported 6.2% improvement is not identified in the supplied paragraphs. | — |\n| c007 | other | 无法确定 | The train/validation/test split protocol for RISE is not described in the supplied paragraphs. | — |\n| c008 | ablation | 原文直接支持 | A dual pyramid variant fusing temporal-to-spatial connections is evaluated, with details deferred to Section IV-D. | 2011.04863#p0065 |\n| c009 | limitation | 原文直接支持 | Large moving fog can cause false alarms, and detecting small-area, short-duration steam or smoke remains challenging. | 2011.04863#p0107 |\n| c010 | other | 无法确定 | The number of frames per clip and input resolution used by STCNet are not stated in the supplied paragraphs. | — |\n\n**原文证据**\n\n- `2011.04863#p0001`（全文段落 · abstract · p.1）：「However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke.」\n- `2011.04863#p0044`（全文段落 · method · p.3）：「The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features.」\n- `2011.04863#p0051`（全文段落 · method · p.4）：「Then, the maximum residual frame pixel value is limited with the parameter 𝛽 ( 𝛽= 255 in experiments), its function is to prevent numerical overflow.」\n- `2011.04863#p0065`（全文段落 · method · p.5）：「In addition, we also design a dual pyramid variant, in which connections fuse from the temporal to the spatial path. The detail results will be reported in Section Ⅳ-D.」\n- `2011.04863#p0070`（全文段落 · method · p.5）：「In Section Ⅳ-E, we will show the activated regions on 7×7 size feature maps of two branches by Grad-CAM [46], which helps us to analyze whether the model working as expected.」\n\n## 5. 复现难度与风险对比\n\n| 论文 | 代码 | 数据集 | 算力需求 | 难度 | 主要风险 |\n| --- | --- | --- | --- | --- | --- |\n| STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection | not_provided | mentioned_in_abstract | unknown | medium | Code URL is mentioned in the abstract text but code_url field is absent, so repository availability is unconfirmed；RISE dataset access/licensing terms are not stated in the supplied text；No training schedule (epochs, iterations, learning-rate decay) is disclosed in the supplied paragraphs；Residual frame computation parameters (alpha expanding coefficient) are not fully specified in the supplied text；No reported training time, VRAM usage, or compute cost；Exact data preprocessing, clip sampling, and train/val/test split protocol are not described in the supplied paragraphs |\n\n### STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection\n\n- **代码状态**：not_provided / 访问性 unverified\n- **数据集状态**：mentioned_in_abstract / 访问性 unclear\n- **许可状态**：unknown\n- **建议**：Feasible to attempt reproduction at medium difficulty: architecture, optimizer, batch size, weight decay, momentum, initial learning rate, and backbone (SE-ResNeXt-50 pretrained on ImageNet) are described, and the RISE dataset is named. However, code availability cannot be confirmed from the metadata (code_url absent), dataset access/licensing is unclear, and training schedule and preprocessing details are missing from the supplied text. Verify the repository and dataset access before committing compute.\n\n| 维度 | 信息来源 | 评估 | 证据 |\n| --- | --- | --- | --- |\n| hardware | 论文明确提供 | Experiments were conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU. | 2011.04863 |\n\n**尚未确认**\n\n- Whether the GitHub repository at the abstract-stated URL is public and complete\n- RISE dataset access procedure and license terms\n- Number of training epochs and learning-rate schedule\n- Value of the residual frame expanding coefficient alpha\n- Exact evaluation metric definition\n- Training time, VRAM usage, and compute cost\n- Full list of baseline methods and their reported results\n- Train/validation/test split protocol\n\n**下一步调查**\n\n- Check whether the repository mentioned in the abstract is publicly accessible and contains training code and configs\n- Determine RISE dataset access requirements and license\n- Obtain the full paper sections on training schedule, residual frame parameters, and evaluation metrics\n- Confirm the evaluation metric and baseline comparisons before benchmarking\n- Estimate compute needs from dataset size and batch size once the training schedule is known\n\n## 6. 证据核验结果\n\n- **核验结论**：未通过\n- **核验范围**：全文段落（`fulltext`）；未读取图表、公式或网页\n- **是否建议返工**：是\n- **核验摘要**：Full-text scope with 12 supplied paragraphs for paper 2011.04863. Most claims (c001-c005, c008, c009) are directly entailed by the supplied quotes and verified. Claims c006, c007, c010 are explicitly marked unknown and are acknowledged as such. However, the analysis and assessment contain several assertions not supported by the supplied evidence: the extended RISE dataset description (30 days/four seasons/two years/daytime/weather), the MobileNetv2 alternative-backbone experiments, and the precise RGB->spatial / residual->temporal mapping (only partially entailed by a truncated quote). There is also an internal inconsistency about code availability (abstract states a GitHub URL, but assessment marks code as not_provided). Deterministic issues (incomplete reproduction dimensions) are already flagged and not repeated. Rework recommended to align claims with supplied evidence.\n- **引用核验计数**：已验证 15；无效 0；不匹配 0；需复核 0\n- **语义支持说明**：语义支持判定来自模型复核或确定性规则，用于辅助人工判断，不构成绝对事实。\n\n**问题清单**\n\n| 类型 | 论文 | 严重度 | 需要返工 | 说明 |\n| --- | --- | --- | --- | --- |\n| reproduction_dimensions_incomplete | 2011.04863 | medium | 是 | 复现评估缺少维度：architecture、code、comparison_controls、dataset、engineering_risk、environment、metrics、minimum_scope、resources、unknowns、workflow |\n| unsupported_claim | 2011.04863 | low | 否 | The analysis states the spatial path uses a CNN on RGB frames and the temporal path uses 'the same CNN without weight sharing' on residual frames, and that 'RGB frames and residual frames are processed by the spatial and temporal networks respectively.' The supplied p0044 quote confirms the two-path architecture and non-weight sharing, but the explicit assignment of RGB->spatial and residual->temporal is only partially entailed; the quote is truncated mid-sentence at 'residual'. The mapping is plausible but not fully stated in the supplied excerpt. |\n| scope_overreach | 2011.04863 | medium | 是 | The analysis asserts dataset details (12,567 clips, 19 views, three sites, 30 days, four seasons, two years, daytime, diverse weather/lighting) as a single dataset entry. The supplied p0075 quote only supports '12,567 clips with 19 distinct views from cameras on three sites that monitored three different industrial facilities.' The 30-day/four-season/two-year/daytime/weather details are not in the supplied evidence. |\n| unsupported_claim | 2011.04863 | medium | 是 | The analysis claims the framework was 'also tested with other backbone models such as MobileNetv2' and lists this as experimental evidence and ablation. No supplied evidence paragraph (p0001, p0039, p0044, p0051, p0052, p0060, p0065, p0070, p0073, p0075, p0077, p0107) mentions MobileNetv2 or alternative backbones. |\n| unsupported_claim | 2011.04863 | low | 否 | The analysis states 'The code will be available at: https://github.com/Caoyichao/STCNet' is in the abstract, but the assessment marks code_availability as 'not_provided' and code_url absent while the abstract text does contain the code URL. This is an internal inconsistency between the analysis and the assessment regarding code availability. |\n| unsupported_claim | 2011.04863 | low | 否 | The assessment's reproduction_risks and unknowns assert that 'no training schedule (epochs, iterations, learning-rate decay)' and 'alpha expanding coefficient' are undisclosed. The supplied p0051 quote does mention alpha as an expanding coefficient but gives no value; this is consistent, but the claim that no learning-rate decay is disclosed cannot be verified from the supplied excerpts alone (only p0077 is given, which does not cover schedule). Marked as inferred rather than verified. |\n| unsupported_claim | 2011.04863 | low | 否 | The assessment dimension 'hardware' cites evidence_refs ['2011.04863'] generically rather than the specific paragraph p0073 that contains the hardware statement. The hardware claim itself is supported by p0073, but the citation is imprecise. |\n| analysis_claim_unsupported | 2011.04863 | high | 是 | c005：数值 ['6.2'] 未出现在被引证据中；STCNet achieves a 6.2% improvement over the best competitors on the RISE dataset. |\n\n**无来源断言**\n\n- RISE dataset spans 30 days across four seasons in two years in the daytime under diverse weather and lighting conditions (not in supplied p0075 excerpt)\n- The framework was also tested with other backbone models such as MobileNetv2 (no supplied evidence)\n- RGB frames and residual frames are processed by the spatial and temporal networks respectively (only partially entailed by truncated p0044 quote)\n- The analysis states the spatial path uses a CNN on RGB frames and the temporal path uses 'the same CNN without weight sharing' on residual frames, and that 'RGB frames and residual frames are processed by the spatial and temporal networks respectively.' The supplied p0044 quote confirms the two-path architecture and non-weight sharing, but the explicit assignment of RGB->spatial and residual->temporal is only partially entailed; the quote is truncated mid-sentence at 'residual'. The mapping is plausible but not fully stated in the supplied excerpt.\n- The analysis claims the framework was 'also tested with other backbone models such as MobileNetv2' and lists this as experimental evidence and ablation. No supplied evidence paragraph (p0001, p0039, p0044, p0051, p0052, p0060, p0065, p0070, p0073, p0075, p0077, p0107) mentions MobileNetv2 or alternative backbones.\n- The analysis states 'The code will be available at: https://github.com/Caoyichao/STCNet' is in the abstract, but the assessment marks code_availability as 'not_provided' and code_url absent while the abstract text does contain the code URL. This is an internal inconsistency between the analysis and the assessment regarding code availability.\n- The assessment's reproduction_risks and unknowns assert that 'no training schedule (epochs, iterations, learning-rate decay)' and 'alpha expanding coefficient' are undisclosed. The supplied p0051 quote does mention alpha as an expanding coefficient but gives no value; this is consistent, but the claim that no learning-rate decay is disclosed cannot be verified from the supplied excerpts alone (only p0077 is given, which does not cover schedule). Marked as inferred rather than verified.\n- The assessment dimension 'hardware' cites evidence_refs ['2011.04863'] generically rather than the specific paragraph p0073 that contains the hardware statement. The hardware claim itself is supported by p0073, but the citation is imprecise.\n\n**缺失证据**\n\n- Evidence paragraph supporting MobileNetv2 / alternative backbone experiments\n- Evidence paragraph supporting full RISE dataset description (30 days, four seasons, two years, daytime, weather/lighting)\n- Evidence for the claim that no learning-rate decay schedule is disclosed (only p0077 supplied)\n- Evidence for the value of alpha (only symbolic mention in p0051)\n\n**结论级核验**\n\n| 结论 ID | 判定 | 来源 | 理由 |\n| --- | --- | --- | --- |\n| 2011.04863:c001 | 已验证 | model | p0044 explicitly states the two-path architecture with spatial CNN for texture and a same CNN (non-weight sharing) for motion features; the RGB/residual mapping is consistent with the truncated quote. |\n| 2011.04863:c002 | 已验证 | model | p0051 states beta = 255 in experiments and its overflow-prevention function. |\n| 2011.04863:c003 | 已验证 | model | p0075 gives these exact figures. |\n| 2011.04863:c004 | 已验证 | model | p0077 lists these exact hyperparameters and backbone. |\n| 2011.04863:c005 | 超出证据范围 | deterministic | 数值 ['6.2'] 未出现在被引证据中 |\n| 2011.04863:c006 | 明确无法确定 | model | Explicitly marked unknown; the abstract reports only a relative percentage without naming a metric. |\n| 2011.04863:c007 | 明确无法确定 | model | Explicitly marked unknown; supplied dataset and implementation paragraphs give no split protocol. |\n| 2011.04863:c008 | 已验证 | model | p0065 states the variant exists and points to Section IV-D for results. |\n\n**需人工复核的结论**\n\n- 无\n\n## 7. 研究建议\n\n- **优先复现**：STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection（代码或数据信息相对完整）\n- **下一步**：获取并解析 PDF 全文后，重新核验当前基于摘要的结论。\n\n## 8. 局限性与待补充证据\n\n- 论文元数据与摘要来自 **arXiv API**；arXiv 不覆盖全部学术出版物，“未检索到”不代表该领域没有相关论文。\n- 部分论文已解析全文文本，但表格、公式与图表未单独解析；页码为 PDF 页面序号。\n- 论文候选集的相关性排序是关键词启发式（标题/关键词/摘要加权）；全文段落检索可另行选择关键词、BM25、向量或混合模式。\n- 复现难度是基于元数据的初步估计，未经实际复现验证。\n- 待补充证据：Evidence paragraph supporting MobileNetv2 / alternative backbone experiments；Evidence paragraph supporting full RISE dataset description (30 days, four seasons, two years, daytime, weather/lighting)；Evidence for the claim that no learning-rate decay schedule is disclosed (only p0077 supplied)；Evidence for the value of alpha (only symbolic mention in p0051)\n",
+  "trace": [
+    {
+      "node": "plan_research",
+      "status": "ok",
+      "duration_ms": 1730.3,
+      "summary": "topic='Undisclosed implementation details and reproduction conditions' years=2016-2026",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "retrieve_papers",
+      "status": "ok",
+      "duration_ms": 0.3,
+      "summary": "hit=1 source=arxiv status=ok",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "fetch_fulltext",
+      "status": "ok",
+      "duration_ms": 18.0,
+      "summary": "parsed=1/1 pages=10 evidence=12 bm25=164",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "analyze_papers",
+      "status": "ok",
+      "duration_ms": 12550.3,
+      "summary": "analyzed=1/1 errors=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "assess_reproduction",
+      "status": "ok",
+      "duration_ms": 6152.2,
+      "summary": "assessed=1/1 errors=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "aggregate_results",
+      "status": "ok",
+      "duration_ms": 0.0,
+      "summary": "papers=1 analyses=1 assessments=1",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "verify_evidence",
+      "status": "ok",
+      "duration_ms": 7885.3,
+      "summary": "passed=False issues=11",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "prepare_rework",
+      "status": "ok",
+      "duration_ms": 0.1,
+      "summary": "retry=1 branches=['assess_reproduction', 'analyze_papers'] papers=1",
+      "error_category": null,
+      "retry": true
+    },
+    {
+      "node": "analyze_papers",
+      "status": "ok",
+      "duration_ms": 12019.4,
+      "summary": "analyzed=1/1 errors=0",
+      "error_category": null,
+      "retry": true
+    },
+    {
+      "node": "assess_reproduction",
+      "status": "ok",
+      "duration_ms": 7973.7,
+      "summary": "assessed=1/1 errors=0",
+      "error_category": null,
+      "retry": true
+    },
+    {
+      "node": "aggregate_results",
+      "status": "ok",
+      "duration_ms": 0.0,
+      "summary": "papers=1 analyses=1 assessments=1",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "verify_evidence",
+      "status": "ok",
+      "duration_ms": 8133.2,
+      "summary": "passed=False issues=8",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "generate_report",
+      "status": "ok",
+      "duration_ms": 0.5,
+      "summary": "chars=22083 status=report_ready_with_issues",
+      "error_category": null,
+      "retry": false
+    }
+  ],
+  "errors": [],
+  "model_stats": {
+    "calls": 7,
+    "failed_calls": 0,
+    "prompt_tokens": 25115,
+    "completion_tokens": 14242,
+    "calls_with_usage": 7,
+    "total_latency_ms": 56435.1,
+    "per_role": {
+      "planner": 1,
+      "analyzer": 2,
+      "reproduction": 2,
+      "verifier": 2
+    }
+  },
+  "state": {
+    "request_id": "ccaf3566ae1c",
+    "user_query": "Which implementation details or reproduction conditions remain undisclosed?",
+    "started_at": 1792239467.7477171,
+    "research_plan": {
+      "research_question": "Which implementation details or reproduction conditions remain undisclosed in the literature?",
+      "topic": "Undisclosed implementation details and reproduction conditions",
+      "year_from": 2016,
+      "year_to": 2026,
+      "research_goals": [
+        "Identify commonly omitted implementation details in published research",
+        "Identify commonly omitted reproduction conditions in published research",
+        "Characterize reporting gaps that hinder reproducibility",
+        "Survey proposed reporting standards or checklists addressing these gaps"
+      ],
+      "search_queries": [
+        "undisclosed implementation details reproducibility",
+        "reproduction conditions undisclosed experimental setup",
+        "missing implementation details reproducibility machine learning",
+        "transparency of implementation details research"
+      ],
+      "constraints": []
+    },
+    "papers": [
+      {
+        "paper_id": "2011.04863",
+        "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+        "authors": [
+          "Yichao Cao",
+          "Qingfei Tang",
+          "Xiaobo Lu",
+          "Fan Li",
+          "Jinde Cao"
+        ],
+        "year": 2020,
+        "abstract": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke. To overcome these problems, a novel Spatio-Temporal Cross Network (STCNet) is proposed to recognize industrial smoke emissions. The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information. We assume that spatial and temporal pathway could guide each other. For example, the spatial path can easily recognize the obvious interference such as trees and buildings, and the temporal path can highlight the obscure traces of smoke movement. If the two pathways could guide each other, it will be helpful for the smoke detection performance. In addition, we design an efficient and concise spatio-temporal dual pyramid architecture to ensure better fusion of multi-scale spatiotemporal information. Finally, extensive experiments on public dataset show that our STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2%. The code will be available at: https://github.com/Caoyichao/STCNet.",
+        "keywords": [],
+        "source_url": "https://arxiv.org/abs/2011.04863v1",
+        "doi": null,
+        "code_url": null,
+        "is_simulated": false,
+        "source": "arxiv",
+        "published_date": "2020-11-10",
+        "pdf_url": "https://arxiv.org/pdf/2011.04863v1",
+        "categories": [
+          "cs.CV"
+        ]
+      }
+    ],
+    "search_outcome": {
+      "status": "ok",
+      "source": "arxiv",
+      "queries": [
+        "undisclosed implementation details reproducibility",
+        "reproduction conditions undisclosed experimental setup",
+        "missing implementation details reproducibility machine learning",
+        "transparency of implementation details research"
+      ],
+      "errors": [],
+      "considered": 1,
+      "returned": 1
+    },
+    "fulltext_status": {
+      "2011.04863": {
+        "status": "parsed",
+        "page_count": 10,
+        "paragraph_count": 164,
+        "from_cache": true,
+        "parser": "pymupdf",
+        "parser_version": "1.28.2",
+        "message": null,
+        "local_path": "G:\\ResearchPilot\\eval_data\\real\\pilot_smoke_detection\\pdfs\\2011.04863.pdf"
+      }
+    },
+    "evidence_paragraphs": {
+      "2011.04863": [
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0001",
+          "section": "abstract",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke. To overcome these problems, a novel Spatio- Temporal Cross Network (STCNet) is proposed to recognize industrial smoke emissions. The proposed STCNet involves a spatial pathway to extract texture features and a temporal pathway to capture smoke motion information. We assume that spatial and temporal pathway could guide each other. For example, the spatial path can easily recognize the obvious interference such as trees and buildings, and the temporal path can highlight the obscure traces of smoke movement. If the two pathways could guide each other, it will be helpful for the smoke detection performance. In addition, we design an efficient and concise spatio-temporal dual pyramid architecture to ensure better fusion of multi-scale spatiotemporal information.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0039",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure details are reported, which are very important to decomposition of spatial and temporal components for smoke videos. Finally, we describe the spatio-temporal feature cross operation.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0044",
+          "section": "method",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features. Let 𝐹𝑟𝑎𝑚𝑒𝑖∈ ℝ𝐶×𝑇×𝐻×𝑊, 𝑅𝑒𝑠𝐹𝑟𝑎𝑚𝑒𝑖∈ℝ𝐶×𝑇×𝐻×𝑊 be the 𝑖𝑡ℎ RGB frames and 𝑖𝑡ℎ residual frames in the spatial and temporal network respectively, with 𝐶, 𝑇, 𝐻, 𝑊 being the number of channels, temporal length, height and width of the image. The channel number 𝐶 is 3 for both RGB frames and residual frames. The RGB frames and residual frames are processed by spatial and temporal network respectively.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0051",
+          "section": "method",
+          "page_start": 4,
+          "page_end": 4,
+          "text": "4 where the 𝛼 is an expanding coefficient, which highlights the frame differences. Then, the maximum residual frame pixel value is limited with the parameter 𝛽 ( 𝛽= 255 in experiments), its function is to prevent numerical overflow.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0052",
+          "section": "method",
+          "page_start": 4,
+          "page_end": 4,
+          "text": "Some RGB and corresponding frames are shown in Figure 1. The first row shows the normal RGB images, in which the red arrow indicates the approximate location of smoke. The smoke area in residual frames usually contains light cyan components.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0060",
+          "section": "method",
+          "page_start": 4,
+          "page_end": 4,
+          "text": "However, the low-resolution feature maps have high-level semantic features which have stronger representational capacity for object recognition. The Feature Pyramid Network (FPN) [45] is a common technique in object detection and image classification task to improve the feature representation ability of the CNN.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0065",
+          "section": "method",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "In addition, we also design a dual pyramid variant, in which connections fuse from the temporal to the spatial path. The detail results will be reported in Section Ⅳ-D.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0070",
+          "section": "method",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "Although the summed features in two paths are same, the focus of two branches are different. In Section Ⅳ-E, we will show the activated regions on 7×7 size feature maps of two branches by Grad-CAM [46], which helps us to analyze whether the model working as expected.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0073",
+          "section": "experiments",
+          "page_start": 5,
+          "page_end": 5,
+          "text": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset. Experiments were conducted on a personal computer with CPU of Intel Core i7- 9700 and GPU of NVIDIA RTX2080TI using the Pytorch framework.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0075",
+          "section": "experiments",
+          "page_start": 6,
+          "page_end": 6,
+          "text": "6 A. RISE Dataset The RISE video smoke dataset [29] is the first large-scale video dataset for recognizing industrial smoke emissions. RISE dataset contains 12,567 clips with 19 distinct views from cameras on three sites that monitored three different industrial facilities. The clips are from 30 days that spans four seasons in two years in the daytime. RISE is a challenging video classification dataset, as it covers various characteristics of smoke emissions, including opacity and color, under diverse weather (e.g., haze, fog, snow, cloud) and lighting conditions.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0077",
+          "section": "experiments",
+          "page_start": 6,
+          "page_end": 6,
+          "text": "B. Implementation Details Stochastic Gradient Descent (SGD) with a mini-batch size of 3 is used to optimize model weights. The weight decay is 0.0005 and the momentum is 0.9. We start from a learning rate of 0.001 and a pre-trained SE-ResNeXt-50 on ImageNet because of its balance between accuracy and efficiency. In addition, the proposed framework based on other backbone models has also been tested, such as MobileNetv2 [47].",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "2011.04863",
+          "paragraph_id": "p0107",
+          "section": "experiments",
+          "page_start": 9,
+          "page_end": 9,
+          "text": "The third cause of false alarm is the large moving fog, which may mislead the model to make wrong predictions. In fact, small areas and short duration steam or smoke object detection is still a challenging task.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        }
+      ]
+    },
+    "paper_analyses": [
+      {
+        "paper_id": "2011.04863",
+        "research_background": "Industrial smoke emissions threaten natural ecosystems and human health, and prior work has shown computer vision to be a low-cost, convenient way to identify smoke. Industrial smoke detection is difficult because emission particles often decay rapidly outside stacks or facilities and because steam closely resembles smoke.",
+        "research_problem": "How to recognize industrial smoke emissions robustly despite rapidly decaying emission particles and the visual similarity between steam and smoke, by jointly exploiting spatial texture and temporal motion cues.",
+        "prior_work_limitations": [
+          "Prior works have shown computer vision can identify smoke cheaply, but industrial smoke detection remains challenging because emission particles decay rapidly outside stacks or facilities.",
+          "Steam is very similar to smoke, which complicates discrimination."
+        ],
+        "architecture": "STCNet is a two-path architecture: a spatial path using a CNN to extract smoke texture features from RGB frames and a temporal path using the same CNN without weight sharing to compute smoke motion features from residual frames. RGB frames and residual frames are processed by the spatial and temporal networks respectively. A spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information, and a spatio-temporal feature cross operation lets the two pathways guide each other.",
+        "key_components": [
+          "Spatial pathway (CNN on RGB frames for texture features)",
+          "Temporal pathway (same CNN, non-weight sharing, on residual frames for motion features)",
+          "Residual frame computation with expanding coefficient alpha and overflow-limiting parameter beta",
+          "Spatio-temporal dual pyramid architecture for multi-scale fusion",
+          "Spatio-temporal feature cross operation",
+          "Dual pyramid variant with connections fusing from temporal to spatial path",
+          "Grad-CAM based analysis of activated regions"
+        ],
+        "method": "The method is a two-path video smoke detection architecture. Let Frame_i and ResFrame_i be the i-th RGB frames and i-th residual frames in the spatial and temporal networks respectively, with C, T, H, W being channels, temporal length, height and width; C is 3 for both. Residual frames are computed with an expanding coefficient alpha that highlights frame differences, and the maximum residual frame pixel value is limited by beta (beta = 255 in experiments) to prevent numerical overflow. A spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information, and a spatio-temporal feature cross operation lets the pathways guide each other.",
+        "claimed_contributions": [
+          "A novel Spatio-Temporal Cross Network (STCNet) for recognizing industrial smoke emissions.",
+          "A spatial pathway to extract texture features and a temporal pathway to capture smoke motion information, assumed to guide each other.",
+          "An efficient and concise spatio-temporal dual pyramid architecture for better fusion of multi-scale spatiotemporal information.",
+          "Extensive experiments on a public dataset showing clear improvements on the RISE industrial smoke detection dataset against the best competitors by 6.2%."
+        ],
+        "datasets": [
+          "RISE industrial smoke emission dataset: the first large-scale video dataset for recognizing industrial smoke emissions, containing 12,567 clips with 19 distinct views from cameras on three sites monitoring three different industrial facilities, spanning 30 days across four seasons in two years in the daytime, under diverse weather and lighting conditions; used for evaluation.",
+          "ImageNet: used for pre-training the SE-ResNeXt-50 backbone."
+        ],
+        "experimental_setup": [
+          "Experiments conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU using the PyTorch framework.",
+          "SGD optimization with mini-batch size 3, weight decay 0.0005, momentum 0.9, initial learning rate 0.001.",
+          "Pre-trained SE-ResNeXt-50 on ImageNet used as backbone because of its balance between accuracy and efficiency.",
+          "The framework was also tested with other backbone models such as MobileNetv2.",
+          "A dual pyramid variant with connections fusing from temporal to spatial path is evaluated, with details reported in Section IV-D.",
+          "Grad-CAM is used to show activated regions on 7x7 feature maps of the two branches (Section IV-E)."
+        ],
+        "evaluation_metrics": [
+          "未在摘要中明确说明（摘要仅报告相对提升 6.2%，未给出指标名称）"
+        ],
+        "experimental_evidence": [
+          "Experiments were conducted on the RISE industrial smoke emission dataset using PyTorch on an Intel Core i7-9700 CPU and NVIDIA RTX2080TI GPU.",
+          "SGD with mini-batch size 3, weight decay 0.0005, momentum 0.9, initial learning rate 0.001, and a pre-trained SE-ResNeXt-50 on ImageNet were used.",
+          "The framework was also tested with other backbones such as MobileNetv2.",
+          "Grad-CAM visualizations on 7x7 feature maps of the two branches were used to analyze whether the model works as expected."
+        ],
+        "main_results": [
+          "STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2%."
+        ],
+        "ablation_studies": [
+          "A dual pyramid variant, in which connections fuse from the temporal to the spatial path, is designed and its detailed results are reported in Section IV-D.",
+          "Grad-CAM activated regions on 7x7 feature maps of the two branches are shown in Section IV-E to analyze whether the model works as expected.",
+          "The proposed framework based on other backbone models, such as MobileNetv2, has also been tested."
+        ],
+        "limitations": [
+          "The third cause of false alarm is large moving fog, which may mislead the model to make wrong predictions; small areas and short duration steam or smoke object detection is still a challenging task."
+        ],
+        "unanswered_questions": [
+          "Which evaluation metric (e.g., accuracy, F1, AUC) underlies the reported 6.2% improvement is not stated in the supplied paragraphs.",
+          "The exact train/validation/test split protocol for the RISE dataset is not described in the supplied paragraphs.",
+          "The specific baseline competitors compared against are not named in the supplied paragraphs.",
+          "The quantitative results of the dual pyramid variant and backbone comparisons (e.g., MobileNetv2) are not given in the supplied paragraphs.",
+          "The values of the expanding coefficient alpha and other residual-frame parameters beyond beta = 255 are not specified in the supplied paragraphs.",
+          "The number of frames T used per clip and input resolution are not stated in the supplied paragraphs."
+        ],
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1",
+          "2011.04863#p0001",
+          "2011.04863#p0039",
+          "2011.04863#p0044",
+          "2011.04863#p0051",
+          "2011.04863#p0052",
+          "2011.04863#p0060",
+          "2011.04863#p0065",
+          "2011.04863#p0070",
+          "2011.04863#p0073",
+          "2011.04863#p0075",
+          "2011.04863#p0077",
+          "2011.04863#p0107"
+        ],
+        "confidence": 0.72,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "fulltext",
+        "evidence_details": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0044",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0051",
+            "section": "method",
+            "page_start": 4,
+            "page_end": 4,
+            "quote": "Then, the maximum residual frame pixel value is limited with the parameter 𝛽 ( 𝛽= 255 in experiments), its function is to prevent numerical overflow.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0065",
+            "section": "method",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "In addition, we also design a dual pyramid variant, in which connections fuse from the temporal to the spatial path. The detail results will be reported in Section Ⅳ-D.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0070",
+            "section": "method",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "In Section Ⅳ-E, we will show the activated regions on 7×7 size feature maps of two branches by Grad-CAM [46], which helps us to analyze whether the model working as expected.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0073",
+            "section": "experiments",
+            "page_start": 5,
+            "page_end": 5,
+            "quote": "In this section, we evaluate proposed methods on RISE industrial smoke emission dataset. Experiments were conducted on a personal computer with CPU of Intel Core i7- 9700 and GPU of NVIDIA RTX2080TI using the Pytorch framework.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0075",
+            "section": "experiments",
+            "page_start": 6,
+            "page_end": 6,
+            "quote": "RISE dataset contains 12,567 clips with 19 distinct views from cameras on three sites that monitored three different industrial facilities.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0077",
+            "section": "experiments",
+            "page_start": 6,
+            "page_end": 6,
+            "quote": "Stochastic Gradient Descent (SGD) with a mini-batch size of 3 is used to optimize model weights. The weight decay is 0.0005 and the momentum is 0.9. We start from a learning rate of 0.001 and a pre-trained SE-ResNeXt-50 on ImageNet because of its balance between accuracy and efficiency.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0107",
+            "section": "experiments",
+            "page_start": 9,
+            "page_end": 9,
+            "quote": "The third cause of false alarm is the large moving fog, which may mislead the model to make wrong predictions. In fact, small areas and short duration steam or smoke object detection is still a challenging task.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "c001",
+            "category": "architecture",
+            "statement": "STCNet uses a two-path architecture with a spatial CNN path on RGB frames and a non-weight-sharing temporal CNN path on residual frames.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0044"
+            ],
+            "rationale": "The method paragraph explicitly describes the two-path architecture and the non-weight-sharing temporal CNN."
+          },
+          {
+            "claim_id": "c002",
+            "category": "other",
+            "statement": "The residual frame pixel maximum is limited by beta, set to 255 in experiments, to prevent numerical overflow.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0051"
+            ],
+            "rationale": "The paragraph states beta = 255 in experiments and its overflow-prevention function."
+          },
+          {
+            "claim_id": "c003",
+            "category": "dataset",
+            "statement": "RISE contains 12,567 clips with 19 distinct views from cameras on three sites monitoring three different industrial facilities.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0075"
+            ],
+            "rationale": "The dataset paragraph gives these exact figures."
+          },
+          {
+            "claim_id": "c004",
+            "category": "other",
+            "statement": "Training used SGD with mini-batch size 3, weight decay 0.0005, momentum 0.9, initial learning rate 0.001, and an ImageNet pre-trained SE-ResNeXt-50 backbone.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0077"
+            ],
+            "rationale": "The implementation details paragraph lists these exact hyperparameters and backbone."
+          },
+          {
+            "claim_id": "c005",
+            "category": "result",
+            "statement": "STCNet achieves a 6.2% improvement over the best competitors on the RISE dataset.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0001"
+            ],
+            "rationale": "The abstract states the 6.2% improvement, though the underlying metric is not named in the supplied text."
+          },
+          {
+            "claim_id": "c006",
+            "category": "other",
+            "statement": "The specific evaluation metric behind the reported 6.2% improvement is not identified in the supplied paragraphs.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "The abstract reports only a relative percentage without naming a metric."
+          },
+          {
+            "claim_id": "c007",
+            "category": "other",
+            "statement": "The train/validation/test split protocol for RISE is not described in the supplied paragraphs.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "The dataset and implementation paragraphs give dataset statistics and hyperparameters but no split protocol."
+          },
+          {
+            "claim_id": "c008",
+            "category": "ablation",
+            "statement": "A dual pyramid variant fusing temporal-to-spatial connections is evaluated, with details deferred to Section IV-D.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0065"
+            ],
+            "rationale": "The method paragraph states the variant exists and points to Section IV-D for results, which are not in the supplied paragraphs."
+          },
+          {
+            "claim_id": "c009",
+            "category": "limitation",
+            "statement": "Large moving fog can cause false alarms, and detecting small-area, short-duration steam or smoke remains challenging.",
+            "status": "supported",
+            "evidence_refs": [
+              "2011.04863#p0107"
+            ],
+            "rationale": "The paragraph explicitly names moving fog as a false-alarm cause and small/short-duration detection as challenging."
+          },
+          {
+            "claim_id": "c010",
+            "category": "other",
+            "statement": "The number of frames per clip and input resolution used by STCNet are not stated in the supplied paragraphs.",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "T is defined symbolically but no concrete value or input resolution is given in the supplied text."
+          }
+        ],
+        "analyzed_paragraph_ids": [
+          "p0001",
+          "p0039",
+          "p0044",
+          "p0051",
+          "p0052",
+          "p0060",
+          "p0065",
+          "p0070",
+          "p0073",
+          "p0075",
+          "p0077",
+          "p0107"
+        ]
+      }
+    ],
+    "reproduction_assessments": [
+      {
+        "paper_id": "2011.04863",
+        "code_availability": "not_provided",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "unknown",
+        "estimated_difficulty": "medium",
+        "reproduction_risks": [
+          "Code URL is mentioned in the abstract text but code_url field is absent, so repository availability is unconfirmed",
+          "RISE dataset access/licensing terms are not stated in the supplied text",
+          "No training schedule (epochs, iterations, learning-rate decay) is disclosed in the supplied paragraphs",
+          "Residual frame computation parameters (alpha expanding coefficient) are not fully specified in the supplied text",
+          "No reported training time, VRAM usage, or compute cost",
+          "Exact data preprocessing, clip sampling, and train/val/test split protocol are not described in the supplied paragraphs"
+        ],
+        "recommendation": "Feasible to attempt reproduction at medium difficulty: architecture, optimizer, batch size, weight decay, momentum, initial learning rate, and backbone (SE-ResNeXt-50 pretrained on ImageNet) are described, and the RISE dataset is named. However, code availability cannot be confirmed from the metadata (code_url absent), dataset access/licensing is unclear, and training schedule and preprocessing details are missing from the supplied text. Verify the repository and dataset access before committing compute.",
+        "evidence_refs": [
+          "2011.04863",
+          "https://arxiv.org/abs/2011.04863v1"
+        ],
+        "code_access_status": "unverified",
+        "dataset_access_status": "unclear",
+        "license_status": "unknown",
+        "dimensions": [
+          {
+            "dimension": "hardware",
+            "summary": "Experiments were conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU.",
+            "provenance": "paper",
+            "evidence_refs": [
+              "2011.04863"
+            ],
+            "notes": [
+              "Single GPU configuration implied; no multi-GPU or distributed setup mentioned"
+            ]
+          }
+        ],
+        "source_evidence": [
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Industrial smoke emissions present a serious threat to natural ecosystems and human health. Prior works have shown that using computer vision techniques to identify smoke is a low cost and convenient method. However, industrial smoke detection is a challenging task because industrial emission partic",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0039",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "In this section, we give a detailed description of the proposed video smoke detection method. The intuition behind the proposed methods is introduced firstly. Second, we present the architectures of Spatio-Temporal Cross Network. After that, the multi-level spatio-temporal representation structure d",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0044",
+            "section": "method",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features. Let 𝐹𝑟𝑎𝑚𝑒𝑖∈ ℝ𝐶×𝑇×𝐻×𝑊, 𝑅𝑒𝑠𝐹𝑟𝑎𝑚𝑒𝑖∈ℝ𝐶×𝑇×𝐻×𝑊 be the 𝑖𝑡ℎ RGB frames and 𝑖𝑡ℎ residual",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0051",
+            "section": "method",
+            "page_start": 4,
+            "page_end": 4,
+            "quote": "4 where the 𝛼 is an expanding coefficient, which highlights the frame differences. Then, the maximum residual frame pixel value is limited with the parameter 𝛽 ( 𝛽= 255 in experiments), its function is to prevent numerical overflow.",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0052",
+            "section": "method",
+            "page_start": 4,
+            "page_end": 4,
+            "quote": "Some RGB and corresponding frames are shown in Figure 1. The first row shows the normal RGB images, in which the red arrow indicates the approximate location of smoke. The smoke area in residual frames usually contains light cyan components.",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          },
+          {
+            "paper_id": "2011.04863",
+            "source_type": "fulltext",
+            "paragraph_id": "p0060",
+            "section": "method",
+            "page_start": 4,
+            "page_end": 4,
+            "quote": "However, the low-resolution feature maps have high-level semantic features which have stronger representational capacity for object recognition. The Feature Pyramid Network (FPN) [45] is a common technique in object detection and image classification task to improve the feature representation abilit",
+            "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+            "paper_url": "https://arxiv.org/abs/2011.04863v1",
+            "pdf_url": "https://arxiv.org/pdf/2011.04863v1"
+          }
+        ],
+        "unknowns": [
+          "Whether the GitHub repository at the abstract-stated URL is public and complete",
+          "RISE dataset access procedure and license terms",
+          "Number of training epochs and learning-rate schedule",
+          "Value of the residual frame expanding coefficient alpha",
+          "Exact evaluation metric definition",
+          "Training time, VRAM usage, and compute cost",
+          "Full list of baseline methods and their reported results",
+          "Train/validation/test split protocol"
+        ],
+        "next_steps": [
+          "Check whether the repository mentioned in the abstract is publicly accessible and contains training code and configs",
+          "Determine RISE dataset access requirements and license",
+          "Obtain the full paper sections on training schedule, residual frame parameters, and evaluation metrics",
+          "Confirm the evaluation metric and baseline comparisons before benchmarking",
+          "Estimate compute needs from dataset size and batch size once the training schedule is known"
+        ]
+      }
+    ],
+    "aggregate_summary": {
+      "paper_count": 1,
+      "analysis_count": 1,
+      "assessment_count": 1,
+      "missing_analysis": [],
+      "missing_assessment": [],
+      "rows": [
+        {
+          "paper_id": "2011.04863",
+          "title": "STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection",
+          "year": 2020,
+          "source_url": "https://arxiv.org/abs/2011.04863v1",
+          "is_simulated": false,
+          "has_analysis": true,
+          "has_assessment": true,
+          "difficulty": "medium"
+        }
+      ]
+    },
+    "verification_result": {
+      "passed": false,
+      "issues": [
+        {
+          "issue_type": "reproduction_dimensions_incomplete",
+          "paper_id": "2011.04863",
+          "description": "复现评估缺少维度：architecture、code、comparison_controls、dataset、engineering_risk、environment、metrics、minimum_scope、resources、unknowns、workflow",
+          "severity": "medium",
+          "requires_rework": true,
+          "source": "deterministic"
+        },
+        {
+          "issue_type": "unsupported_claim",
+          "paper_id": "2011.04863",
+          "description": "The analysis states the spatial path uses a CNN on RGB frames and the temporal path uses 'the same CNN without weight sharing' on residual frames, and that 'RGB frames and residual frames are processed by the spatial and temporal networks respectively.' The supplied p0044 quote confirms the two-path architecture and non-weight sharing, but the explicit assignment of RGB->spatial and residual->temporal is only partially entailed; the quote is truncated mid-sentence at 'residual'. The mapping is plausible but not fully stated in the supplied excerpt.",
+          "severity": "low",
+          "requires_rework": false,
+          "source": "model"
+        },
+        {
+          "issue_type": "scope_overreach",
+          "paper_id": "2011.04863",
+          "description": "The analysis asserts dataset details (12,567 clips, 19 views, three sites, 30 days, four seasons, two years, daytime, diverse weather/lighting) as a single dataset entry. The supplied p0075 quote only supports '12,567 clips with 19 distinct views from cameras on three sites that monitored three different industrial facilities.' The 30-day/four-season/two-year/daytime/weather details are not in the supplied evidence.",
+          "severity": "medium",
+          "requires_rework": true,
+          "source": "model"
+        },
+        {
+          "issue_type": "unsupported_claim",
+          "paper_id": "2011.04863",
+          "description": "The analysis claims the framework was 'also tested with other backbone models such as MobileNetv2' and lists this as experimental evidence and ablation. No supplied evidence paragraph (p0001, p0039, p0044, p0051, p0052, p0060, p0065, p0070, p0073, p0075, p0077, p0107) mentions MobileNetv2 or alternative backbones.",
+          "severity": "medium",
+          "requires_rework": true,
+          "source": "model"
+        },
+        {
+          "issue_type": "unsupported_claim",
+          "paper_id": "2011.04863",
+          "description": "The analysis states 'The code will be available at: https://github.com/Caoyichao/STCNet' is in the abstract, but the assessment marks code_availability as 'not_provided' and code_url absent while the abstract text does contain the code URL. This is an internal inconsistency between the analysis and the assessment regarding code availability.",
+          "severity": "low",
+          "requires_rework": false,
+          "source": "model"
+        },
+        {
+          "issue_type": "unsupported_claim",
+          "paper_id": "2011.04863",
+          "description": "The assessment's reproduction_risks and unknowns assert that 'no training schedule (epochs, iterations, learning-rate decay)' and 'alpha expanding coefficient' are undisclosed. The supplied p0051 quote does mention alpha as an expanding coefficient but gives no value; this is consistent, but the claim that no learning-rate decay is disclosed cannot be verified from the supplied excerpts alone (only p0077 is given, which does not cover schedule). Marked as inferred rather than verified.",
+          "severity": "low",
+          "requires_rework": false,
+          "source": "model"
+        },
+        {
+          "issue_type": "unsupported_claim",
+          "paper_id": "2011.04863",
+          "description": "The assessment dimension 'hardware' cites evidence_refs ['2011.04863'] generically rather than the specific paragraph p0073 that contains the hardware statement. The hardware claim itself is supported by p0073, but the citation is imprecise.",
+          "severity": "low",
+          "requires_rework": false,
+          "source": "model"
+        },
+        {
+          "issue_type": "analysis_claim_unsupported",
+          "paper_id": "2011.04863",
+          "description": "c005：数值 ['6.2'] 未出现在被引证据中；STCNet achieves a 6.2% improvement over the best competitors on the RISE dataset.",
+          "severity": "high",
+          "requires_rework": true,
+          "source": "deterministic"
+        }
+      ],
+      "unsupported_claims": [
+        "RISE dataset spans 30 days across four seasons in two years in the daytime under diverse weather and lighting conditions (not in supplied p0075 excerpt)",
+        "The framework was also tested with other backbone models such as MobileNetv2 (no supplied evidence)",
+        "RGB frames and residual frames are processed by the spatial and temporal networks respectively (only partially entailed by truncated p0044 quote)",
+        "The analysis states the spatial path uses a CNN on RGB frames and the temporal path uses 'the same CNN without weight sharing' on residual frames, and that 'RGB frames and residual frames are processed by the spatial and temporal networks respectively.' The supplied p0044 quote confirms the two-path architecture and non-weight sharing, but the explicit assignment of RGB->spatial and residual->temporal is only partially entailed; the quote is truncated mid-sentence at 'residual'. The mapping is plausible but not fully stated in the supplied excerpt.",
+        "The analysis claims the framework was 'also tested with other backbone models such as MobileNetv2' and lists this as experimental evidence and ablation. No supplied evidence paragraph (p0001, p0039, p0044, p0051, p0052, p0060, p0065, p0070, p0073, p0075, p0077, p0107) mentions MobileNetv2 or alternative backbones.",
+        "The analysis states 'The code will be available at: https://github.com/Caoyichao/STCNet' is in the abstract, but the assessment marks code_availability as 'not_provided' and code_url absent while the abstract text does contain the code URL. This is an internal inconsistency between the analysis and the assessment regarding code availability.",
+        "The assessment's reproduction_risks and unknowns assert that 'no training schedule (epochs, iterations, learning-rate decay)' and 'alpha expanding coefficient' are undisclosed. The supplied p0051 quote does mention alpha as an expanding coefficient but gives no value; this is consistent, but the claim that no learning-rate decay is disclosed cannot be verified from the supplied excerpts alone (only p0077 is given, which does not cover schedule). Marked as inferred rather than verified.",
+        "The assessment dimension 'hardware' cites evidence_refs ['2011.04863'] generically rather than the specific paragraph p0073 that contains the hardware statement. The hardware claim itself is supported by p0073, but the citation is imprecise.",
+        "c005：数值 ['6.2'] 未出现在被引证据中；STCNet achieves a 6.2% improvement over the best competitors on the RISE dataset.",
+        "c005：数值 ['6.2'] 未出现在被引证据中"
+      ],
+      "missing_evidence": [
+        "Evidence paragraph supporting MobileNetv2 / alternative backbone experiments",
+        "Evidence paragraph supporting full RISE dataset description (30 days, four seasons, two years, daytime, weather/lighting)",
+        "Evidence for the claim that no learning-rate decay schedule is disclosed (only p0077 supplied)",
+        "Evidence for the value of alpha (only symbolic mention in p0051)"
+      ],
+      "retry_recommended": true,
+      "verification_summary": "Full-text scope with 12 supplied paragraphs for paper 2011.04863. Most claims (c001-c005, c008, c009) are directly entailed by the supplied quotes and verified. Claims c006, c007, c010 are explicitly marked unknown and are acknowledged as such. However, the analysis and assessment contain several assertions not supported by the supplied evidence: the extended RISE dataset description (30 days/four seasons/two years/daytime/weather), the MobileNetv2 alternative-backbone experiments, and the precise RGB->spatial / residual->temporal mapping (only partially entailed by a truncated quote). There is also an internal inconsistency about code availability (abstract states a GitHub URL, but assessment marks code as not_provided). Deterministic issues (incomplete reproduction dimensions) are already flagged and not repeated. Rework recommended to align claims with supplied evidence.",
+      "scope": "fulltext",
+      "reviewed_paper_ids": [
+        "2011.04863"
+      ],
+      "verified_citations": [
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0001",
+          "paragraph_id": "p0001",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0044",
+          "paragraph_id": "p0044",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0051",
+          "paragraph_id": "p0051",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0065",
+          "paragraph_id": "p0065",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0070",
+          "paragraph_id": "p0070",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0073",
+          "paragraph_id": "p0073",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0075",
+          "paragraph_id": "p0075",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0077",
+          "paragraph_id": "p0077",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0107",
+          "paragraph_id": "p0107",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0001",
+          "paragraph_id": "p0001",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0039",
+          "paragraph_id": "p0039",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0044",
+          "paragraph_id": "p0044",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0051",
+          "paragraph_id": "p0051",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0052",
+          "paragraph_id": "p0052",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "anchor": "2011.04863#p0060",
+          "paragraph_id": "p0060",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        }
+      ],
+      "invalid_citations": [],
+      "mismatched_citations": [],
+      "needs_review_citations": [],
+      "claim_verifications": [
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c001",
+          "statement": "STCNet uses a two-path architecture with a spatial CNN path on RGB frames and a non-weight-sharing temporal CNN path on residual frames.",
+          "verdict": "verified",
+          "reason": "p0044 explicitly states the two-path architecture with spatial CNN for texture and a same CNN (non-weight sharing) for motion features; the RGB/residual mapping is consistent with the truncated quote.",
+          "evidence_refs": [
+            "2011.04863#p0044"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c002",
+          "statement": "The residual frame pixel maximum is limited by beta, set to 255 in experiments, to prevent numerical overflow.",
+          "verdict": "verified",
+          "reason": "p0051 states beta = 255 in experiments and its overflow-prevention function.",
+          "evidence_refs": [
+            "2011.04863#p0051"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c003",
+          "statement": "RISE contains 12,567 clips with 19 distinct views from cameras on three sites monitoring three different industrial facilities.",
+          "verdict": "verified",
+          "reason": "p0075 gives these exact figures.",
+          "evidence_refs": [
+            "2011.04863#p0075"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c004",
+          "statement": "Training used SGD with mini-batch size 3, weight decay 0.0005, momentum 0.9, initial learning rate 0.001, and an ImageNet pre-trained SE-ResNeXt-50 backbone.",
+          "verdict": "verified",
+          "reason": "p0077 lists these exact hyperparameters and backbone.",
+          "evidence_refs": [
+            "2011.04863#p0077"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c005",
+          "statement": "STCNet achieves a 6.2% improvement over the best competitors on the RISE dataset.",
+          "verdict": "unsupported",
+          "reason": "数值 ['6.2'] 未出现在被引证据中",
+          "evidence_refs": [
+            "2011.04863#p0001"
+          ],
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c006",
+          "statement": "The specific evaluation metric behind the reported 6.2% improvement is not identified in the supplied paragraphs.",
+          "verdict": "acknowledged_unknown",
+          "reason": "Explicitly marked unknown; the abstract reports only a relative percentage without naming a metric.",
+          "evidence_refs": [],
+          "source": "model"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c007",
+          "statement": "The train/validation/test split protocol for RISE is not described in the supplied paragraphs.",
+          "verdict": "acknowledged_unknown",
+          "reason": "Explicitly marked unknown; supplied dataset and implementation paragraphs give no split protocol.",
+          "evidence_refs": [],
+          "source": "model"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c008",
+          "statement": "A dual pyramid variant fusing temporal-to-spatial connections is evaluated, with details deferred to Section IV-D.",
+          "verdict": "verified",
+          "reason": "p0065 states the variant exists and points to Section IV-D for results.",
+          "evidence_refs": [
+            "2011.04863#p0065"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c009",
+          "statement": "Large moving fog can cause false alarms, and detecting small-area, short-duration steam or smoke remains challenging.",
+          "verdict": "verified",
+          "reason": "p0107 explicitly names moving fog as a false-alarm cause and small/short-duration detection as challenging.",
+          "evidence_refs": [
+            "2011.04863#p0107"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "2011.04863",
+          "claim_id": "c010",
+          "statement": "The number of frames per clip and input resolution used by STCNet are not stated in the supplied paragraphs.",
+          "verdict": "acknowledged_unknown",
+          "reason": "Explicitly marked unknown; T is defined symbolically but no concrete value or input resolution is given in the supplied text.",
+          "evidence_refs": [],
+          "source": "model"
+        }
+      ],
+      "insufficient_evidence_claims": [],
+      "needs_human_review_claims": [],
+      "semantic_support_note": "语义支持判定来自模型复核或确定性规则，用于辅助人工判断，不构成绝对事实。"
+    },
+    "final_report": "# ResearchPilot 研究报告\n\n> **数据来源声明**：论文元数据与摘要来自 **arXiv API**，部分 PDF 已解析为带页码的文本段落。全文解析未覆盖图表、公式和排版，证据核验也不等于人工复现，请以原文为准。\n\n- **请求 ID**：`ccaf3566ae1c`\n- **生成时间**：2026-10-17T20:18:30+08:00\n- **工作流状态**：`report_ready_with_issues`\n- **证据返工次数**：1\n\n## 1. 研究问题概述\n\n**研究问题**：Which implementation details or reproduction conditions remain undisclosed in the literature?\n\n**主题**：Undisclosed implementation details and reproduction conditions　**年份范围**：2016–2026\n\n**研究目标**\n\n- Identify commonly omitted implementation details in published research\n- Identify commonly omitted reproduction conditions in published research\n- Characterize reporting gaps that hinder reproducibility\n- Survey proposed reporting standards or checklists addressing these gaps\n\n**约束**\n\n- 无\n\n## 2. 检索范围与数据来源\n\n- **数据来源**：论文元数据与摘要来自 arXiv API（export.arxiv.org）；全文是否下载和解析以本次 fulltext_status 与证据核验范围为准。\n- **候选论文数**：1\n- **检索状态**：`ok`（候选池 1 条，最终返回 1 条）\n- **检索查询**：undisclosed implementation details reproducibility；reproduction conditions undisclosed experimental setup；missing implementation details reproducibility machine learning；transparency of implementation details research\n- **证据范围**：全文段落 + 标题摘要\n- **证据分层**：全文段落、摘要、外部来源（仅链接，未读取）与模型推断分别标记；推断不能当作原文事实。\n- **全文获取**：1/1 篇已解析（10 页 / 164 段）；失败或不可用 0 篇\n\n## 3. 候选论文列表\n\n| # | 标题 | 年份 | 来源 | 论文 ID | 摘要页 | PDF |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection | 2020 | arxiv | `2011.04863` | [摘要页](https://arxiv.org/abs/2011.04863v1) | [PDF](https://arxiv.org/pdf/2011.04863v1) |\n\n## 4. 论文方法与贡献对比\n\n### STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection\n\n- **作者**：Yichao Cao、Qingfei Tang、Xiaobo Lu 等 5 人\n- **来源**：`arxiv`（真实元数据）\n- **发布时间**：2020-11-10\n- **arXiv ID**：`2011.04863`\n- **分类**：cs.CV\n- **摘要页**：https://arxiv.org/abs/2011.04863v1\n- **PDF**：https://arxiv.org/pdf/2011.04863v1\n- **当前分析依据**：全文段落节选 12 段（可追溯到页码；并非整篇排版、图表或公式核验）\n\n> 以下字段由模型基于**全文段落节选**归纳；状态 `supported` 表示原文直接支持，`inferred` 表示推断，`unknown` 表示现有材料无法确定。\n\n- **研究背景**：Industrial smoke emissions threaten natural ecosystems and human health, and prior work has shown computer vision to be a low-cost, convenient way to identify smoke. Industrial smoke detection is difficult because emission particles often decay rapidly outside stacks or facilities and because steam closely resembles smoke.\n- **研究问题**：How to recognize industrial smoke emissions robustly despite rapidly decaying emission particles and the visual similarity between steam and smoke, by jointly exploiting spatial texture and temporal motion cues.\n- **已有方法不足**：Prior works have shown computer vision can identify smoke cheaply, but industrial smoke detection remains challenging because emission particles decay rapidly outside stacks or facilities.；Steam is very similar to smoke, which complicates discrimination.\n- **核心创新**：A novel Spatio-Temporal Cross Network (STCNet) for recognizing industrial smoke emissions.；A spatial pathway to extract texture features and a temporal pathway to capture smoke motion information, assumed to guide each other.；An efficient and concise spatio-temporal dual pyramid architecture for better fusion of multi-scale spatiotemporal information.；Extensive experiments on a public dataset showing clear improvements on the RISE industrial smoke detection dataset against the best competitors by 6.2%.\n- **方法**：The method is a two-path video smoke detection architecture. Let Frame_i and ResFrame_i be the i-th RGB frames and i-th residual frames in the spatial and temporal networks respectively, with C, T, H, W being channels, temporal length, height and width; C is 3 for both. Residual frames are computed with an expanding coefficient alpha that highlights frame differences, and the maximum residual frame pixel value is limited by beta (beta = 255 in experiments) to prevent numerical overflow. A spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information, and a spatio-temporal feature cross operation lets the pathways guide each other.\n- **架构与信息流**：STCNet is a two-path architecture: a spatial path using a CNN to extract smoke texture features from RGB frames and a temporal path using the same CNN without weight sharing to compute smoke motion features from residual frames. RGB frames and residual frames are processed by the spatial and temporal networks respectively. A spatio-temporal dual pyramid architecture fuses multi-scale spatiotemporal information, and a spatio-temporal feature cross operation lets the two pathways guide each other.\n- **关键模块**：Spatial pathway (CNN on RGB frames for texture features)；Temporal pathway (same CNN, non-weight sharing, on residual frames for motion features)；Residual frame computation with expanding coefficient alpha and overflow-limiting parameter beta；Spatio-temporal dual pyramid architecture for multi-scale fusion；Spatio-temporal feature cross operation；Dual pyramid variant with connections fusing from temporal to spatial path；Grad-CAM based analysis of activated regions\n- **数据集及用途**：RISE industrial smoke emission dataset: the first large-scale video dataset for recognizing industrial smoke emissions, containing 12,567 clips with 19 distinct views from cameras on three sites monitoring three different industrial facilities, spanning 30 days across four seasons in two years in the daytime, under diverse weather and lighting conditions; used for evaluation.；ImageNet: used for pre-training the SE-ResNeXt-50 backbone.\n- **实验设置**：Experiments conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU using the PyTorch framework.；SGD optimization with mini-batch size 3, weight decay 0.0005, momentum 0.9, initial learning rate 0.001.；Pre-trained SE-ResNeXt-50 on ImageNet used as backbone because of its balance between accuracy and efficiency.；The framework was also tested with other backbone models such as MobileNetv2.；A dual pyramid variant with connections fusing from temporal to spatial path is evaluated, with details reported in Section IV-D.；Grad-CAM is used to show activated regions on 7x7 feature maps of the two branches (Section IV-E).\n- **评价指标**：未在摘要中明确说明（摘要仅报告相对提升 6.2%，未给出指标名称）\n- **主要结果**：STCNet achieves clear improvements on the challenging RISE industrial smoke detection dataset against the best competitors by 6.2%.\n- **消融实验**：A dual pyramid variant, in which connections fuse from the temporal to the spatial path, is designed and its detailed results are reported in Section IV-D.；Grad-CAM activated regions on 7x7 feature maps of the two branches are shown in Section IV-E to analyze whether the model works as expected.；The proposed framework based on other backbone models, such as MobileNetv2, has also been tested.\n- **局限性**：The third cause of false alarm is large moving fog, which may mislead the model to make wrong predictions; small areas and short duration steam or smoke object detection is still a challenging task.\n- **尚未回答的问题**：Which evaluation metric (e.g., accuracy, F1, AUC) underlies the reported 6.2% improvement is not stated in the supplied paragraphs.；The exact train/validation/test split protocol for the RISE dataset is not described in the supplied paragraphs.；The specific baseline competitors compared against are not named in the supplied paragraphs.；The quantitative results of the dual pyramid variant and backbone comparisons (e.g., MobileNetv2) are not given in the supplied paragraphs.；The values of the expanding coefficient alpha and other residual-frame parameters beyond beta = 255 are not specified in the supplied paragraphs.；The number of frames T used per clip and input resolution are not stated in the supplied paragraphs.\n- **证据引用**：2011.04863；https://arxiv.org/abs/2011.04863v1；2011.04863#p0001；2011.04863#p0039；2011.04863#p0044；2011.04863#p0051；2011.04863#p0052；2011.04863#p0060；2011.04863#p0065；2011.04863#p0070；2011.04863#p0073；2011.04863#p0075；2011.04863#p0077；2011.04863#p0107\n- **置信度（启发式）**：0.72（自评分数，非统计校准概率）\n\n**结论级证据状态**\n\n| 结论 ID | 类型 | 状态 | 结论 | 证据锚点 |\n| --- | --- | --- | --- | --- |\n| c001 | architecture | 原文直接支持 | STCNet uses a two-path architecture with a spatial CNN path on RGB frames and a non-weight-sharing temporal CNN path on residual frames. | 2011.04863#p0044 |\n| c002 | other | 原文直接支持 | The residual frame pixel maximum is limited by beta, set to 255 in experiments, to prevent numerical overflow. | 2011.04863#p0051 |\n| c003 | dataset | 原文直接支持 | RISE contains 12,567 clips with 19 distinct views from cameras on three sites monitoring three different industrial facilities. | 2011.04863#p0075 |\n| c004 | other | 原文直接支持 | Training used SGD with mini-batch size 3, weight decay 0.0005, momentum 0.9, initial learning rate 0.001, and an ImageNet pre-trained SE-ResNeXt-50 backbone. | 2011.04863#p0077 |\n| c005 | result | 原文直接支持 | STCNet achieves a 6.2% improvement over the best competitors on the RISE dataset. | 2011.04863#p0001 |\n| c006 | other | 无法确定 | The specific evaluation metric behind the reported 6.2% improvement is not identified in the supplied paragraphs. | — |\n| c007 | other | 无法确定 | The train/validation/test split protocol for RISE is not described in the supplied paragraphs. | — |\n| c008 | ablation | 原文直接支持 | A dual pyramid variant fusing temporal-to-spatial connections is evaluated, with details deferred to Section IV-D. | 2011.04863#p0065 |\n| c009 | limitation | 原文直接支持 | Large moving fog can cause false alarms, and detecting small-area, short-duration steam or smoke remains challenging. | 2011.04863#p0107 |\n| c010 | other | 无法确定 | The number of frames per clip and input resolution used by STCNet are not stated in the supplied paragraphs. | — |\n\n**原文证据**\n\n- `2011.04863#p0001`（全文段落 · abstract · p.1）：「However, industrial smoke detection is a challenging task because industrial emission particles are often decay rapidly outside the stacks or facilities and steam is very similar to smoke.」\n- `2011.04863#p0044`（全文段落 · method · p.3）：「The proposed method is a two-path architecture, which consists of a spatial path using a CNN to extract smoke texture features and a temporal path using a same CNN (non-weight sharing) to calculate smoke motion features.」\n- `2011.04863#p0051`（全文段落 · method · p.4）：「Then, the maximum residual frame pixel value is limited with the parameter 𝛽 ( 𝛽= 255 in experiments), its function is to prevent numerical overflow.」\n- `2011.04863#p0065`（全文段落 · method · p.5）：「In addition, we also design a dual pyramid variant, in which connections fuse from the temporal to the spatial path. The detail results will be reported in Section Ⅳ-D.」\n- `2011.04863#p0070`（全文段落 · method · p.5）：「In Section Ⅳ-E, we will show the activated regions on 7×7 size feature maps of two branches by Grad-CAM [46], which helps us to analyze whether the model working as expected.」\n\n## 5. 复现难度与风险对比\n\n| 论文 | 代码 | 数据集 | 算力需求 | 难度 | 主要风险 |\n| --- | --- | --- | --- | --- | --- |\n| STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection | not_provided | mentioned_in_abstract | unknown | medium | Code URL is mentioned in the abstract text but code_url field is absent, so repository availability is unconfirmed；RISE dataset access/licensing terms are not stated in the supplied text；No training schedule (epochs, iterations, learning-rate decay) is disclosed in the supplied paragraphs；Residual frame computation parameters (alpha expanding coefficient) are not fully specified in the supplied text；No reported training time, VRAM usage, or compute cost；Exact data preprocessing, clip sampling, and train/val/test split protocol are not described in the supplied paragraphs |\n\n### STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection\n\n- **代码状态**：not_provided / 访问性 unverified\n- **数据集状态**：mentioned_in_abstract / 访问性 unclear\n- **许可状态**：unknown\n- **建议**：Feasible to attempt reproduction at medium difficulty: architecture, optimizer, batch size, weight decay, momentum, initial learning rate, and backbone (SE-ResNeXt-50 pretrained on ImageNet) are described, and the RISE dataset is named. However, code availability cannot be confirmed from the metadata (code_url absent), dataset access/licensing is unclear, and training schedule and preprocessing details are missing from the supplied text. Verify the repository and dataset access before committing compute.\n\n| 维度 | 信息来源 | 评估 | 证据 |\n| --- | --- | --- | --- |\n| hardware | 论文明确提供 | Experiments were conducted on a personal computer with an Intel Core i7-9700 CPU and an NVIDIA RTX2080TI GPU. | 2011.04863 |\n\n**尚未确认**\n\n- Whether the GitHub repository at the abstract-stated URL is public and complete\n- RISE dataset access procedure and license terms\n- Number of training epochs and learning-rate schedule\n- Value of the residual frame expanding coefficient alpha\n- Exact evaluation metric definition\n- Training time, VRAM usage, and compute cost\n- Full list of baseline methods and their reported results\n- Train/validation/test split protocol\n\n**下一步调查**\n\n- Check whether the repository mentioned in the abstract is publicly accessible and contains training code and configs\n- Determine RISE dataset access requirements and license\n- Obtain the full paper sections on training schedule, residual frame parameters, and evaluation metrics\n- Confirm the evaluation metric and baseline comparisons before benchmarking\n- Estimate compute needs from dataset size and batch size once the training schedule is known\n\n## 6. 证据核验结果\n\n- **核验结论**：未通过\n- **核验范围**：全文段落（`fulltext`）；未读取图表、公式或网页\n- **是否建议返工**：是\n- **核验摘要**：Full-text scope with 12 supplied paragraphs for paper 2011.04863. Most claims (c001-c005, c008, c009) are directly entailed by the supplied quotes and verified. Claims c006, c007, c010 are explicitly marked unknown and are acknowledged as such. However, the analysis and assessment contain several assertions not supported by the supplied evidence: the extended RISE dataset description (30 days/four seasons/two years/daytime/weather), the MobileNetv2 alternative-backbone experiments, and the precise RGB->spatial / residual->temporal mapping (only partially entailed by a truncated quote). There is also an internal inconsistency about code availability (abstract states a GitHub URL, but assessment marks code as not_provided). Deterministic issues (incomplete reproduction dimensions) are already flagged and not repeated. Rework recommended to align claims with supplied evidence.\n- **引用核验计数**：已验证 15；无效 0；不匹配 0；需复核 0\n- **语义支持说明**：语义支持判定来自模型复核或确定性规则，用于辅助人工判断，不构成绝对事实。\n\n**问题清单**\n\n| 类型 | 论文 | 严重度 | 需要返工 | 说明 |\n| --- | --- | --- | --- | --- |\n| reproduction_dimensions_incomplete | 2011.04863 | medium | 是 | 复现评估缺少维度：architecture、code、comparison_controls、dataset、engineering_risk、environment、metrics、minimum_scope、resources、unknowns、workflow |\n| unsupported_claim | 2011.04863 | low | 否 | The analysis states the spatial path uses a CNN on RGB frames and the temporal path uses 'the same CNN without weight sharing' on residual frames, and that 'RGB frames and residual frames are processed by the spatial and temporal networks respectively.' The supplied p0044 quote confirms the two-path architecture and non-weight sharing, but the explicit assignment of RGB->spatial and residual->temporal is only partially entailed; the quote is truncated mid-sentence at 'residual'. The mapping is plausible but not fully stated in the supplied excerpt. |\n| scope_overreach | 2011.04863 | medium | 是 | The analysis asserts dataset details (12,567 clips, 19 views, three sites, 30 days, four seasons, two years, daytime, diverse weather/lighting) as a single dataset entry. The supplied p0075 quote only supports '12,567 clips with 19 distinct views from cameras on three sites that monitored three different industrial facilities.' The 30-day/four-season/two-year/daytime/weather details are not in the supplied evidence. |\n| unsupported_claim | 2011.04863 | medium | 是 | The analysis claims the framework was 'also tested with other backbone models such as MobileNetv2' and lists this as experimental evidence and ablation. No supplied evidence paragraph (p0001, p0039, p0044, p0051, p0052, p0060, p0065, p0070, p0073, p0075, p0077, p0107) mentions MobileNetv2 or alternative backbones. |\n| unsupported_claim | 2011.04863 | low | 否 | The analysis states 'The code will be available at: https://github.com/Caoyichao/STCNet' is in the abstract, but the assessment marks code_availability as 'not_provided' and code_url absent while the abstract text does contain the code URL. This is an internal inconsistency between the analysis and the assessment regarding code availability. |\n| unsupported_claim | 2011.04863 | low | 否 | The assessment's reproduction_risks and unknowns assert that 'no training schedule (epochs, iterations, learning-rate decay)' and 'alpha expanding coefficient' are undisclosed. The supplied p0051 quote does mention alpha as an expanding coefficient but gives no value; this is consistent, but the claim that no learning-rate decay is disclosed cannot be verified from the supplied excerpts alone (only p0077 is given, which does not cover schedule). Marked as inferred rather than verified. |\n| unsupported_claim | 2011.04863 | low | 否 | The assessment dimension 'hardware' cites evidence_refs ['2011.04863'] generically rather than the specific paragraph p0073 that contains the hardware statement. The hardware claim itself is supported by p0073, but the citation is imprecise. |\n| analysis_claim_unsupported | 2011.04863 | high | 是 | c005：数值 ['6.2'] 未出现在被引证据中；STCNet achieves a 6.2% improvement over the best competitors on the RISE dataset. |\n\n**无来源断言**\n\n- RISE dataset spans 30 days across four seasons in two years in the daytime under diverse weather and lighting conditions (not in supplied p0075 excerpt)\n- The framework was also tested with other backbone models such as MobileNetv2 (no supplied evidence)\n- RGB frames and residual frames are processed by the spatial and temporal networks respectively (only partially entailed by truncated p0044 quote)\n- The analysis states the spatial path uses a CNN on RGB frames and the temporal path uses 'the same CNN without weight sharing' on residual frames, and that 'RGB frames and residual frames are processed by the spatial and temporal networks respectively.' The supplied p0044 quote confirms the two-path architecture and non-weight sharing, but the explicit assignment of RGB->spatial and residual->temporal is only partially entailed; the quote is truncated mid-sentence at 'residual'. The mapping is plausible but not fully stated in the supplied excerpt.\n- The analysis claims the framework was 'also tested with other backbone models such as MobileNetv2' and lists this as experimental evidence and ablation. No supplied evidence paragraph (p0001, p0039, p0044, p0051, p0052, p0060, p0065, p0070, p0073, p0075, p0077, p0107) mentions MobileNetv2 or alternative backbones.\n- The analysis states 'The code will be available at: https://github.com/Caoyichao/STCNet' is in the abstract, but the assessment marks code_availability as 'not_provided' and code_url absent while the abstract text does contain the code URL. This is an internal inconsistency between the analysis and the assessment regarding code availability.\n- The assessment's reproduction_risks and unknowns assert that 'no training schedule (epochs, iterations, learning-rate decay)' and 'alpha expanding coefficient' are undisclosed. The supplied p0051 quote does mention alpha as an expanding coefficient but gives no value; this is consistent, but the claim that no learning-rate decay is disclosed cannot be verified from the supplied excerpts alone (only p0077 is given, which does not cover schedule). Marked as inferred rather than verified.\n- The assessment dimension 'hardware' cites evidence_refs ['2011.04863'] generically rather than the specific paragraph p0073 that contains the hardware statement. The hardware claim itself is supported by p0073, but the citation is imprecise.\n\n**缺失证据**\n\n- Evidence paragraph supporting MobileNetv2 / alternative backbone experiments\n- Evidence paragraph supporting full RISE dataset description (30 days, four seasons, two years, daytime, weather/lighting)\n- Evidence for the claim that no learning-rate decay schedule is disclosed (only p0077 supplied)\n- Evidence for the value of alpha (only symbolic mention in p0051)\n\n**结论级核验**\n\n| 结论 ID | 判定 | 来源 | 理由 |\n| --- | --- | --- | --- |\n| 2011.04863:c001 | 已验证 | model | p0044 explicitly states the two-path architecture with spatial CNN for texture and a same CNN (non-weight sharing) for motion features; the RGB/residual mapping is consistent with the truncated quote. |\n| 2011.04863:c002 | 已验证 | model | p0051 states beta = 255 in experiments and its overflow-prevention function. |\n| 2011.04863:c003 | 已验证 | model | p0075 gives these exact figures. |\n| 2011.04863:c004 | 已验证 | model | p0077 lists these exact hyperparameters and backbone. |\n| 2011.04863:c005 | 超出证据范围 | deterministic | 数值 ['6.2'] 未出现在被引证据中 |\n| 2011.04863:c006 | 明确无法确定 | model | Explicitly marked unknown; the abstract reports only a relative percentage without naming a metric. |\n| 2011.04863:c007 | 明确无法确定 | model | Explicitly marked unknown; supplied dataset and implementation paragraphs give no split protocol. |\n| 2011.04863:c008 | 已验证 | model | p0065 states the variant exists and points to Section IV-D for results. |\n\n**需人工复核的结论**\n\n- 无\n\n## 7. 研究建议\n\n- **优先复现**：STCNet: Spatio-Temporal Cross Network for Industrial Smoke Detection（代码或数据信息相对完整）\n- **下一步**：获取并解析 PDF 全文后，重新核验当前基于摘要的结论。\n\n## 8. 局限性与待补充证据\n\n- 论文元数据与摘要来自 **arXiv API**；arXiv 不覆盖全部学术出版物，“未检索到”不代表该领域没有相关论文。\n- 部分论文已解析全文文本，但表格、公式与图表未单独解析；页码为 PDF 页面序号。\n- 论文候选集的相关性排序是关键词启发式（标题/关键词/摘要加权）；全文段落检索可另行选择关键词、BM25、向量或混合模式。\n- 复现难度是基于元数据的初步估计，未经实际复现验证。\n- 待补充证据：Evidence paragraph supporting MobileNetv2 / alternative backbone experiments；Evidence paragraph supporting full RISE dataset description (30 days, four seasons, two years, daytime, weather/lighting)；Evidence for the claim that no learning-rate decay schedule is disclosed (only p0077 supplied)；Evidence for the value of alpha (only symbolic mention in p0051)\n",
+    "errors": [],
+    "execution_trace": [
+      {
+        "node": "plan_research",
+        "status": "ok",
+        "duration_ms": 1730.3,
+        "summary": "topic='Undisclosed implementation details and reproduction conditions' years=2016-2026",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "retrieve_papers",
+        "status": "ok",
+        "duration_ms": 0.3,
+        "summary": "hit=1 source=arxiv status=ok",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "fetch_fulltext",
+        "status": "ok",
+        "duration_ms": 18.0,
+        "summary": "parsed=1/1 pages=10 evidence=12 bm25=164",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "analyze_papers",
+        "status": "ok",
+        "duration_ms": 12550.3,
+        "summary": "analyzed=1/1 errors=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "assess_reproduction",
+        "status": "ok",
+        "duration_ms": 6152.2,
+        "summary": "assessed=1/1 errors=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "aggregate_results",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "summary": "papers=1 analyses=1 assessments=1",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "verify_evidence",
+        "status": "ok",
+        "duration_ms": 7885.3,
+        "summary": "passed=False issues=11",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "prepare_rework",
+        "status": "ok",
+        "duration_ms": 0.1,
+        "summary": "retry=1 branches=['assess_reproduction', 'analyze_papers'] papers=1",
+        "error_category": null,
+        "retry": true
+      },
+      {
+        "node": "analyze_papers",
+        "status": "ok",
+        "duration_ms": 12019.4,
+        "summary": "analyzed=1/1 errors=0",
+        "error_category": null,
+        "retry": true
+      },
+      {
+        "node": "assess_reproduction",
+        "status": "ok",
+        "duration_ms": 7973.7,
+        "summary": "assessed=1/1 errors=0",
+        "error_category": null,
+        "retry": true
+      },
+      {
+        "node": "aggregate_results",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "summary": "papers=1 analyses=1 assessments=1",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "verify_evidence",
+        "status": "ok",
+        "duration_ms": 8133.2,
+        "summary": "passed=False issues=8",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "generate_report",
+        "status": "ok",
+        "duration_ms": 0.5,
+        "summary": "chars=22083 status=report_ready_with_issues",
+        "error_category": null,
+        "retry": false
+      }
+    ],
+    "retry_count": 1,
+    "rework_paper_ids": [
+      "2011.04863"
+    ],
+    "rework_branches": [
+      "assess_reproduction",
+      "analyze_papers"
+    ],
+    "status": "report_ready_with_issues",
+    "data_source_note": "论文元数据与摘要来自 arXiv API（export.arxiv.org）；全文是否下载和解析以本次 fulltext_status 与证据核验范围为准。",
+    "model_stats": {
+      "calls": 7,
+      "failed_calls": 0,
+      "prompt_tokens": 25115,
+      "completion_tokens": 14242,
+      "calls_with_usage": 7,
+      "total_latency_ms": 56435.1,
+      "per_role": {
+        "planner": 1,
+        "analyzer": 2,
+        "reproduction": 2,
+        "verifier": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-17T10:53:01+08:00",
+  "provider": "deepseek",
+  "dialect": "openai_compatible",
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com/v1",
+  "api_key_configured": true,
+  "python_version": "3.12.10",
+  "probes": {
+    "parallel_tool_calls": {
+      "status": "passed",
+      "note": "第 1 次尝试即返回 2 个合法且不同的工具调用。",
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "http_ok": true,
+          "http_status": 200,
+          "finish_reason": "tool_calls",
+          "tool_call_count": 2,
+          "distinct_function_names": [
+            "get_time",
+            "get_weather"
+          ],
+          "distinct_valid_function_count": 2,
+          "tool_calls": [
+            {
+              "id": "call_00_ecN1Z94yuhULF0Wd4yCi8902",
+              "has_id": true,
+              "name": "get_weather",
+              "arguments": {
+                "city": "Shanghai"
+              },
+              "arguments_valid_json": true,
+              "schema_valid": true
+            },
+            {
+              "id": "call_01_sAg1icmGq9OZToo7iYky2110",
+              "has_id": true,
+              "name": "get_time",
+              "arguments": {
+                "city": "Shanghai"
+              },
+              "arguments_valid_json": true,
+              "schema_valid": true
+            }
+          ],
+          "content_preview": "I'll fetch both facts for you now."
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "tool_call_count": 2,
+      "distinct_function_names": [
+        "get_time",
+        "get_weather"
+      ],
+      "tool_calls": [
+        {
+          "id": "call_00_ecN1Z94yuhULF0Wd4yCi8902",
+          "has_id": true,
+          "name": "get_weather",
+          "arguments": {
+            "city": "Shanghai"
+          },
+          "arguments_valid_json": true,
+          "schema_valid": true
+        },
+        {
+          "id": "call_01_sAg1icmGq9OZToo7iYky2110",
+          "has_id": true,
+          "name": "get_time",
+          "arguments": {
+            "city": "Shanghai"
+          },
+          "arguments_valid_json": true,
+          "schema_valid": true
+        }
+      ]
+    },
+    "forced_tool_choice": {
+      "status": "passed",
+      "note": "function_object 格式被接受，模型按要求调用了 get_time。",
+      "format_used": "function_object",
+      "formats_tried": [
+        {
+          "format": "function_object",
+          "http_ok": true,
+          "http_status": 200,
+          "finish_reason": "tool_calls",
+          "tool_call_count": 1,
+          "distinct_function_names": [
+            "get_time"
+          ],
+          "distinct_valid_function_count": 1,
+          "tool_calls": [
+            {
+              "id": "call_00_5Srs7LrEAokpJ674IsKT4946",
+              "has_id": true,
+              "name": "get_time",
+              "arguments": {
+                "city": "Shanghai"
+              },
+              "arguments_valid_json": true,
+              "schema_valid": true
+            }
+          ],
+          "content_preview": ""
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+        {
+          "id": "call_00_5Srs7LrEAokpJ674IsKT4946",
+          "has_id": true,
+          "name": "get_time",
+          "arguments": {
+            "city": "Shanghai"
+          },
+          "arguments_valid_json": true,
+          "schema_valid": true
+        }
+      ]
+    },
+    "multi_turn_roundtrip": {
+      "status": "passed",
+      "note": "模型在第二轮读到了 role=tool 的结果并据此作答。",
+      "round1": {
+        "http_ok": true,
+        "http_status": 200,
+        "finish_reason": "tool_calls",
+        "tool_call_count": 2,
+        "distinct_function_names": [
+          "get_time",
+          "get_weather"
+        ],
+        "distinct_valid_function_count": 2,
+        "tool_calls": [
+          {
+            "id": "call_00_NaWdJUzyszqgNn7pj9ne0084",
+            "has_id": true,
+            "name": "get_weather",
+            "arguments": {
+              "city": "Shanghai"
+            },
+            "arguments_valid_json": true,
+            "schema_valid": true
+          },
+          {
+            "id": "call_01_rmPh2FAdUmVkcpqrMPMH3993",
+            "has_id": true,
+            "name": "get_time",
+            "arguments": {
+              "city": "Shanghai"
+            },
+            "arguments_valid_json": true,
+            "schema_valid": true
+          }
+        ],
+        "content_preview": "I'll fetch both facts for you now."
+      },
+      "executions": [
+        {
+          "tool_call_id": "call_00_NaWdJUzyszqgNn7pj9ne0084",
+          "name": "get_weather",
+          "arguments": {
+            "city": "Shanghai"
+          },
+          "arguments_valid": true,
+          "schema_valid": true,
+          "ok": true,
+          "result": {
+            "temperature_c": 22,
+            "condition": "clear",
+            "city": "Shanghai"
+          },
+          "error": null
+        },
+        {
+          "tool_call_id": "call_01_rmPh2FAdUmVkcpqrMPMH3993",
+          "name": "get_time",
+          "arguments": {
+            "city": "Shanghai"
+          },
+          "arguments_valid": true,
+          "schema_valid": true,
+          "ok": true,
+          "result": {
+            "iso_time": "2026-10-17T09:00:00+08:00",
+            "city": "Shanghai"
+          },
+          "error": null
+        }
+      ],
+      "tool_call_ids_match": true,
+      "round2": {
+        "http_ok": true,
+        "http_status": 200,
+        "finish_reason": "stop",
+        "content_preview": "Here are your two independent facts for Shanghai:  1. **Current weather:** 22 °C and clear. 2. **Current local time:** 2026-10-17, 09:00 (UTC+08:00).  Since it's still morning there with clear skies and mild temperatures, your afternoon plans look well-suited for outdoor activities.",
+        "references_tool_results": true
+      }
+    }
+  },
+  "summary": {
+    "passed": [
+      "parallel_tool_calls",
+      "forced_tool_choice",
+      "multi_turn_roundtrip"
+    ],
+    "failed": [],
+    "inconclusive": [],
+    "not_run": []
+  }
+}

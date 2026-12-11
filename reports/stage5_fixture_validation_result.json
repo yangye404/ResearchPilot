@@ -1,0 +1,1172 @@
+{
+  "request_id": "f6cf006636cf",
+  "status": "report_ready",
+  "report_markdown": "# ResearchPilot 研究报告\n\n> **测试夹具声明**：本报告使用 `[TEST FIXTURE ONLY]` 标记的人工测试论文与段落，仅验证 ResearchPilot 的工程流程、证据定位与报告渲染。它不代表真实论文分析质量、真实检索效果或任何学术结论。\n\n- **请求 ID**：`f6cf006636cf`\n- **生成时间**：2026-10-17T19:09:39+08:00\n- **工作流状态**：`report_ready`\n- **证据返工次数**：0\n\n## 1. 研究问题概述\n\n**研究问题**：How does temporal attention affect smoke detection?\n\n**主题**：How does temporal attention affect smoke detection?　**年份范围**：2024–2026\n\n**研究目标**\n\n- 梳理 How does temporal attention affect smoke detection? 的主要方法与证据\n\n**约束**\n\n- 仅使用检索到的论文元数据与摘要\n- 证据核验范围限于标题与摘要，不涉及全文\n- 不引用未提供的外部来源\n\n## 2. 检索范围与数据来源\n\n- **数据来源**：当前检索结果为本地模拟数据集，来源域名 example.invalid 不可解析，不代表任何真实发表文献。\n- **候选论文数**：1\n- **检索状态**：`ok`（候选池 1 条，最终返回 1 条）\n- **检索查询**：How does temporal attention affect smoke detection\n- **证据范围**：全文段落 + 标题摘要\n- **证据分层**：全文段落、摘要、外部来源（仅链接，未读取）与模型推断分别标记；推断不能当作原文事实。\n- **全文获取**：1/1 篇已解析（3 页 / 9 段）；失败或不可用 0 篇\n\n## 3. 候选论文列表\n\n| # | 标题 | 年份 | 来源 | 论文 ID | 摘要页 | PDF |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | [TEST FIXTURE ONLY] Temporal Smoke Detection | 2025 | test_fixture | `stage5-test-only-001` | [摘要页](https://example.invalid/stage5/test-only) | [PDF](https://example.invalid/stage5/test-only.pdf) |\n\n## 4. 论文方法与贡献对比\n\n### [TEST FIXTURE ONLY] Temporal Smoke Detection\n\n- **作者**：Fixture Author\n- **来源**：`test_fixture`（模拟数据）\n- **论文 ID**：`stage5-test-only-001`\n- **摘要页**：https://example.invalid/stage5/test-only\n- **PDF**：https://example.invalid/stage5/test-only.pdf\n- **当前分析依据**：全文段落节选 9 段（可追溯到页码；并非整篇排版、图表或公式核验）\n\n> 以下字段由模型基于**全文段落节选**归纳；状态 `supported` 表示原文直接支持，`inferred` 表示推断，`unknown` 表示现有材料无法确定。\n\n- **研究背景**：Early smoke detection is critical for fire safety, but visual conditions can change rapidly across scenes.\n- **研究问题**：We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.\n- **已有方法不足**：Prior single-frame detectors are limited under low illumination and often miss small distant plumes.\n- **核心创新**：We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.\n- **方法**：We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition. The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.\n- **架构与信息流**：We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition. The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.\n- **关键模块**：We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.；The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.\n- **数据集及用途**：We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.\n- **实验设置**：We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.\n- **评价指标**：accuracy；f1；fps\n- **主要结果**：The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split.；The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported.\n- **消融实验**：An ablation without temporal attention reduces accuracy to 87.2% on the same test split.\n- **局限性**：A limitation is sensitivity to night-time illumination and small distant plumes.\n- **尚未回答的问题**：所选材料明确未报告训练时长或部分实现细节\n- **证据引用**：stage5-test-only-001；https://example.invalid/stage5/test-only；stage5-test-only-001#p0001；stage5-test-only-001#p0004；stage5-test-only-001#p0005；stage5-test-only-001#p0006；stage5-test-only-001#p0007；stage5-test-only-001#p0002；stage5-test-only-001#p0003；stage5-test-only-001#p0008；stage5-test-only-001#p0009\n- **置信度（启发式）**：0.65（自评分数，非统计校准概率）\n\n**结论级证据状态**\n\n| 结论 ID | 类型 | 状态 | 结论 | 证据锚点 |\n| --- | --- | --- | --- | --- |\n| c001 | background | 原文直接支持 | Early smoke detection is critical for fire safety, but visual conditions can change rapidly across scenes. | stage5-test-only-001#p0002 |\n| c002 | problem | 原文直接支持 | We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition. | stage5-test-only-001#p0001 |\n| c003 | prior_limitation | 原文直接支持 | Prior single-frame detectors are limited under low illumination and often miss small distant plumes. | stage5-test-only-001#p0003 |\n| c004 | method | 原文直接支持 | The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames. | stage5-test-only-001#p0004 |\n| c005 | dataset | 原文直接支持 | We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split. | stage5-test-only-001#p0005 |\n| c006 | result | 原文直接支持 | The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split. | stage5-test-only-001#p0006 |\n| c007 | result | 原文直接支持 | The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported. | stage5-test-only-001#p0009 |\n| c008 | ablation | 原文直接支持 | An ablation without temporal attention reduces accuracy to 87.2% on the same test split. | stage5-test-only-001#p0007 |\n| c009 | limitation | 原文直接支持 | A limitation is sensitivity to night-time illumination and small distant plumes. | stage5-test-only-001#p0008 |\n| c010 | metric | 原文直接支持 | Reported metric: accuracy | stage5-test-only-001#p0005 |\n| c011 | metric | 原文直接支持 | Reported metric: f1 | stage5-test-only-001#p0005 |\n| c012 | metric | 原文直接支持 | Reported metric: fps | stage5-test-only-001#p0009 |\n\n**原文证据**\n\n- `stage5-test-only-001#p0001`（全文段落 · abstract · p.1）：「We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.」\n- `stage5-test-only-001#p0004`（全文段落 · method · p.2）：「The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.」\n- `stage5-test-only-001#p0005`（全文段落 · experiments · p.2）：「We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.」\n- `stage5-test-only-001#p0006`（全文段落 · results · p.2）：「The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split.」\n- `stage5-test-only-001#p0007`（全文段落 · results · p.2）：「An ablation without temporal attention reduces accuracy to 87.2% on the same test split.」\n\n## 5. 复现难度与风险对比\n\n| 论文 | 代码 | 数据集 | 算力需求 | 难度 | 主要风险 |\n| --- | --- | --- | --- | --- | --- |\n| [TEST FIXTURE ONLY] Temporal Smoke Detection | not_provided | mentioned_in_abstract | The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported. | hard | 论文未提供代码链接，需要自行实现；代码仓库与数据集的可访问性尚未实际检查 |\n\n### [TEST FIXTURE ONLY] Temporal Smoke Detection\n\n- **代码状态**：not_provided / 访问性 not_checked\n- **数据集状态**：mentioned_in_abstract / 访问性 not_checked\n- **许可状态**：unknown\n- **建议**：建议先补充代码或数据获取信息，再决定是否投入复现。\n\n| 维度 | 信息来源 | 评估 | 证据 |\n| --- | --- | --- | --- |\n| code | 论文明确提供 | 元数据未提供代码仓库链接 | stage5-test-only-001 |\n| dataset | 论文明确提供 | 摘要提及数据集；获取方式与许可尚未确认 | stage5-test-only-001 |\n| environment | 论文明确提供 | The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported. | stage5-test-only-001 |\n| architecture | 论文明确提供 | We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.；The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames. | stage5-test-only-001 |\n| workflow | 论文明确提供 | We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.；The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split. | stage5-test-only-001 |\n| metrics | 论文明确提供 | 可计算指标候选：accuracy、f1、fps | stage5-test-only-001 |\n| hardware | 论文明确提供 | The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported. | stage5-test-only-001 |\n| resources | 估计（非事实） | 未估算具体显存、训练时长或费用；需要实测或作者说明。 | stage5-test-only-001 |\n| engineering_risk | 估计（非事实） | 论文未提供代码链接，需要自行实现；代码仓库与数据集的可访问性尚未实际检查 | stage5-test-only-001 |\n| minimum_scope | 估计（非事实） | 先复现数据加载、模型前向与单一评价指标；暂不扩展到全部实验。 | stage5-test-only-001 |\n| comparison_controls | 估计（非事实） | 比较时需固定数据划分、预处理、评价指标与运行环境。 | stage5-test-only-001 |\n| unknowns | 尚未核实 | 代码可访问性、数据许可、环境版本、训练流程和硬件需求仍待核实。 | — |\n\n**尚未确认**\n\n- 代码仓库是否可访问\n- 数据集获取方式与许可\n- 环境依赖与关键版本\n- 训练、验证、测试流程\n- 硬件、显存与训练时长\n\n**下一步调查**\n\n- 核对代码仓库能否匿名访问及许可\n- 确认数据集下载、申请与许可条款\n- 从全文或仓库补齐环境版本与训练流程\n- 在目标硬件上做最小前向/训练计时\n\n## 6. 证据核验结果\n\n- **核验结论**：通过\n- **核验范围**：全文段落（`fulltext`）；未读取图表、公式或网页\n- **是否建议返工**：否\n- **核验摘要**：离线规则未发现机械错误；语义支持仍需人工复核。\n- **引用核验计数**：已验证 15；无效 0；不匹配 0；需复核 0\n- **语义支持说明**：语义支持判定来自模型复核或确定性规则，用于辅助人工判断，不构成绝对事实。\n\n**问题清单**\n\n_未发现问题。_\n\n**无来源断言**\n\n- 无\n\n**缺失证据**\n\n- 无\n\n**结论级核验**\n\n| 结论 ID | 判定 | 来源 | 理由 |\n| --- | --- | --- | --- |\n| stage5-test-only-001:c001 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c002 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c003 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c004 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c005 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c006 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c007 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c008 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n\n**需人工复核的结论**\n\n- 无\n\n## 7. 研究建议\n\n- **谨慎复现**：[TEST FIXTURE ONLY] Temporal Smoke Detection（存在代码/数据/算力信息缺口）\n- **下一步**：接入真实学术 API 与全文后，重新执行本工作流以替换模拟结论。\n\n## 8. 局限性与待补充证据\n\n- 论文数据为**模拟数据**，不代表真实发表文献。\n- 部分论文已解析全文文本，但表格、公式与图表未单独解析；页码为 PDF 页面序号。\n- 未接入真实学术 API，检索结果不代表领域研究现状。\n- 论文候选集的相关性排序是关键词启发式；全文段落检索可另行选择关键词、BM25、向量或混合模式。\n- 复现难度是基于元数据的启发式判断，未经实际复现验证。\n",
+  "trace": [
+    {
+      "node": "plan_research",
+      "status": "ok",
+      "duration_ms": 0.5,
+      "summary": "topic='How does temporal attention affect smoke detection?' years=2024-2026",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "retrieve_papers",
+      "status": "ok",
+      "duration_ms": 0.2,
+      "summary": "hit=1 source=mock status=ok",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "fetch_fulltext",
+      "status": "ok",
+      "duration_ms": 159.8,
+      "summary": "parsed=1/1 pages=3 evidence=9 bm25=9",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "analyze_papers",
+      "status": "ok",
+      "duration_ms": 0.9,
+      "summary": "analyzed=1/1 errors=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "assess_reproduction",
+      "status": "ok",
+      "duration_ms": 0.9,
+      "summary": "assessed=1/1 errors=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "aggregate_results",
+      "status": "ok",
+      "duration_ms": 0.0,
+      "summary": "papers=1 analyses=1 assessments=1",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "verify_evidence",
+      "status": "ok",
+      "duration_ms": 1.1,
+      "summary": "passed=True issues=0",
+      "error_category": null,
+      "retry": false
+    },
+    {
+      "node": "generate_report",
+      "status": "ok",
+      "duration_ms": 0.2,
+      "summary": "chars=9880 status=report_ready",
+      "error_category": null,
+      "retry": false
+    }
+  ],
+  "errors": [],
+  "model_stats": {
+    "calls": 4,
+    "failed_calls": 0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "calls_with_usage": 0,
+    "total_latency_ms": 0.9,
+    "per_role": {
+      "planner": 1,
+      "analyzer": 1,
+      "reproduction": 1,
+      "verifier": 1
+    }
+  },
+  "state": {
+    "request_id": "f6cf006636cf",
+    "user_query": "How does temporal attention affect smoke detection?",
+    "started_at": 1792235379.3828166,
+    "research_plan": {
+      "research_question": "How does temporal attention affect smoke detection?",
+      "topic": "How does temporal attention affect smoke detection?",
+      "year_from": 2024,
+      "year_to": 2026,
+      "research_goals": [
+        "梳理 How does temporal attention affect smoke detection? 的主要方法与证据"
+      ],
+      "search_queries": [
+        "How does temporal attention affect smoke detection"
+      ],
+      "constraints": [
+        "仅使用检索到的论文元数据与摘要",
+        "证据核验范围限于标题与摘要，不涉及全文",
+        "不引用未提供的外部来源"
+      ]
+    },
+    "papers": [
+      {
+        "paper_id": "stage5-test-only-001",
+        "title": "[TEST FIXTURE ONLY] Temporal Smoke Detection",
+        "authors": [
+          "Fixture Author"
+        ],
+        "year": 2025,
+        "abstract": "We study smoke detection under limited annotation budgets. We propose a lightweight temporal detector and evaluate it on SmokeBench. The abstract does not state software versions or dataset licensing.",
+        "keywords": [
+          "smoke detection",
+          "temporal model"
+        ],
+        "source_url": "https://example.invalid/stage5/test-only",
+        "doi": null,
+        "code_url": null,
+        "is_simulated": true,
+        "source": "test_fixture",
+        "published_date": null,
+        "pdf_url": "https://example.invalid/stage5/test-only.pdf",
+        "categories": []
+      }
+    ],
+    "search_outcome": {
+      "status": "ok",
+      "source": "mock",
+      "queries": [
+        "How does temporal attention affect smoke detection"
+      ],
+      "errors": [],
+      "considered": 1,
+      "returned": 1
+    },
+    "fulltext_status": {
+      "stage5-test-only-001": {
+        "status": "parsed",
+        "page_count": 3,
+        "paragraph_count": 9,
+        "from_cache": false,
+        "parser": "test_fixture",
+        "parser_version": "1",
+        "message": null,
+        "local_path": null
+      }
+    },
+    "evidence_paragraphs": {
+      "stage5-test-only-001": [
+        {
+          "paper_id": "stage5-test-only-001",
+          "paragraph_id": "p0001",
+          "section": "abstract",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "paragraph_id": "p0002",
+          "section": "introduction",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "Early smoke detection is critical for fire safety, but visual conditions can change rapidly across scenes.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "paragraph_id": "p0003",
+          "section": "related_work",
+          "page_start": 1,
+          "page_end": 1,
+          "text": "Prior single-frame detectors are limited under low illumination and often miss small distant plumes.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "paragraph_id": "p0004",
+          "section": "method",
+          "page_start": 2,
+          "page_end": 2,
+          "text": "The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "paragraph_id": "p0005",
+          "section": "experiments",
+          "page_start": 2,
+          "page_end": 2,
+          "text": "We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "paragraph_id": "p0006",
+          "section": "results",
+          "page_start": 2,
+          "page_end": 2,
+          "text": "The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "paragraph_id": "p0007",
+          "section": "results",
+          "page_start": 2,
+          "page_end": 2,
+          "text": "An ablation without temporal attention reduces accuracy to 87.2% on the same test split.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "paragraph_id": "p0008",
+          "section": "discussion",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "A limitation is sensitivity to night-time illumination and small distant plumes.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "paragraph_id": "p0009",
+          "section": "conclusion",
+          "page_start": 3,
+          "page_end": 3,
+          "text": "The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported.",
+          "source_type": "fulltext",
+          "extraction_status": "ok"
+        }
+      ]
+    },
+    "paper_analyses": [
+      {
+        "paper_id": "stage5-test-only-001",
+        "research_background": "Early smoke detection is critical for fire safety, but visual conditions can change rapidly across scenes.",
+        "research_problem": "We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.",
+        "prior_work_limitations": [
+          "Prior single-frame detectors are limited under low illumination and often miss small distant plumes."
+        ],
+        "architecture": "We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition. The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.",
+        "key_components": [
+          "We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.",
+          "The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames."
+        ],
+        "method": "We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition. The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.",
+        "claimed_contributions": [
+          "We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition."
+        ],
+        "datasets": [
+          "We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split."
+        ],
+        "experimental_setup": [
+          "We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split."
+        ],
+        "evaluation_metrics": [
+          "accuracy",
+          "f1",
+          "fps"
+        ],
+        "experimental_evidence": [
+          "The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split.",
+          "The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported."
+        ],
+        "main_results": [
+          "The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split.",
+          "The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported."
+        ],
+        "ablation_studies": [
+          "An ablation without temporal attention reduces accuracy to 87.2% on the same test split."
+        ],
+        "limitations": [
+          "A limitation is sensitivity to night-time illumination and small distant plumes."
+        ],
+        "unanswered_questions": [
+          "所选材料明确未报告训练时长或部分实现细节"
+        ],
+        "evidence_refs": [
+          "stage5-test-only-001",
+          "https://example.invalid/stage5/test-only",
+          "stage5-test-only-001#p0001",
+          "stage5-test-only-001#p0004",
+          "stage5-test-only-001#p0005",
+          "stage5-test-only-001#p0006",
+          "stage5-test-only-001#p0007",
+          "stage5-test-only-001#p0002",
+          "stage5-test-only-001#p0003",
+          "stage5-test-only-001#p0008",
+          "stage5-test-only-001#p0009"
+        ],
+        "confidence": 0.65,
+        "confidence_note": "启发式自评，非统计校准概率",
+        "analysis_basis": "fulltext",
+        "evidence_details": [
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0004",
+            "section": "method",
+            "page_start": 2,
+            "page_end": 2,
+            "quote": "The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0005",
+            "section": "experiments",
+            "page_start": 2,
+            "page_end": 2,
+            "quote": "We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0006",
+            "section": "results",
+            "page_start": 2,
+            "page_end": 2,
+            "quote": "The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0007",
+            "section": "results",
+            "page_start": 2,
+            "page_end": 2,
+            "quote": "An ablation without temporal attention reduces accuracy to 87.2% on the same test split.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0002",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Early smoke detection is critical for fire safety, but visual conditions can change rapidly across scenes.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0003",
+            "section": "related_work",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Prior single-frame detectors are limited under low illumination and often miss small distant plumes.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0008",
+            "section": "discussion",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "A limitation is sensitivity to night-time illumination and small distant plumes.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0009",
+            "section": "conclusion",
+            "page_start": 3,
+            "page_end": 3,
+            "quote": "The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported.",
+            "title": null,
+            "paper_url": null,
+            "pdf_url": null
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "c001",
+            "category": "background",
+            "statement": "Early smoke detection is critical for fire safety, but visual conditions can change rapidly across scenes.",
+            "status": "supported",
+            "evidence_refs": [
+              "stage5-test-only-001#p0002"
+            ],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          },
+          {
+            "claim_id": "c002",
+            "category": "problem",
+            "statement": "We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.",
+            "status": "supported",
+            "evidence_refs": [
+              "stage5-test-only-001#p0001"
+            ],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          },
+          {
+            "claim_id": "c003",
+            "category": "prior_limitation",
+            "statement": "Prior single-frame detectors are limited under low illumination and often miss small distant plumes.",
+            "status": "supported",
+            "evidence_refs": [
+              "stage5-test-only-001#p0003"
+            ],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          },
+          {
+            "claim_id": "c004",
+            "category": "method",
+            "statement": "The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.",
+            "status": "supported",
+            "evidence_refs": [
+              "stage5-test-only-001#p0004"
+            ],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          },
+          {
+            "claim_id": "c005",
+            "category": "dataset",
+            "statement": "We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.",
+            "status": "supported",
+            "evidence_refs": [
+              "stage5-test-only-001#p0005"
+            ],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          },
+          {
+            "claim_id": "c006",
+            "category": "result",
+            "statement": "The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split.",
+            "status": "supported",
+            "evidence_refs": [
+              "stage5-test-only-001#p0006"
+            ],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          },
+          {
+            "claim_id": "c007",
+            "category": "result",
+            "statement": "The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported.",
+            "status": "supported",
+            "evidence_refs": [
+              "stage5-test-only-001#p0009"
+            ],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          },
+          {
+            "claim_id": "c008",
+            "category": "ablation",
+            "statement": "An ablation without temporal attention reduces accuracy to 87.2% on the same test split.",
+            "status": "supported",
+            "evidence_refs": [
+              "stage5-test-only-001#p0007"
+            ],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          },
+          {
+            "claim_id": "c009",
+            "category": "limitation",
+            "statement": "A limitation is sensitivity to night-time illumination and small distant plumes.",
+            "status": "supported",
+            "evidence_refs": [
+              "stage5-test-only-001#p0008"
+            ],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          },
+          {
+            "claim_id": "c010",
+            "category": "metric",
+            "statement": "Reported metric: accuracy",
+            "status": "supported",
+            "evidence_refs": [
+              "stage5-test-only-001#p0005"
+            ],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          },
+          {
+            "claim_id": "c011",
+            "category": "metric",
+            "statement": "Reported metric: f1",
+            "status": "supported",
+            "evidence_refs": [
+              "stage5-test-only-001#p0005"
+            ],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          },
+          {
+            "claim_id": "c012",
+            "category": "metric",
+            "statement": "Reported metric: fps",
+            "status": "supported",
+            "evidence_refs": [
+              "stage5-test-only-001#p0009"
+            ],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          },
+          {
+            "claim_id": "c013",
+            "category": "unanswered",
+            "statement": "所选材料明确未报告训练时长或部分实现细节",
+            "status": "unknown",
+            "evidence_refs": [],
+            "rationale": "由离线规则从提供材料中抽取，仅用于工程流程验证。"
+          }
+        ],
+        "analyzed_paragraph_ids": [
+          "p0001",
+          "p0002",
+          "p0003",
+          "p0004",
+          "p0005",
+          "p0006",
+          "p0007",
+          "p0008",
+          "p0009"
+        ]
+      }
+    ],
+    "reproduction_assessments": [
+      {
+        "paper_id": "stage5-test-only-001",
+        "code_availability": "not_provided",
+        "dataset_availability": "mentioned_in_abstract",
+        "compute_requirements": "The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported.",
+        "estimated_difficulty": "hard",
+        "reproduction_risks": [
+          "论文未提供代码链接，需要自行实现",
+          "代码仓库与数据集的可访问性尚未实际检查"
+        ],
+        "recommendation": "建议先补充代码或数据获取信息，再决定是否投入复现。",
+        "evidence_refs": [
+          "stage5-test-only-001",
+          "https://example.invalid/stage5/test-only"
+        ],
+        "code_access_status": "not_checked",
+        "dataset_access_status": "not_checked",
+        "license_status": "unknown",
+        "dimensions": [
+          {
+            "dimension": "code",
+            "summary": "元数据未提供代码仓库链接",
+            "provenance": "paper",
+            "evidence_refs": [
+              "stage5-test-only-001"
+            ],
+            "notes": [
+              "code_access_status 未经过网络检查"
+            ]
+          },
+          {
+            "dimension": "dataset",
+            "summary": "摘要提及数据集；获取方式与许可尚未确认",
+            "provenance": "paper",
+            "evidence_refs": [
+              "stage5-test-only-001"
+            ],
+            "notes": [
+              "dataset_access_status=not_checked"
+            ]
+          },
+          {
+            "dimension": "environment",
+            "summary": "The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported.",
+            "provenance": "paper",
+            "evidence_refs": [
+              "stage5-test-only-001"
+            ],
+            "notes": []
+          },
+          {
+            "dimension": "architecture",
+            "summary": "We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.；The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.",
+            "provenance": "paper",
+            "evidence_refs": [
+              "stage5-test-only-001"
+            ],
+            "notes": []
+          },
+          {
+            "dimension": "workflow",
+            "summary": "We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.；The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split.",
+            "provenance": "paper",
+            "evidence_refs": [
+              "stage5-test-only-001"
+            ],
+            "notes": []
+          },
+          {
+            "dimension": "metrics",
+            "summary": "可计算指标候选：accuracy、f1、fps",
+            "provenance": "paper",
+            "evidence_refs": [
+              "stage5-test-only-001"
+            ],
+            "notes": []
+          },
+          {
+            "dimension": "hardware",
+            "summary": "The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported.",
+            "provenance": "paper",
+            "evidence_refs": [
+              "stage5-test-only-001"
+            ],
+            "notes": []
+          },
+          {
+            "dimension": "resources",
+            "summary": "未估算具体显存、训练时长或费用；需要实测或作者说明。",
+            "provenance": "estimated",
+            "evidence_refs": [
+              "stage5-test-only-001"
+            ],
+            "notes": [
+              "估计值不代表已验证资源需求"
+            ]
+          },
+          {
+            "dimension": "engineering_risk",
+            "summary": "论文未提供代码链接，需要自行实现；代码仓库与数据集的可访问性尚未实际检查",
+            "provenance": "estimated",
+            "evidence_refs": [
+              "stage5-test-only-001"
+            ],
+            "notes": []
+          },
+          {
+            "dimension": "minimum_scope",
+            "summary": "先复现数据加载、模型前向与单一评价指标；暂不扩展到全部实验。",
+            "provenance": "estimated",
+            "evidence_refs": [
+              "stage5-test-only-001"
+            ],
+            "notes": []
+          },
+          {
+            "dimension": "comparison_controls",
+            "summary": "比较时需固定数据划分、预处理、评价指标与运行环境。",
+            "provenance": "estimated",
+            "evidence_refs": [
+              "stage5-test-only-001"
+            ],
+            "notes": []
+          },
+          {
+            "dimension": "unknowns",
+            "summary": "代码可访问性、数据许可、环境版本、训练流程和硬件需求仍待核实。",
+            "provenance": "unverified",
+            "evidence_refs": [],
+            "notes": []
+          }
+        ],
+        "source_evidence": [
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0001",
+            "section": "abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.",
+            "title": "[TEST FIXTURE ONLY] Temporal Smoke Detection",
+            "paper_url": "https://example.invalid/stage5/test-only",
+            "pdf_url": "https://example.invalid/stage5/test-only.pdf"
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0002",
+            "section": "introduction",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Early smoke detection is critical for fire safety, but visual conditions can change rapidly across scenes.",
+            "title": "[TEST FIXTURE ONLY] Temporal Smoke Detection",
+            "paper_url": "https://example.invalid/stage5/test-only",
+            "pdf_url": "https://example.invalid/stage5/test-only.pdf"
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0003",
+            "section": "related_work",
+            "page_start": 1,
+            "page_end": 1,
+            "quote": "Prior single-frame detectors are limited under low illumination and often miss small distant plumes.",
+            "title": "[TEST FIXTURE ONLY] Temporal Smoke Detection",
+            "paper_url": "https://example.invalid/stage5/test-only",
+            "pdf_url": "https://example.invalid/stage5/test-only.pdf"
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0004",
+            "section": "method",
+            "page_start": 2,
+            "page_end": 2,
+            "quote": "The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.",
+            "title": "[TEST FIXTURE ONLY] Temporal Smoke Detection",
+            "paper_url": "https://example.invalid/stage5/test-only",
+            "pdf_url": "https://example.invalid/stage5/test-only.pdf"
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0005",
+            "section": "experiments",
+            "page_start": 2,
+            "page_end": 2,
+            "quote": "We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.",
+            "title": "[TEST FIXTURE ONLY] Temporal Smoke Detection",
+            "paper_url": "https://example.invalid/stage5/test-only",
+            "pdf_url": "https://example.invalid/stage5/test-only.pdf"
+          },
+          {
+            "paper_id": "stage5-test-only-001",
+            "source_type": "fulltext",
+            "paragraph_id": "p0006",
+            "section": "results",
+            "page_start": 2,
+            "page_end": 2,
+            "quote": "The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split.",
+            "title": "[TEST FIXTURE ONLY] Temporal Smoke Detection",
+            "paper_url": "https://example.invalid/stage5/test-only",
+            "pdf_url": "https://example.invalid/stage5/test-only.pdf"
+          }
+        ],
+        "unknowns": [
+          "代码仓库是否可访问",
+          "数据集获取方式与许可",
+          "环境依赖与关键版本",
+          "训练、验证、测试流程",
+          "硬件、显存与训练时长"
+        ],
+        "next_steps": [
+          "核对代码仓库能否匿名访问及许可",
+          "确认数据集下载、申请与许可条款",
+          "从全文或仓库补齐环境版本与训练流程",
+          "在目标硬件上做最小前向/训练计时"
+        ]
+      }
+    ],
+    "aggregate_summary": {
+      "paper_count": 1,
+      "analysis_count": 1,
+      "assessment_count": 1,
+      "missing_analysis": [],
+      "missing_assessment": [],
+      "rows": [
+        {
+          "paper_id": "stage5-test-only-001",
+          "title": "[TEST FIXTURE ONLY] Temporal Smoke Detection",
+          "year": 2025,
+          "source_url": "https://example.invalid/stage5/test-only",
+          "is_simulated": true,
+          "has_analysis": true,
+          "has_assessment": true,
+          "difficulty": "hard"
+        }
+      ]
+    },
+    "verification_result": {
+      "passed": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "missing_evidence": [],
+      "retry_recommended": false,
+      "verification_summary": "离线规则未发现机械错误；语义支持仍需人工复核。",
+      "scope": "fulltext",
+      "reviewed_paper_ids": [
+        "stage5-test-only-001"
+      ],
+      "verified_citations": [
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0001",
+          "paragraph_id": "p0001",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0004",
+          "paragraph_id": "p0004",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0005",
+          "paragraph_id": "p0005",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0006",
+          "paragraph_id": "p0006",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0007",
+          "paragraph_id": "p0007",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0002",
+          "paragraph_id": "p0002",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0003",
+          "paragraph_id": "p0003",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0008",
+          "paragraph_id": "p0008",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0009",
+          "paragraph_id": "p0009",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0001",
+          "paragraph_id": "p0001",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0002",
+          "paragraph_id": "p0002",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0003",
+          "paragraph_id": "p0003",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0004",
+          "paragraph_id": "p0004",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0005",
+          "paragraph_id": "p0005",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "anchor": "stage5-test-only-001#p0006",
+          "paragraph_id": "p0006",
+          "verdict": "verified",
+          "reason": "段落存在，章节/页码一致，摘录逐字可定位",
+          "source": "deterministic"
+        }
+      ],
+      "invalid_citations": [],
+      "mismatched_citations": [],
+      "needs_review_citations": [],
+      "claim_verifications": [
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c001",
+          "statement": "Early smoke detection is critical for fire safety, but visual conditions can change rapidly across scenes.",
+          "verdict": "verified",
+          "reason": "离线语义规则判断引用与结论直接相关",
+          "evidence_refs": [
+            "stage5-test-only-001#p0002"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c002",
+          "statement": "We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.",
+          "verdict": "verified",
+          "reason": "离线语义规则判断引用与结论直接相关",
+          "evidence_refs": [
+            "stage5-test-only-001#p0001"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c003",
+          "statement": "Prior single-frame detectors are limited under low illumination and often miss small distant plumes.",
+          "verdict": "verified",
+          "reason": "离线语义规则判断引用与结论直接相关",
+          "evidence_refs": [
+            "stage5-test-only-001#p0003"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c004",
+          "statement": "The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.",
+          "verdict": "verified",
+          "reason": "离线语义规则判断引用与结论直接相关",
+          "evidence_refs": [
+            "stage5-test-only-001#p0004"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c005",
+          "statement": "We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.",
+          "verdict": "verified",
+          "reason": "离线语义规则判断引用与结论直接相关",
+          "evidence_refs": [
+            "stage5-test-only-001#p0005"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c006",
+          "statement": "The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split.",
+          "verdict": "verified",
+          "reason": "离线语义规则判断引用与结论直接相关",
+          "evidence_refs": [
+            "stage5-test-only-001#p0006"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c007",
+          "statement": "The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported.",
+          "verdict": "verified",
+          "reason": "离线语义规则判断引用与结论直接相关",
+          "evidence_refs": [
+            "stage5-test-only-001#p0009"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c008",
+          "statement": "An ablation without temporal attention reduces accuracy to 87.2% on the same test split.",
+          "verdict": "verified",
+          "reason": "离线语义规则判断引用与结论直接相关",
+          "evidence_refs": [
+            "stage5-test-only-001#p0007"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c009",
+          "statement": "A limitation is sensitivity to night-time illumination and small distant plumes.",
+          "verdict": "verified",
+          "reason": "离线语义规则判断引用与结论直接相关",
+          "evidence_refs": [
+            "stage5-test-only-001#p0008"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c010",
+          "statement": "Reported metric: accuracy",
+          "verdict": "verified",
+          "reason": "离线语义规则判断引用与结论直接相关",
+          "evidence_refs": [
+            "stage5-test-only-001#p0005"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c011",
+          "statement": "Reported metric: f1",
+          "verdict": "verified",
+          "reason": "离线语义规则判断引用与结论直接相关",
+          "evidence_refs": [
+            "stage5-test-only-001#p0005"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c012",
+          "statement": "Reported metric: fps",
+          "verdict": "verified",
+          "reason": "离线语义规则判断引用与结论直接相关",
+          "evidence_refs": [
+            "stage5-test-only-001#p0009"
+          ],
+          "source": "model"
+        },
+        {
+          "paper_id": "stage5-test-only-001",
+          "claim_id": "c013",
+          "statement": "所选材料明确未报告训练时长或部分实现细节",
+          "verdict": "acknowledged_unknown",
+          "reason": "结论已明确标为无法确定",
+          "evidence_refs": [],
+          "source": "model"
+        }
+      ],
+      "insufficient_evidence_claims": [],
+      "needs_human_review_claims": [],
+      "semantic_support_note": "语义支持判定来自模型复核或确定性规则，用于辅助人工判断，不构成绝对事实。"
+    },
+    "final_report": "# ResearchPilot 研究报告\n\n> **测试夹具声明**：本报告使用 `[TEST FIXTURE ONLY]` 标记的人工测试论文与段落，仅验证 ResearchPilot 的工程流程、证据定位与报告渲染。它不代表真实论文分析质量、真实检索效果或任何学术结论。\n\n- **请求 ID**：`f6cf006636cf`\n- **生成时间**：2026-10-17T19:09:39+08:00\n- **工作流状态**：`report_ready`\n- **证据返工次数**：0\n\n## 1. 研究问题概述\n\n**研究问题**：How does temporal attention affect smoke detection?\n\n**主题**：How does temporal attention affect smoke detection?　**年份范围**：2024–2026\n\n**研究目标**\n\n- 梳理 How does temporal attention affect smoke detection? 的主要方法与证据\n\n**约束**\n\n- 仅使用检索到的论文元数据与摘要\n- 证据核验范围限于标题与摘要，不涉及全文\n- 不引用未提供的外部来源\n\n## 2. 检索范围与数据来源\n\n- **数据来源**：当前检索结果为本地模拟数据集，来源域名 example.invalid 不可解析，不代表任何真实发表文献。\n- **候选论文数**：1\n- **检索状态**：`ok`（候选池 1 条，最终返回 1 条）\n- **检索查询**：How does temporal attention affect smoke detection\n- **证据范围**：全文段落 + 标题摘要\n- **证据分层**：全文段落、摘要、外部来源（仅链接，未读取）与模型推断分别标记；推断不能当作原文事实。\n- **全文获取**：1/1 篇已解析（3 页 / 9 段）；失败或不可用 0 篇\n\n## 3. 候选论文列表\n\n| # | 标题 | 年份 | 来源 | 论文 ID | 摘要页 | PDF |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | [TEST FIXTURE ONLY] Temporal Smoke Detection | 2025 | test_fixture | `stage5-test-only-001` | [摘要页](https://example.invalid/stage5/test-only) | [PDF](https://example.invalid/stage5/test-only.pdf) |\n\n## 4. 论文方法与贡献对比\n\n### [TEST FIXTURE ONLY] Temporal Smoke Detection\n\n- **作者**：Fixture Author\n- **来源**：`test_fixture`（模拟数据）\n- **论文 ID**：`stage5-test-only-001`\n- **摘要页**：https://example.invalid/stage5/test-only\n- **PDF**：https://example.invalid/stage5/test-only.pdf\n- **当前分析依据**：全文段落节选 9 段（可追溯到页码；并非整篇排版、图表或公式核验）\n\n> 以下字段由模型基于**全文段落节选**归纳；状态 `supported` 表示原文直接支持，`inferred` 表示推断，`unknown` 表示现有材料无法确定。\n\n- **研究背景**：Early smoke detection is critical for fire safety, but visual conditions can change rapidly across scenes.\n- **研究问题**：We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.\n- **已有方法不足**：Prior single-frame detectors are limited under low illumination and often miss small distant plumes.\n- **核心创新**：We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.\n- **方法**：We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition. The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.\n- **架构与信息流**：We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition. The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.\n- **关键模块**：We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.；The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.\n- **数据集及用途**：We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.\n- **实验设置**：We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.\n- **评价指标**：accuracy；f1；fps\n- **主要结果**：The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split.；The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported.\n- **消融实验**：An ablation without temporal attention reduces accuracy to 87.2% on the same test split.\n- **局限性**：A limitation is sensitivity to night-time illumination and small distant plumes.\n- **尚未回答的问题**：所选材料明确未报告训练时长或部分实现细节\n- **证据引用**：stage5-test-only-001；https://example.invalid/stage5/test-only；stage5-test-only-001#p0001；stage5-test-only-001#p0004；stage5-test-only-001#p0005；stage5-test-only-001#p0006；stage5-test-only-001#p0007；stage5-test-only-001#p0002；stage5-test-only-001#p0003；stage5-test-only-001#p0008；stage5-test-only-001#p0009\n- **置信度（启发式）**：0.65（自评分数，非统计校准概率）\n\n**结论级证据状态**\n\n| 结论 ID | 类型 | 状态 | 结论 | 证据锚点 |\n| --- | --- | --- | --- | --- |\n| c001 | background | 原文直接支持 | Early smoke detection is critical for fire safety, but visual conditions can change rapidly across scenes. | stage5-test-only-001#p0002 |\n| c002 | problem | 原文直接支持 | We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition. | stage5-test-only-001#p0001 |\n| c003 | prior_limitation | 原文直接支持 | Prior single-frame detectors are limited under low illumination and often miss small distant plumes. | stage5-test-only-001#p0003 |\n| c004 | method | 原文直接支持 | The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames. | stage5-test-only-001#p0004 |\n| c005 | dataset | 原文直接支持 | We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split. | stage5-test-only-001#p0005 |\n| c006 | result | 原文直接支持 | The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split. | stage5-test-only-001#p0006 |\n| c007 | result | 原文直接支持 | The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported. | stage5-test-only-001#p0009 |\n| c008 | ablation | 原文直接支持 | An ablation without temporal attention reduces accuracy to 87.2% on the same test split. | stage5-test-only-001#p0007 |\n| c009 | limitation | 原文直接支持 | A limitation is sensitivity to night-time illumination and small distant plumes. | stage5-test-only-001#p0008 |\n| c010 | metric | 原文直接支持 | Reported metric: accuracy | stage5-test-only-001#p0005 |\n| c011 | metric | 原文直接支持 | Reported metric: f1 | stage5-test-only-001#p0005 |\n| c012 | metric | 原文直接支持 | Reported metric: fps | stage5-test-only-001#p0009 |\n\n**原文证据**\n\n- `stage5-test-only-001#p0001`（全文段落 · abstract · p.1）：「We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.」\n- `stage5-test-only-001#p0004`（全文段落 · method · p.2）：「The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames.」\n- `stage5-test-only-001#p0005`（全文段落 · experiments · p.2）：「We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.」\n- `stage5-test-only-001#p0006`（全文段落 · results · p.2）：「The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split.」\n- `stage5-test-only-001#p0007`（全文段落 · results · p.2）：「An ablation without temporal attention reduces accuracy to 87.2% on the same test split.」\n\n## 5. 复现难度与风险对比\n\n| 论文 | 代码 | 数据集 | 算力需求 | 难度 | 主要风险 |\n| --- | --- | --- | --- | --- | --- |\n| [TEST FIXTURE ONLY] Temporal Smoke Detection | not_provided | mentioned_in_abstract | The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported. | hard | 论文未提供代码链接，需要自行实现；代码仓库与数据集的可访问性尚未实际检查 |\n\n### [TEST FIXTURE ONLY] Temporal Smoke Detection\n\n- **代码状态**：not_provided / 访问性 not_checked\n- **数据集状态**：mentioned_in_abstract / 访问性 not_checked\n- **许可状态**：unknown\n- **建议**：建议先补充代码或数据获取信息，再决定是否投入复现。\n\n| 维度 | 信息来源 | 评估 | 证据 |\n| --- | --- | --- | --- |\n| code | 论文明确提供 | 元数据未提供代码仓库链接 | stage5-test-only-001 |\n| dataset | 论文明确提供 | 摘要提及数据集；获取方式与许可尚未确认 | stage5-test-only-001 |\n| environment | 论文明确提供 | The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported. | stage5-test-only-001 |\n| architecture | 论文明确提供 | We study smoke detection under limited annotation budgets and propose a lightweight temporal detector for early wildfire smoke recognition.；The architecture combines a MobileNetV3 encoder with a temporal attention module that aggregates three consecutive frames. | stage5-test-only-001 |\n| workflow | 论文明确提供 | We evaluate on SmokeBench using accuracy and F1, with a fixed 70/15/15 train/validation/test split.；The model reports 93.5% accuracy and 0.91 F1 on the SmokeBench test split. | stage5-test-only-001 |\n| metrics | 论文明确提供 | 可计算指标候选：accuracy、f1、fps | stage5-test-only-001 |\n| hardware | 论文明确提供 | The system runs at 42 FPS on a single GPU, but training duration and software versions are not reported. | stage5-test-only-001 |\n| resources | 估计（非事实） | 未估算具体显存、训练时长或费用；需要实测或作者说明。 | stage5-test-only-001 |\n| engineering_risk | 估计（非事实） | 论文未提供代码链接，需要自行实现；代码仓库与数据集的可访问性尚未实际检查 | stage5-test-only-001 |\n| minimum_scope | 估计（非事实） | 先复现数据加载、模型前向与单一评价指标；暂不扩展到全部实验。 | stage5-test-only-001 |\n| comparison_controls | 估计（非事实） | 比较时需固定数据划分、预处理、评价指标与运行环境。 | stage5-test-only-001 |\n| unknowns | 尚未核实 | 代码可访问性、数据许可、环境版本、训练流程和硬件需求仍待核实。 | — |\n\n**尚未确认**\n\n- 代码仓库是否可访问\n- 数据集获取方式与许可\n- 环境依赖与关键版本\n- 训练、验证、测试流程\n- 硬件、显存与训练时长\n\n**下一步调查**\n\n- 核对代码仓库能否匿名访问及许可\n- 确认数据集下载、申请与许可条款\n- 从全文或仓库补齐环境版本与训练流程\n- 在目标硬件上做最小前向/训练计时\n\n## 6. 证据核验结果\n\n- **核验结论**：通过\n- **核验范围**：全文段落（`fulltext`）；未读取图表、公式或网页\n- **是否建议返工**：否\n- **核验摘要**：离线规则未发现机械错误；语义支持仍需人工复核。\n- **引用核验计数**：已验证 15；无效 0；不匹配 0；需复核 0\n- **语义支持说明**：语义支持判定来自模型复核或确定性规则，用于辅助人工判断，不构成绝对事实。\n\n**问题清单**\n\n_未发现问题。_\n\n**无来源断言**\n\n- 无\n\n**缺失证据**\n\n- 无\n\n**结论级核验**\n\n| 结论 ID | 判定 | 来源 | 理由 |\n| --- | --- | --- | --- |\n| stage5-test-only-001:c001 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c002 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c003 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c004 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c005 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c006 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c007 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n| stage5-test-only-001:c008 | 已验证 | model | 离线语义规则判断引用与结论直接相关 |\n\n**需人工复核的结论**\n\n- 无\n\n## 7. 研究建议\n\n- **谨慎复现**：[TEST FIXTURE ONLY] Temporal Smoke Detection（存在代码/数据/算力信息缺口）\n- **下一步**：接入真实学术 API 与全文后，重新执行本工作流以替换模拟结论。\n\n## 8. 局限性与待补充证据\n\n- 论文数据为**模拟数据**，不代表真实发表文献。\n- 部分论文已解析全文文本，但表格、公式与图表未单独解析；页码为 PDF 页面序号。\n- 未接入真实学术 API，检索结果不代表领域研究现状。\n- 论文候选集的相关性排序是关键词启发式；全文段落检索可另行选择关键词、BM25、向量或混合模式。\n- 复现难度是基于元数据的启发式判断，未经实际复现验证。\n",
+    "errors": [],
+    "execution_trace": [
+      {
+        "node": "plan_research",
+        "status": "ok",
+        "duration_ms": 0.5,
+        "summary": "topic='How does temporal attention affect smoke detection?' years=2024-2026",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "retrieve_papers",
+        "status": "ok",
+        "duration_ms": 0.2,
+        "summary": "hit=1 source=mock status=ok",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "fetch_fulltext",
+        "status": "ok",
+        "duration_ms": 159.8,
+        "summary": "parsed=1/1 pages=3 evidence=9 bm25=9",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "analyze_papers",
+        "status": "ok",
+        "duration_ms": 0.9,
+        "summary": "analyzed=1/1 errors=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "assess_reproduction",
+        "status": "ok",
+        "duration_ms": 0.9,
+        "summary": "assessed=1/1 errors=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "aggregate_results",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "summary": "papers=1 analyses=1 assessments=1",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "verify_evidence",
+        "status": "ok",
+        "duration_ms": 1.1,
+        "summary": "passed=True issues=0",
+        "error_category": null,
+        "retry": false
+      },
+      {
+        "node": "generate_report",
+        "status": "ok",
+        "duration_ms": 0.2,
+        "summary": "chars=9880 status=report_ready",
+        "error_category": null,
+        "retry": false
+      }
+    ],
+    "retry_count": 0,
+    "rework_paper_ids": [],
+    "rework_branches": [],
+    "status": "report_ready",
+    "data_source_note": "当前检索结果为本地模拟数据集，来源域名 example.invalid 不可解析，不代表任何真实发表文献。",
+    "model_stats": {
+      "calls": 4,
+      "failed_calls": 0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "calls_with_usage": 0,
+      "total_latency_ms": 0.9,
+      "per_role": {
+        "planner": 1,
+        "analyzer": 1,
+        "reproduction": 1,
+        "verifier": 1
+      }
+    }
+  }
+}
