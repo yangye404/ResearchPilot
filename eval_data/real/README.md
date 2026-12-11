@@ -32,13 +32,12 @@ python -m researchpilot real-run `
 许可状态（无法确认时为 `unknown`）、失败阶段与诊断信息。`real-run` 固定该论文，
 逐条运行 `queries.jsonl` 中的问题。
 
-`real-run` 会生成两份独立记录：
+`real-run` 默认直接生成报告，只做自动核验。报告保留每条结论的核验状态，自动规则
+和模型辅助核验的结果会写入 `machine_verification.json`，人工复核状态为
+`not_requested`。
 
-* `machine_verification.json`：自动规则与模型辅助核验；
-* `human_review.pending.json`：待人工填写的复核模板，默认 `review_status=pending`。
-
-只有人工填写 `citations_exist`、`citations_support_claims`、`human_judgment`
-等字段后，才形成人工复核记录。自动核验不能被称为人工验证。
+只有加上 `--human-review`，才会额外生成待填写的 `human_review.pending.json`，
+模板的 `review_status` 为 `pending`。报告和自动核验结果照常生成，模板可在报告生成后填写。
 
 ## 手工数据集流程
 
