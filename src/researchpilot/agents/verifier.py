@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Sequence
-from typing import Any
+from typing import Any, get_args
 
 from pydantic import ValidationError
 
@@ -25,11 +25,13 @@ from researchpilot.retrieval import tokenize
 from researchpilot.schemas import (
     AnalysisClaim,
     CitationVerification,
+    ClaimVerdict,
     ClaimVerification,
     EvidenceRef,
     Paper,
     PaperAnalysis,
     ReproductionAssessment,
+    ReproductionDimension,
     VerificationIssue,
     VerificationResult,
 )
@@ -53,11 +55,11 @@ VERIFICATION_SCHEMA = """{
     "paper_id": "string",
     "claim_id": "string",
     "statement": "string",
-    "verdict": "one documented claim verdict",
+    "verdict": "VERDICT",
     "reason": "string",
     "evidence_refs": ["string"]
   }]
-}"""
+}""".replace("VERDICT", " | ".join(get_args(ClaimVerdict)))
 
 VERIFIER_INSTRUCTION = (
     "You verify whether the supplied analyses and reproduction assessments are supported "
@@ -66,6 +68,12 @@ VERIFIER_INSTRUCTION = (
     "Never claim to have checked a website, a figure or a table you were not given. "
     "If verification_scope is 'abstract_only', do not imply full-text verification. "
     "Agreement between agents is NOT evidence; only the supplied material counts. "
+    "Return exactly one claim_verifications entry per claim with the original paper_id "
+    "and claim_id. A bare paper_id cites paper.abstract, not a partial PDF abstract. "
+    "For paragraph anchors use only matching evidence_details, considering all excerpts "
+    "for that anchor. Check numbers and context against the cited sources only. "
+    "Distinguish the authors' reported results from independent validation of them. "
+    "Never overturn deterministic_claim_failures. "
     "Check every supplied claim. A citation that is locatable is not automatically semantic "
     "support: set verdict='verified' only when the cited text directly entails the claim. "
     "Use 'inferred' claims as needs_human_review unless the supplied evidence states them; "
@@ -75,7 +83,7 @@ VERIFIER_INSTRUCTION = (
     "deterministic_issues. Set scope to the supplied verification_scope."
 )
 
-_NUMBER = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.])")
+_NUMBER = re.compile(r"(?<![a-zA-Z0-9_.])\d+(?:\.\d+)?(?![a-zA-Z0-9_]|\.\d)")
 _METRIC_NAME = (
     r"(accuracy|precision|recall|f1(?:-score)?|iou|fps|map|auc|bleu|rouge(?:-l)?|"
     r"psnr|ssim|wer|cer)"
@@ -225,10 +233,8 @@ def _citation_verification(
                 verdict="mismatched",
                 reason=f"章节记录 {ref.section!r} 与段落实际章节 {paragraph.section!r} 不一致",
             )
-        if (
-            ref.page_start is not None
-            and ref.page_end is not None
-            and (ref.page_start, ref.page_end) != (paragraph.page_start, paragraph.page_end)
+        if (ref.page_start is not None and ref.page_start != paragraph.page_start) or (
+            ref.page_end is not None and ref.page_end != paragraph.page_end
         ):
             return CitationVerification(
                 paper_id=paper.paper_id,
@@ -329,41 +335,44 @@ def _evidence_text_for_claim(
     analysis: PaperAnalysis,
     fulltext: FullTextService | None,
 ) -> tuple[str, list[str]]:
-    details_by_anchor = {detail.anchor(): detail for detail in analysis.evidence_details}
+    details_by_anchor: dict[str, list[EvidenceRef]] = {}
+    for detail in analysis.evidence_details:
+        details_by_anchor.setdefault(detail.anchor(), []).append(detail)
     fragments: list[str] = []
     problems: list[str] = []
     for ref in claim.evidence_refs:
         if ref.startswith(f"{paper.paper_id}#"):
-            detail = details_by_anchor.get(ref)
-            if detail is None:
+            details = details_by_anchor.get(ref)
+            if not details:
                 problems.append(f"缺少与 {ref} 对应的结构化证据")
                 continue
-            paragraph = (
-                fulltext.paragraph(paper.paper_id, detail.paragraph_id)
-                if fulltext and detail.paragraph_id
-                else None
-            )
-            if paragraph is None:
-                problems.append(f"段落 {detail.paragraph_id or '<empty>'} 不存在")
-                continue
-            if not detail.quote or not quote_matches(detail.quote, paragraph.text):
-                problems.append(f"{ref} 的摘录与原文不一致")
-                continue
-            fragments.append(detail.quote)
+            for detail in details:
+                if (
+                    analysis.analyzed_paragraph_ids
+                    and detail.paragraph_id not in analysis.analyzed_paragraph_ids
+                ):
+                    problems.append(f"{ref} 不在本次分析提供的段落中")
+                    continue
+                check = _citation_verification(detail, paper, fulltext)
+                if detail.source_type != "fulltext" or check.verdict != "verified":
+                    problems.append(f"{ref} 的全文引用无效：{check.reason}")
+                else:
+                    fragments.append(detail.quote or "")
             continue
 
         if ref == paper.paper_id:
+            for detail in details_by_anchor.get(ref, []):
+                if detail.source_type == "abstract":
+                    check = _citation_verification(detail, paper, fulltext)
+                    if check.verdict != "verified":
+                        problems.append(f"{ref} 的摘要引用无效：{check.reason}")
             fragments.append(paper.abstract or paper.title)
             continue
         if ref in {paper.source_url, paper.doi, paper.code_url}:
             problems.append(f"{ref} 只是来源链接，不能直接支持结论")
             continue
 
-        detail = details_by_anchor.get(ref)
-        if detail is not None:
-            fragments.append(detail.quote or "")
-        else:
-            problems.append(f"证据引用 {ref} 不存在于当前材料")
+        problems.append(f"证据引用 {ref} 不存在于当前材料")
     return "\n".join(fragment for fragment in fragments if fragment), problems
 
 
@@ -423,8 +432,9 @@ def _claim_check(
             evidence_refs=claim.evidence_refs,
         )
 
+    evidence_numbers = set(_NUMBER.findall(evidence))
     missing_numbers = [
-        number for number in _NUMBER.findall(claim.statement) if number not in evidence
+        number for number in _NUMBER.findall(claim.statement) if number not in evidence_numbers
     ]
     if missing_numbers:
         return ClaimVerification(
@@ -432,7 +442,15 @@ def _claim_check(
             claim_id=claim.claim_id,
             statement=claim.statement,
             verdict="unsupported",
-            reason=f"数值 {missing_numbers[:3]} 未出现在被引证据中",
+            unsupported_numbers=missing_numbers,
+            reason=(
+                f"数值 {missing_numbers[:3]} 未出现在被引证据中"
+                + (
+                    f"；请核对完整摘要（{paper.paper_id}）及其适用条件"
+                    if set(missing_numbers) <= set(_NUMBER.findall(paper.abstract))
+                    else ""
+                )
+            ),
             evidence_refs=claim.evidence_refs,
         )
 
@@ -598,7 +616,10 @@ def _reproduction_issues(
             VerificationIssue(
                 issue_type="reproduction_unsupported_reference",
                 paper_id=paper.paper_id,
-                description=f"{paper.title} 的复现评估引用了未提供的来源",
+                description=(
+                    f"复现评估顶层引用无效：{sorted(refs - allowed)[:2]}。"
+                    f"请使用论文 ID {paper.paper_id}，将具体段落锚点放在对应维度中。"
+                )[:1000],
                 severity="high",
                 requires_rework=True,
                 source="deterministic",
@@ -669,20 +690,7 @@ def _reproduction_issues(
         )
 
     dimensions = {item.dimension for item in assessment.dimensions}
-    required = {
-        "code",
-        "dataset",
-        "environment",
-        "architecture",
-        "workflow",
-        "metrics",
-        "hardware",
-        "resources",
-        "engineering_risk",
-        "minimum_scope",
-        "comparison_controls",
-        "unknowns",
-    }
+    required = set(get_args(ReproductionDimension))
     if dimensions and required - dimensions:
         issues.append(
             VerificationIssue(
@@ -695,7 +703,22 @@ def _reproduction_issues(
             )
         )
 
+    anchors = {ref.anchor() for ref in assessment.source_evidence if ref.source_type == "fulltext"}
     for item in assessment.dimensions:
+        invalid = set(item.evidence_refs) - allowed - anchors
+        if invalid:
+            issues.append(
+                VerificationIssue(
+                    issue_type="reproduction_unsupported_reference",
+                    paper_id=paper.paper_id,
+                    description=f"维度 {item.dimension} 的引用缺少对应材料：{sorted(invalid)[:2]}"[
+                        :1000
+                    ],
+                    severity="high",
+                    requires_rework=True,
+                    source="deterministic",
+                )
+            )
         if item.provenance in _CONFIRMED_PROVENANCE and not item.evidence_refs:
             issues.append(
                 VerificationIssue(
@@ -919,6 +942,8 @@ def _claim_issue(item: ClaimVerification) -> VerificationIssue | None:
     if item.verdict not in mapping:
         return None
     issue_type, severity, rework = mapping[item.verdict]
+    if item.verdict == "unsupported" and item.unsupported_numbers:
+        issue_type = "analysis_claim_unsupported_numeric"
     return VerificationIssue(
         issue_type=issue_type,
         paper_id=item.paper_id,
@@ -1051,16 +1076,7 @@ def _parse_model_result(
         if (
             paper_id not in paper_ids
             or source_claim is None
-            or verdict
-            not in {
-                "verified",
-                "invalid_citation",
-                "mismatched",
-                "insufficient_evidence",
-                "unsupported",
-                "needs_human_review",
-                "acknowledged_unknown",
-            }
+            or verdict not in get_args(ClaimVerdict)
         ):
             continue
         if source_claim.status == "unknown":
@@ -1133,6 +1149,11 @@ class EvidenceVerifier:
                     "assessments": [item.model_dump(mode="json") for item in assessments],
                     "deterministic_issues": [
                         issue.model_dump(mode="json") for issue in deterministic
+                    ],
+                    "deterministic_claim_failures": [
+                        item.model_dump(mode="json")
+                        for item in claim_checks
+                        if item.verdict not in {"needs_human_review", "acknowledged_unknown"}
                     ],
                     "deterministic_citations": [item.model_dump(mode="json") for item in citations],
                     "reviewed_paper_ids": [paper.paper_id for paper in papers],

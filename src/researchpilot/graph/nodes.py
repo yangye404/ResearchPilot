@@ -467,6 +467,17 @@ class ResearchNodes:
             errors=[*index_errors, *selection_errors],
         )
 
+    @staticmethod
+    def _rework_feedback(state: ResearchState, paper_id: str) -> list[str]:
+        if state.get("status") != "rework":
+            return []
+        verification = state.get("verification_result") or {}
+        return [
+            f"{issue['issue_type']}: {issue['description']}"
+            for issue in verification.get("issues", [])
+            if issue.get("requires_rework") and issue.get("paper_id") in (None, paper_id)
+        ][:12]
+
     async def analyze_papers(self, state: ResearchState) -> dict[str, Any]:
         started = time.perf_counter()
         retry = state.get("status") == "rework"
@@ -481,7 +492,12 @@ class ResearchNodes:
                     paragraphs = await self._paragraphs_for(
                         paper.paper_id, plan_arg.research_question
                     )
-                return await self.deps.analyzer.analyze(plan_arg, paper, fulltext=paragraphs)
+                return await self.deps.analyzer.analyze(
+                    plan_arg,
+                    paper,
+                    fulltext=paragraphs,
+                    rework_feedback=self._rework_feedback(state, paper.paper_id),
+                )
 
             analyses, errors = await self._map_papers("analyze_papers", plan, papers, analyze_one)
         except Exception as exc:
@@ -517,7 +533,12 @@ class ResearchNodes:
                     paragraphs = await self._paragraphs_for(
                         paper.paper_id, plan_arg.research_question
                     )
-                return await self.deps.reproduction.assess(plan_arg, paper, fulltext=paragraphs)
+                return await self.deps.reproduction.assess(
+                    plan_arg,
+                    paper,
+                    fulltext=paragraphs,
+                    rework_feedback=self._rework_feedback(state, paper.paper_id),
+                )
 
             assessments, errors = await self._map_papers(
                 "assess_reproduction", plan, papers, assess_one

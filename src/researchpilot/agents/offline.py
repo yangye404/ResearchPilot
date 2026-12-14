@@ -425,9 +425,9 @@ def _analysis(payload: dict[str, Any]) -> dict[str, Any]:
                 "section": item.get("section"),
                 "page_start": item.get("page_start"),
                 "page_end": item.get("page_end"),
-                "quote": str(item.get("text", ""))[:300],
+                "quote": str(item.get("text", ""))[:1500],
             }
-            for item in ordered[:10]
+            for item in ordered
         ],
         "claims": claims[:30],
         "analyzed_paragraph_ids": [
@@ -633,11 +633,11 @@ def _verification(payload: dict[str, Any]) -> dict[str, Any]:
     for analysis in payload.get("analyses") or []:
         paper_id = str(analysis.get("paper_id") or "")
         paper = papers.get(paper_id) or {}
-        details = {
-            f"{paper_id}#{detail.get('paragraph_id')}": detail
-            for detail in analysis.get("evidence_details") or []
-            if detail.get("paragraph_id")
-        }
+        details: dict[str, list[str]] = {}
+        for detail in analysis.get("evidence_details") or []:
+            if detail.get("paragraph_id"):
+                anchor = f"{paper_id}#{detail['paragraph_id']}"
+                details.setdefault(anchor, []).append(str(detail.get("quote") or ""))
         for claim in analysis.get("claims") or []:
             status = str(claim.get("status") or "")
             claim_id = str(claim.get("claim_id") or "")
@@ -664,7 +664,7 @@ def _verification(payload: dict[str, Any]) -> dict[str, Any]:
                 else:
                     evidence = " ".join(
                         str(
-                            details.get(ref, {}).get("quote")
+                            " ".join(details.get(ref, []))
                             or (paper.get("abstract") if ref == paper_id else "")
                         )
                         for ref in refs

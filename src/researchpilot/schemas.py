@@ -199,7 +199,7 @@ class EvidenceRef(BaseModel):
     section: str | None = None
     page_start: int | None = Field(default=None, ge=1)
     page_end: int | None = Field(default=None, ge=1)
-    quote: str | None = Field(default=None, max_length=600)
+    quote: str | None = Field(default=None, max_length=1500)
     title: str | None = None
     paper_url: str | None = None
     pdf_url: str | None = None
@@ -264,11 +264,11 @@ class PaperAnalysis(BaseModel):
     ablation_studies: list[str] = Field(default_factory=list, max_length=10)
     limitations: list[str] = Field(default_factory=list, max_length=10)
     unanswered_questions: list[str] = Field(default_factory=list, max_length=10)
-    evidence_refs: list[str] = Field(default_factory=list, max_length=20)
+    evidence_refs: list[str] = Field(default_factory=list, max_length=64)
     confidence: float = Field(ge=0.0, le=1.0)
     confidence_note: str = "启发式自评，非统计校准概率"
     analysis_basis: Literal["abstract", "fulltext"] = "abstract"
-    evidence_details: list[EvidenceRef] = Field(default_factory=list, max_length=10)
+    evidence_details: list[EvidenceRef] = Field(default_factory=list, max_length=64)
     claims: list[AnalysisClaim] = Field(default_factory=list, max_length=30)
     analyzed_paragraph_ids: list[str] = Field(default_factory=list, max_length=30)
 
@@ -306,7 +306,7 @@ class ReproductionAssessment(BaseModel):
     ] = "not_checked"
     license_status: Literal["stated", "unclear", "unknown", "restricted"] = "unknown"
     dimensions: list[ReproductionItem] = Field(default_factory=list, max_length=16)
-    source_evidence: list[EvidenceRef] = Field(default_factory=list, max_length=10)
+    source_evidence: list[EvidenceRef] = Field(default_factory=list, max_length=30)
     unknowns: list[str] = Field(default_factory=list, max_length=10)
     next_steps: list[str] = Field(default_factory=list, max_length=10)
 
@@ -349,6 +349,7 @@ class ClaimVerification(BaseModel):
     reason: str = Field(min_length=1, max_length=1000)
     evidence_refs: list[str] = Field(default_factory=list, max_length=10)
     source: Literal["deterministic", "model"] = "deterministic"
+    unsupported_numbers: list[str] = Field(default_factory=list)
 
 
 class VerificationResult(BaseModel):
@@ -367,10 +368,10 @@ class VerificationResult(BaseModel):
     verification_summary: str = Field(min_length=1, max_length=1500)
     scope: Literal["abstract_only", "fulltext", "mixed"] = "abstract_only"
     reviewed_paper_ids: list[str] = Field(default_factory=list)
-    verified_citations: list[CitationVerification] = Field(default_factory=list, max_length=50)
-    invalid_citations: list[CitationVerification] = Field(default_factory=list, max_length=50)
-    mismatched_citations: list[CitationVerification] = Field(default_factory=list, max_length=50)
-    needs_review_citations: list[CitationVerification] = Field(default_factory=list, max_length=50)
+    verified_citations: list[CitationVerification] = Field(default_factory=list)
+    invalid_citations: list[CitationVerification] = Field(default_factory=list)
+    mismatched_citations: list[CitationVerification] = Field(default_factory=list)
+    needs_review_citations: list[CitationVerification] = Field(default_factory=list)
     claim_verifications: list[ClaimVerification] = Field(default_factory=list, max_length=60)
     insufficient_evidence_claims: list[str] = Field(default_factory=list, max_length=30)
     needs_human_review_claims: list[str] = Field(default_factory=list, max_length=100)

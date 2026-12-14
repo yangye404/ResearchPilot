@@ -2,21 +2,26 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, get_args
 
 from pydantic import ValidationError
 
 from researchpilot.agents.model import AgentError, AgentRole, ModelGateway, ModelRequest
 from researchpilot.schemas import (
     AnalysisClaim,
+    ClaimCategory,
     EvidenceRef,
     Paper,
     PaperAnalysis,
     PaperParagraph,
     ReproductionAssessment,
+    ReproductionDimension,
     ReproductionItem,
     ResearchPlan,
 )
+
+_PARAGRAPH_LIMIT = 1500
+_DIMENSIONS = get_args(ReproductionDimension)
 
 ANALYSIS_SCHEMA = """{
   "paper_id": "string, must equal the supplied paper_id",
@@ -35,27 +40,18 @@ ANALYSIS_SCHEMA = """{
   "ablation_studies": ["string; ablation settings and conclusions"],
   "limitations": ["string; use '未在摘要中明确说明' when absent"],
   "unanswered_questions": ["string; questions the available material cannot answer"],
-  "evidence_refs": ["string; only paper_id, source_url or doi from the input"],
+  "evidence_refs": ["paragraph anchors for all factual fields, or paper_id for the abstract"],
   "confidence": "number 0.0-1.0, heuristic only",
   "analysis_basis": "abstract | fulltext",
-  "evidence_details": [{
-    "paper_id": "string",
-    "source_type": "fulltext | abstract | metadata | inference",
-    "paragraph_id": "p0003 (fulltext only)",
-    "section": "method",
-    "page_start": 4,
-    "page_end": 4,
-    "quote": "verbatim text copied from the supplied paragraph"
-  }],
   "claims": [{
     "claim_id": "c001",
-    "category": "one documented claim category",
+    "category": "CATEGORY",
     "statement": "one important conclusion",
     "status": "supported | inferred | unknown",
-    "evidence_refs": ["paper_id#paragraph_id for fulltext, or paper_id/source_url"],
+    "evidence_refs": ["exact anchor for a supplied paragraph, or paper_id for the abstract"],
     "rationale": "why the evidence supports or only motivates this status"
   }]
-}"""
+}""".replace("CATEGORY", " | ".join(get_args(ClaimCategory)))
 
 ANALYZER_INSTRUCTION = (
     "You are a paper analysis agent. Use ONLY the supplied paper metadata, abstract, and "
@@ -67,12 +63,18 @@ ANALYZER_INSTRUCTION = (
     "'未提供（摘要中未说明实验设置或结果）' instead of guessing. "
     "Do not present your own inference as a direct statement from the paper. "
     "confidence is a heuristic self-assessment, not a calibrated probability. "
-    "evidence_refs must only contain values taken from paper_id, source_url or doi, "
-    "or paragraph anchors written as paper_id#paragraph_id. "
-    "If fulltext_paragraphs are supplied, set analysis_basis='fulltext' and copy "
-    "quotes verbatim from those paragraphs; never paraphrase inside a quote. "
-    "For every evidence detail, copy paragraph_id, section, page_start and page_end "
-    "exactly from the supplied paragraph metadata; never infer or rewrite section labels. "
+    "Cite exact anchor values from fulltext_paragraphs. The application attaches verbatim "
+    "text and page metadata locally. Do not generate evidence_details yourself. "
+    "The full paper.abstract is a separate source: cite the bare paper_id when using it, "
+    "even when a shorter PDF paragraph is labeled abstract. Never cite a URL as evidence. "
+    "For each number, cite the exact source containing it. Preserve the reported unit, "
+    "baseline and conditions, and do not guess missing ones. Do not decode flattened "
+    "table superscripts into dimensions. Keep each claim atomic. Include the anchors "
+    "supporting narrative details in top-level evidence_refs too. "
+    "State when a reported result is from the abstract only, and say which details "
+    "the supplied material leaves unknown rather than claiming absence from the paper. "
+    "If rework_feedback is present, correct the specific gaps from the supplied sources, "
+    "retaining supported information. The feedback itself is not evidence. "
     "If no fulltext_paragraphs are supplied, set analysis_basis='abstract' and do not "
     "claim to have read the full paper. Every supported claim must cite concrete evidence; "
     "use status='inferred' for a reasoned inference and status='unknown' when the material "
@@ -87,12 +89,12 @@ REPRODUCTION_SCHEMA = """{
   "estimated_difficulty": "easy | medium | hard | unknown",
   "reproduction_risks": ["string"],
   "recommendation": "string",
-  "evidence_refs": ["string; only paper_id, source_url, doi or code_url from the input"],
+  "evidence_refs": ["the bare paper_id only"],
   "code_access_status": "not_checked | unverified | reachable | unreachable",
   "dataset_access_status": "not_checked | available | requires_request | restricted | unclear",
   "license_status": "stated | unclear | unknown | restricted",
   "dimensions": [{
-    "dimension": "one of the twelve documented reproduction dimensions",
+    "dimension": "DIMENSION",
     "summary": "string",
     "provenance": "paper | external_source | estimated | unverified",
     "evidence_refs": ["string"],
@@ -100,7 +102,7 @@ REPRODUCTION_SCHEMA = """{
   }],
   "unknowns": ["string"],
   "next_steps": ["string"]
-}"""
+}""".replace("DIMENSION", " | ".join(_DIMENSIONS))
 
 REPRODUCTION_INSTRUCTION = (
     "You assess reproducibility of a paper using ONLY the supplied metadata, abstract, and "
@@ -111,6 +113,13 @@ REPRODUCTION_INSTRUCTION = (
     "Base code availability strictly on whether code_url is present. "
     "Never invent a repository URL, GPU model, dataset link, training time or cost. "
     "If the abstract does not state compute requirements, use 'unknown'. "
+    "Return exactly twelve dimensions, each of these exact keys once: "
+    + ", ".join(_DIMENSIONS)
+    + ". Use unverified for missing information and specify what is missing. "
+    "Use the bare paper_id for the abstract or the supplied anchor for a paragraph "
+    "in each dimension. Top-level evidence_refs must be [paper_id] only. "
+    "Do not use URLs, bare paragraph numbers or field names as evidence. "
+    "Correct any rework_feedback using only source evidence. "
     "For each dimension, mark provenance as paper | external_source | estimated | unverified. "
     "Do not label an estimate or an unchecked link as a confirmed fact. "
     "evidence_refs must only contain values present in the input."
@@ -158,13 +167,7 @@ def _is_placeholder(text: str) -> bool:
     return not lowered or lowered.startswith(_PLACEHOLDER_PREFIXES)
 
 
-def _normalize_claims(
-    values: Any,
-    *,
-    paper: Paper,
-    evidence_details: list[EvidenceRef],
-    had_fulltext: bool,
-) -> list[AnalysisClaim]:
+def _normalize_claims(values: Any) -> list[AnalysisClaim]:
     if not isinstance(values, list):
         return []
     claims: list[AnalysisClaim] = []
@@ -180,22 +183,7 @@ def _normalize_claims(
         if status not in {"supported", "inferred", "unknown"}:
             status = "inferred"
         category = str(item.get("category") or "other").strip().lower()
-        if category not in {
-            "background",
-            "problem",
-            "prior_limitation",
-            "innovation",
-            "method",
-            "architecture",
-            "dataset",
-            "experiment_setup",
-            "metric",
-            "result",
-            "ablation",
-            "limitation",
-            "unanswered",
-            "other",
-        }:
+        if category not in get_args(ClaimCategory):
             category = "other"
         refs = _as_str_list(item.get("evidence_refs"), limit=10)
         if status == "unknown":
@@ -219,9 +207,7 @@ def _normalize_claims(
         seen.add(statement)
         if len(claims) >= 30:
             break
-    if claims:
-        return claims
-    return []
+    return claims
 
 
 def _derive_legacy_claims(
@@ -231,9 +217,9 @@ def _derive_legacy_claims(
     evidence_details: list[EvidenceRef],
     had_fulltext: bool,
 ) -> list[AnalysisClaim]:
-    refs = [detail.anchor() for detail in evidence_details if detail.source_type == "fulltext"] or [
-        paper.paper_id
-    ]
+    refs = [detail.anchor() for detail in evidence_details if detail.source_type == "fulltext"][
+        :10
+    ] or [paper.paper_id]
     quotes = [
         detail.quote.strip()
         for detail in evidence_details
@@ -284,6 +270,52 @@ def _derive_legacy_claims(
     return claims
 
 
+def _paragraph_evidence(paper: Paper, paragraph: PaperParagraph) -> EvidenceRef:
+    return EvidenceRef(
+        paper_id=paper.paper_id,
+        source_type="fulltext",
+        paragraph_id=paragraph.paragraph_id,
+        section=paragraph.section,
+        page_start=paragraph.page_start,
+        page_end=paragraph.page_end,
+        quote=paragraph.text[:_PARAGRAPH_LIMIT],
+        title=paper.title,
+        paper_url=paper.source_url or None,
+        pdf_url=paper.pdf_url,
+    )
+
+
+def _analysis_payload(
+    plan: ResearchPlan,
+    paper: Paper,
+    paragraphs: list[PaperParagraph],
+    rework_feedback: list[str] | None,
+) -> dict[str, Any]:
+    """分析和复现评估共享同一份原文范围与引用锚点。"""
+    if any(p.paper_id != paper.paper_id for p in paragraphs):
+        raise AnalysisValidationError("全文段落与当前论文 ID 不匹配")
+    payload: dict[str, Any] = {
+        "research_plan": plan.model_dump(mode="json"),
+        "paper": paper.model_dump(mode="json"),
+        "analysis_scope": "fulltext" if paragraphs else "abstract",
+    }
+    if rework_feedback:
+        payload["rework_feedback"] = rework_feedback
+    if paragraphs:
+        payload["fulltext_paragraphs"] = [
+            {
+                "paragraph_id": paragraph.paragraph_id,
+                "section": paragraph.section,
+                "page_start": paragraph.page_start,
+                "page_end": paragraph.page_end,
+                "anchor": f"{paper.paper_id}#{paragraph.paragraph_id}",
+                "text": paragraph.text[:_PARAGRAPH_LIMIT],
+            }
+            for paragraph in paragraphs
+        ]
+    return payload
+
+
 class PaperAnalysisAgent:
     """单篇论文分析。"""
 
@@ -296,24 +328,10 @@ class PaperAnalysisAgent:
         paper: Paper,
         *,
         fulltext: list[PaperParagraph] | None = None,
+        rework_feedback: list[str] | None = None,
     ) -> PaperAnalysis:
         paragraphs = list(fulltext or [])
-        payload: dict[str, Any] = {
-            "research_plan": plan.model_dump(mode="json"),
-            "paper": paper.model_dump(mode="json"),
-            "analysis_scope": "fulltext" if paragraphs else "abstract",
-        }
-        if paragraphs:
-            payload["fulltext_paragraphs"] = [
-                {
-                    "paragraph_id": paragraph.paragraph_id,
-                    "section": paragraph.section,
-                    "page_start": paragraph.page_start,
-                    "page_end": paragraph.page_end,
-                    "text": paragraph.text[:1500],
-                }
-                for paragraph in paragraphs
-            ]
+        payload = _analysis_payload(plan, paper, paragraphs, rework_feedback)
         response = await self._gateway.generate(
             ModelRequest(
                 role=AgentRole.ANALYZER,
@@ -327,7 +345,7 @@ class PaperAnalysisAgent:
             response.data,
             paper,
             had_fulltext=bool(paragraphs),
-            paragraph_ids=[paragraph.paragraph_id for paragraph in paragraphs],
+            paragraphs=paragraphs,
         )
 
     @staticmethod
@@ -336,7 +354,7 @@ class PaperAnalysisAgent:
         paper: Paper,
         *,
         had_fulltext: bool = False,
-        paragraph_ids: list[str] | None = None,
+        paragraphs: list[PaperParagraph] | None = None,
     ) -> PaperAnalysis:
         data = dict(raw)
         data["paper_id"] = paper.paper_id
@@ -364,9 +382,9 @@ class PaperAnalysisAgent:
             "ablation_studies",
             "limitations",
             "unanswered_questions",
-            "evidence_refs",
         ):
             data[field] = _as_str_list(data.get(field), limit=10)
+        data["evidence_refs"] = _as_str_list(data.get("evidence_refs"), limit=34)
         try:
             confidence = float(data.get("confidence", 0.5))
         except (TypeError, ValueError):
@@ -384,35 +402,55 @@ class PaperAnalysisAgent:
         for item in data.get("evidence_details") or []:
             if not isinstance(item, dict):
                 continue
-            candidate = {**item, "paper_id": paper.paper_id}
+            candidate = {"paper_id": paper.paper_id, **item}
             try:
                 details.append(EvidenceRef.model_validate(candidate))
-            except ValidationError:
-                continue
-        data["evidence_details"] = details[:10]
-        for detail in data["evidence_details"]:
+            except ValidationError as exc:
+                raise AnalysisValidationError(f"{paper.paper_id} 的证据格式无效") from exc
+        for detail in details:
             if detail.paragraph_id:
                 anchor = detail.anchor()
                 if anchor not in data["evidence_refs"]:
                     data["evidence_refs"].append(anchor)
-        data["claims"] = _normalize_claims(
-            data.get("claims"),
-            paper=paper,
-            evidence_details=data["evidence_details"],
-            had_fulltext=had_fulltext,
-        )
+        data["claims"] = _normalize_claims(data.get("claims"))
         if not data["claims"]:
             data["claims"] = _derive_legacy_claims(
                 data,
                 paper=paper,
-                evidence_details=data["evidence_details"],
+                evidence_details=details,
                 had_fulltext=had_fulltext,
             )
         for claim in data["claims"]:
             for ref in claim.evidence_refs:
                 if ref not in data["evidence_refs"]:
                     data["evidence_refs"].append(ref)
-        data["analyzed_paragraph_ids"] = list(paragraph_ids or [])
+        # Only resolve anchors against the exact context sent to the model.
+        # Preserve explicit quotes (including bad ones) for the verifier.
+        supplied = list(paragraphs or [])
+        data["analyzed_paragraph_ids"] = [p.paragraph_id for p in supplied]
+        cited = set(data["evidence_refs"])
+        existing = {detail.anchor() for detail in details}
+        missing = cited - existing
+        for paragraph in supplied:
+            anchor = f"{paper.paper_id}#{paragraph.paragraph_id}"
+            if paragraph.paper_id == paper.paper_id and anchor in missing:
+                details.append(_paragraph_evidence(paper, paragraph))
+        if (
+            had_fulltext
+            and paper.abstract
+            and paper.paper_id not in existing
+            and any(paper.paper_id in claim.evidence_refs for claim in data["claims"])
+        ):
+            for start in range(0, len(paper.abstract), _PARAGRAPH_LIMIT):
+                details.append(
+                    EvidenceRef(
+                        paper_id=paper.paper_id,
+                        source_type="abstract",
+                        quote=paper.abstract[start : start + _PARAGRAPH_LIMIT],
+                        paper_url=paper.source_url or None,
+                    )
+                )
+        data["evidence_details"] = details
         try:
             return PaperAnalysis.model_validate(data)
         except ValidationError as exc:
@@ -433,24 +471,10 @@ class ReproductionAgent:
         paper: Paper,
         *,
         fulltext: list[PaperParagraph] | None = None,
+        rework_feedback: list[str] | None = None,
     ) -> ReproductionAssessment:
         paragraphs = list(fulltext or [])
-        payload: dict[str, Any] = {
-            "research_plan": plan.model_dump(mode="json"),
-            "paper": paper.model_dump(mode="json"),
-            "analysis_scope": "fulltext" if paragraphs else "abstract",
-        }
-        if paragraphs:
-            payload["fulltext_paragraphs"] = [
-                {
-                    "paragraph_id": paragraph.paragraph_id,
-                    "section": paragraph.section,
-                    "page_start": paragraph.page_start,
-                    "page_end": paragraph.page_end,
-                    "text": paragraph.text[:1500],
-                }
-                for paragraph in paragraphs
-            ]
+        payload = _analysis_payload(plan, paper, paragraphs, rework_feedback)
         response = await self._gateway.generate(
             ModelRequest(
                 role=AgentRole.REPRODUCTION,
@@ -525,20 +549,7 @@ class ReproductionAgent:
             if not isinstance(item, dict):
                 continue
             dimension = str(item.get("dimension") or "").strip().lower()
-            if dimension not in {
-                "code",
-                "dataset",
-                "environment",
-                "architecture",
-                "workflow",
-                "metrics",
-                "hardware",
-                "resources",
-                "engineering_risk",
-                "minimum_scope",
-                "comparison_controls",
-                "unknowns",
-            }:
+            if dimension not in _DIMENSIONS:
                 continue
             if dimension in seen_dimensions:
                 continue
@@ -560,23 +571,13 @@ class ReproductionAgent:
                 )
             )
             seen_dimensions.add(dimension)
-        source_evidence: list[EvidenceRef] = []
-        for paragraph in list(fulltext or [])[:6]:
-            source_evidence.append(
-                EvidenceRef(
-                    paper_id=paper.paper_id,
-                    source_type="fulltext",
-                    paragraph_id=paragraph.paragraph_id,
-                    section=paragraph.section,
-                    page_start=paragraph.page_start,
-                    page_end=paragraph.page_end,
-                    quote=paragraph.text[:300],
-                    title=paper.title,
-                    paper_url=paper.source_url or None,
-                    pdf_url=paper.pdf_url,
-                )
-            )
-        data["source_evidence"] = source_evidence
+        cited = {ref for item in dimensions for ref in item.evidence_refs}
+        data["source_evidence"] = [
+            _paragraph_evidence(paper, paragraph)
+            for paragraph in fulltext or []
+            if paragraph.paper_id == paper.paper_id
+            and f"{paper.paper_id}#{paragraph.paragraph_id}" in cited
+        ]
         if not dimensions:
             dimensions = _derive_reproduction_dimensions(data, paper)
         data["dimensions"] = dimensions

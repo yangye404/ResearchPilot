@@ -8,7 +8,7 @@ import os
 import httpx
 
 from research_helpers import HookedModel
-from researchpilot.agents.analyzers import ReproductionAgent
+from researchpilot.agents.analyzers import PaperAnalysisAgent, ReproductionAgent
 from researchpilot.agents.model import ModelGateway, ModelOutputError
 from researchpilot.agents.offline import OfflineResearchModel
 from researchpilot.agents.verifier import (
@@ -238,6 +238,146 @@ def test_overreach_and_unsupported_numbers_are_rejected():
     assert "超出" in overreach_checks[0].reason
     assert numeric_checks[0].verdict == "unsupported"
     assert "99.9" in numeric_checks[0].reason
+
+
+async def test_analysis_resolves_only_supplied_anchors_and_keeps_late_evidence():
+    paragraph = TEST_PARAGRAPHS[5]
+    ref = f"{FIXTURE_PAPER_ID}#{paragraph.paragraph_id}"
+    early = TEST_PARAGRAPHS[0]
+    details = [
+        {
+            "paper_id": FIXTURE_PAPER_ID,
+            "source_type": "fulltext",
+            "paragraph_id": early.paragraph_id,
+            "quote": word,
+        }
+        for word in early.text.split()[:11]
+    ]
+    payload = {
+        "evidence_details": details,
+        "claims": [
+            {"statement": paragraph.text, "status": "supported", "evidence_refs": [ref]},
+            {
+                "statement": "Ablation study",
+                "status": "supported",
+                "evidence_refs": [f"{FIXTURE_PAPER_ID}#p0007"],
+            },
+        ],
+    }
+    model = HookedModel(hooks={"analyzer": lambda _: payload})
+    analysis = await PaperAnalysisAgent(ModelGateway(model)).analyze(
+        PLAN, TEST_PAPER, fulltext=[early, paragraph]
+    )
+    assert model.requests[0].payload["fulltext_paragraphs"][1]["anchor"] == ref
+    assert len(analysis.evidence_details) == 12
+    assert analysis.evidence_details[-1].quote == paragraph.text
+    assert analysis.evidence_details[-1].page_start == 2
+    service = build_fixture_fulltext()
+    service.prepare([TEST_PAPER])
+    first, second = collect_claim_verifications([TEST_PAPER], [analysis], service)
+    assert first.verdict == "needs_human_review"
+    # The paragraph exists in the PDF, but was not supplied to the analyzer.
+    assert second.verdict == "invalid_citation"
+
+
+def test_shared_anchor_uses_all_quotes_without_overwriting_or_hiding_bad_ones():
+    service = build_fixture_fulltext()
+    service.prepare([TEST_PAPER])
+    first = EvidenceRef(
+        paper_id=FIXTURE_PAPER_ID,
+        source_type="fulltext",
+        paragraph_id="p0006",
+        quote="The model reports 93.5% accuracy",
+    )
+    second = first.model_copy(update={"quote": "0.91 F1 on the SmokeBench test split."})
+    claim = AnalysisClaim(
+        claim_id="c001",
+        category="result",
+        status="supported",
+        statement="The model reports 93.5% accuracy and 0.91 F1.",
+        evidence_refs=[first.anchor()],
+    )
+    for details in ([first, second], [second, first]):
+        checks = collect_claim_verifications(
+            [TEST_PAPER], [_analysis(details=details, claims=[claim])], service
+        )
+        assert checks[0].verdict == "needs_human_review"
+    for update in ({"quote": "invented"}, {"section": "method"}, {"page_start": 9}):
+        broken = first.model_copy(update=update)
+        analysis = _analysis(details=[broken, second], claims=[claim])
+        assert collect_claim_verifications([TEST_PAPER], [analysis], service)[0].verdict == (
+            "invalid_citation"
+        )
+
+
+def test_number_in_abstract_never_rescues_wrong_paragraph_or_partial_numeric_match():
+    paper = TEST_PAPER.model_copy(update={"abstract": "The accuracy gain is 3.5%."})
+    service = build_fixture_fulltext()
+    service.prepare([paper])
+    claim = AnalysisClaim(
+        claim_id="c001",
+        category="result",
+        status="supported",
+        statement=paper.abstract,
+        evidence_refs=[f"{paper.paper_id}#p0006"],
+    )
+    # p0006 contains 93.5%, not 3.5%.
+    analysis = PaperAnalysisAgent._validate(
+        {"claims": [claim.model_dump()]}, paper, had_fulltext=True, paragraphs=TEST_PARAGRAPHS
+    )
+    check = collect_claim_verifications([paper], [analysis], service)[0]
+    assert check.verdict == "unsupported"
+    assert "完整摘要" in check.reason
+    assert check.unsupported_numbers == ["3.5"]
+    merged = merge_verification(
+        VerificationResult(passed=True, verification_summary="ok"),
+        [],
+        claim_verifications=[check],
+        analyses=[analysis],
+    )
+    assert not merged.passed
+    assert merged.issues[0].issue_type == "analysis_claim_unsupported_numeric"
+    claim.evidence_refs = [paper.paper_id]
+    corrected = PaperAnalysisAgent._validate(
+        {"claims": [claim.model_dump()]}, paper, had_fulltext=True, paragraphs=TEST_PARAGRAPHS
+    )
+    assert corrected.evidence_details[0].source_type == "abstract"
+    assert corrected.evidence_details[0].quote == paper.abstract
+    assert collect_claim_verifications([paper], [corrected], service)[0].verdict == (
+        "needs_human_review"
+    )
+
+
+async def test_reproduction_uses_cited_paragraphs_and_flags_incomplete_dimensions():
+    ref = f"{FIXTURE_PAPER_ID}#p0007"
+    raw = {
+        "dimensions": [
+            {
+                "dimension": "workflow",
+                "summary": "Ablation",
+                "provenance": "paper",
+                "evidence_refs": [ref],
+            },
+            {
+                "dimension": "hardware",
+                "summary": "GPU",
+                "provenance": "paper",
+                "evidence_refs": [f"{FIXTURE_PAPER_ID}#p9999"],
+            },
+        ],
+        "evidence_refs": [FIXTURE_PAPER_ID, TEST_PAPER.pdf_url],
+    }
+    model = HookedModel(hooks={"reproduction": lambda _: raw})
+    assessment = await ReproductionAgent(ModelGateway(model)).assess(
+        PLAN, TEST_PAPER, fulltext=TEST_PARAGRAPHS
+    )
+    assert "comparison_controls" in model.requests[0].response_schema
+    assert [detail.anchor() for detail in assessment.source_evidence] == [ref]
+    service = build_fixture_fulltext()
+    service.prepare([TEST_PAPER])
+    issues = collect_deterministic_issues([TEST_PAPER], [], [assessment], service)
+    assert any(issue.issue_type == "reproduction_dimensions_incomplete" for issue in issues)
+    assert sum(issue.issue_type == "reproduction_unsupported_reference" for issue in issues) == 2
 
 
 def test_conflicting_result_values_require_human_review():

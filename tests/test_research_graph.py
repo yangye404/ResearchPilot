@@ -95,6 +95,13 @@ async def test_verification_failure_triggers_rework():
     assert "prepare_rework" in result.node_names
     assert result.state["retry_count"] == 1
     assert result.status == "report_ready_with_issues"
+    requests = [r for r in model.requests if r.role == "analyzer"]
+    retries = [r for r in requests if "rework_feedback" in r.payload]
+    assert len(retries) == 1
+    assert retries[0].payload["paper"]["paper_id"] == result.state["papers"][0]["paper_id"]
+    assert retries[0].payload["rework_feedback"] == [
+        "analysis_unsupported_numeric_claim: 测试注入：需要返工的证据缺口"
+    ]
 
 
 async def test_retry_cap_stops_the_loop():
