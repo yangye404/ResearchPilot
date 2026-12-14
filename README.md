@@ -6,24 +6,24 @@ ResearchPilot 是一款支持逐条核对证据的论文研究工具。输入研
 
 ## Web 界面预览
 
-以下截图来自一次[离线试跑](#在浏览器中使用)。在研究工作台输入“视频烟雾检测有哪些方法，复现时需要哪些条件？”，选择 Mock、Offline 和 Keyword，无需 API Key 即可体验完整流程。
+**STCNet 如何利用时空特征检测工业烟雾？** 以下四张截图来自同一次 [Web 研究任务](#分析真实论文)。工作台从 arXiv 检索到 [Cao 等人的 STCNet 论文](https://arxiv.org/abs/2011.04863v1)，用 BM25 选取全文段落，并在 Live 模式下调用 DeepSeek（`deepseek-chat`）分析和核验证据。
 
-![研究工作台中的视频烟雾检测问题、论文来源、工作流模式和检索选项](docs/screenshots/workbench.png)
+![研究工作台按英文题名查找 STCNet，论文来源为 arXiv，模型模式为 Live，段落检索为 BM25](docs/screenshots/workbench.png)
 
 <details>
 <summary>展开查看论文浏览、研究结果和报告下载</summary>
 
-**论文浏览** · 本次检索返回了 3 篇模拟论文。展开摘要可以查看分析所用的材料。模拟论文没有 PDF，页面会标明全文不可用。
+**论文浏览** · 打开论文来源或 PDF 可以对照原文。本次任务复用了本地缓存的 arXiv PDF，从 10 页正文中解析出 164 个段落。
 
-![论文浏览页展开了第一篇模拟论文的摘要，并标明 PDF 不可用](docs/screenshots/papers.png)
+![论文浏览页显示 STCNet 的作者、摘要、原文链接和全文解析状态](docs/screenshots/papers.png)
 
-**研究结果** · 切换论文标签，逐条查看结论、证据出处和自动核验理由。这里的核验结果仅用于演示离线流程。
+**研究结果** · 第一条结论可以在段落 `p0001` 中找到依据，已通过核验。另一条结论提到的 6.2% 没有出现在它引用的摘录里，因此整份报告未通过自动核验。
 
-![研究结果页显示 3 篇论文的任务概况，以及第一条结论的证据锚点和核验理由](docs/screenshots/results.png)
+![研究结果页同时显示整份报告未通过核验、第一条结论通过核验及其证据出处](docs/screenshots/results.png)
 
-**报告中心** · 选择已完成的任务，在线预览报告，或下载 Markdown 和 JSON 文件。
+**报告中心** · 报告已生成，状态为 `report_ready_with_issues`。可以预览 Markdown，或下载 JSON 逐条查看核验理由。
 
-![报告中心展示视频烟雾检测报告预览及 Markdown 和 JSON 下载按钮](docs/screenshots/reports.png)
+![报告中心展示 STCNet 研究报告、工作流状态及 Markdown 和 JSON 下载按钮](docs/screenshots/reports.png)
 
 </details>
 
@@ -229,4 +229,4 @@ python -m ruff format --check .
 
 ## 许可证
 
-项目代码和原创文档采用 [MIT 许可证](LICENSE)。示例报告中的 STCNet 论文摘录沿用原作者的 CC BY 4.0 许可，出处和使用说明见 [NOTICE.md](NOTICE.md)。
+项目代码和原创文档采用 [MIT 许可证](LICENSE)。Web 截图和示例报告中的 STCNet 论文材料沿用原作者的 CC BY 4.0 许可，出处和使用说明见 [NOTICE.md](NOTICE.md)。
